@@ -58,9 +58,11 @@
         {
           "nombre": "Anchoas del Cantábrico 00 ",
           "precio": "18,00 €",
+          "alergenos": [
+            "Pescado"
+          ],
           "destacado": false,
-          "disponible": true,
-          "alergenos": []
+          "disponible": true
         }
       ]
     },
