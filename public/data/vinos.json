@@ -1,0 +1,158 @@
+{
+  "titulo": "Carta de vinos",
+  "nota": "Pregunte por nuestros vinos por copa del día. Precios con IVA incluido.",
+  "secciones": [
+    {
+      "nombre": "Blancos",
+      "vinos": [
+        {
+          "nombre": "Albariño",
+          "bodega": "",
+          "zona": "D.O. Rías Baixas",
+          "uva": "Albariño",
+          "descripcion": "Fresco, aromático y salino. Perfecto con marisco y pescado.",
+          "precio_copa": "",
+          "precio_botella": "Consultar",
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Godello",
+          "bodega": "",
+          "zona": "D.O. Valdeorras",
+          "uva": "Godello",
+          "descripcion": "Untuoso y elegante, con notas de fruta blanca.",
+          "precio_copa": "",
+          "precio_botella": "Consultar",
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Ribeiro",
+          "bodega": "",
+          "zona": "D.O. Ribeiro",
+          "uva": "Treixadura",
+          "descripcion": "Ligero y floral, el clásico de la casa.",
+          "precio_copa": "",
+          "precio_botella": "Consultar",
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Verdejo",
+          "bodega": "",
+          "zona": "D.O. Rueda",
+          "uva": "Verdejo",
+          "descripcion": "",
+          "precio_copa": "",
+          "precio_botella": "Consultar",
+          "destacado": false,
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "nombre": "Tintos",
+      "vinos": [
+        {
+          "nombre": "Mencía",
+          "bodega": "",
+          "zona": "D.O. Ribeira Sacra",
+          "uva": "Mencía",
+          "descripcion": "Viñedo heroico del Sil. Fruta roja y frescura atlántica.",
+          "precio_copa": "",
+          "precio_botella": "Consultar",
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Mencía",
+          "bodega": "",
+          "zona": "D.O. Bierzo",
+          "uva": "Mencía",
+          "descripcion": "",
+          "precio_copa": "",
+          "precio_botella": "Consultar",
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Crianza",
+          "bodega": "",
+          "zona": "D.O.Ca. Rioja",
+          "uva": "Tempranillo",
+          "descripcion": "Ideal con embutidos e ibéricos.",
+          "precio_copa": "",
+          "precio_botella": "Consultar",
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Roble",
+          "bodega": "",
+          "zona": "D.O. Ribera del Duero",
+          "uva": "Tinto fino",
+          "descripcion": "Para acompañar carnes a la parrilla.",
+          "precio_copa": "",
+          "precio_botella": "Consultar",
+          "destacado": false,
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "nombre": "Rosados y espumosos",
+      "vinos": [
+        {
+          "nombre": "Rosado",
+          "bodega": "",
+          "zona": "D.O. Navarra",
+          "uva": "Garnacha",
+          "descripcion": "",
+          "precio_copa": "",
+          "precio_botella": "Consultar",
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Cava Brut Nature",
+          "bodega": "",
+          "zona": "D.O. Cava",
+          "uva": "Macabeo, Xarel·lo, Parellada",
+          "descripcion": "",
+          "precio_copa": "",
+          "precio_botella": "Consultar",
+          "destacado": false,
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "nombre": "Dulces y generosos",
+      "vinos": [
+        {
+          "nombre": "Fino",
+          "bodega": "",
+          "zona": "D.O. Jerez",
+          "uva": "Palomino",
+          "descripcion": "Imprescindible con el jamón ibérico.",
+          "precio_copa": "",
+          "precio_botella": "Consultar",
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Pedro Ximénez",
+          "bodega": "",
+          "zona": "D.O. Montilla-Moriles",
+          "uva": "Pedro Ximénez",
+          "descripcion": "Para acompañar los postres y quesos curados.",
+          "precio_copa": "",
+          "precio_botella": "Consultar",
+          "destacado": false,
+          "disponible": true
+        }
+      ]
+    }
+  ]
+}

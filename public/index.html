@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es" data-raiz="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pepe Payá · Vinoteca Restaurante en Santiago de Compostela</title>
+<meta name="description" content="Vinoteca y restaurante en Santiago de Compostela: jamón ibérico, embutidos, quesos, tostas, carnes y pescados con una gran selección de vinos.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Pepe Payá">
+<meta property="og:title" content="Pepe Payá · Vinoteca Restaurante en Santiago de Compostela">
+<meta property="og:description" content="Vinoteca y restaurante en Santiago de Compostela: jamón ibérico, embutidos, quesos, tostas, carnes y pescados con una gran selección de vinos.">
+<meta property="og:image" content="img/og-pepepaya.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4a121c">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/estilos.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Pepe Payá","description":"Vinoteca y restaurante: jamón ibérico, embutidos, quesos, tostas, carnes y pescados.",
+"servesCuisine":["Española","Gallega","Tapas"],"priceRange":"€€","telephone":"+34981074355","acceptsReservations":"True","hasMenu":"carta/",
+"address":{"@type":"PostalAddress","streetAddress":"Rúa do Cardeal Payá, 8, bajo","postalCode":"15703","addressLocality":"Santiago de Compostela","addressRegion":"A Coruña","addressCountry":"ES"},
+"geo":{"@type":"GeoCoordinates","latitude":42.8780248,"longitude":-8.5430355},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"19:00","closes":"23:59"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:30","closes":"23:59"}]}
+</script>
+</head>
+<body data-pagina="inicio">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <nav class="contenedor" aria-label="Principal">
+    <a class="logo" href="./">Pepe Payá<small>Vinoteca · Restaurante</small></a>
+    <button class="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">☰</button>
+    <ul class="menu" id="menu-principal">
+      <li><a href="carta/">Carta</a></li>
+      <li><a href="vinos/">Vinos</a></li>
+      <li><a href="local/">El local</a></li>
+      <li><a href="contacto/">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenido">
+<section class="hero">
+  <div class="contenedor">
+    <span class="etiqueta">Vinoteca · Restaurante · Santiago</span>
+    <h1 data-local="nombre">Pepe Payá</h1>
+    <p data-local="eslogan">Jamón, embutidos, quesos, tostas, carnes y pescados, con una buena copa de vino en el corazón de Santiago.</p>
+    <div class="botones">
+      <a class="btn btn-oro" href="carta/">Ver la carta</a>
+      <a class="btn btn-borde" href="vinos/">Carta de vinos</a>
+      <a class="btn btn-borde" id="btn-reservar" href="contacto/" data-tel>Llamar para reservar</a>
+    </div>
+  </div>
+</section>
+
+<div class="contenedor"><p id="aviso" class="aviso oculto" role="status"></p></div>
+
+<section class="seccion blanca oculto" data-si-hay aria-labelledby="t-promos">
+  <div class="contenedor">
+    <div class="cabeza-seccion"><span class="ornamento">Ahora en Pepe Payá</span><h2 id="t-promos">Promociones</h2></div>
+    <div id="promos"></div>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-casa">
+  <div class="contenedor dos-columnas">
+    <div>
+      <span class="ornamento">Nuestra casa</span>
+      <h2 id="t-casa">Producto, vino y buena mesa</h2>
+      <p data-local="sobre_nosotros"></p>
+      <div class="botones izq mt-m">
+        <a class="btn btn-vino" href="local/">Conoce el local</a>
+      </div>
+    </div>
+    <div id="sugerencias" class="oculto"></div>
+  </div>
+</section>
+
+<section class="seccion blanca" aria-labelledby="t-esp">
+  <div class="contenedor">
+    <div class="cabeza-seccion"><span class="ornamento">Especialidades</span><h2 id="t-esp">Lo que nos define</h2></div>
+    <div class="rejilla seis">
+      <div class="tarjeta especialidad"><div class="icono" aria-hidden="true">🍖</div><h3>Ibéricos</h3><p>Jamón ibérico Dehesa de Extremadura, cecina de buey y tablas de embutidos.</p></div>
+      <div class="tarjeta especialidad"><div class="icono" aria-hidden="true">🧀</div><h3>Quesos</h3><p>Nuestra tabla de quesos selección Pepe Payá, del país y de toda España.</p></div>
+      <div class="tarjeta especialidad"><div class="icono" aria-hidden="true">🥖</div><h3>Tostas</h3><p>De jamón con huevos fritos, de lomo ibérico, de salmón con burrata y más.</p></div>
+      <div class="tarjeta especialidad"><div class="icono" aria-hidden="true">🐙</div><h3>Pescados</h3><p>Pulpo a feira, calamar de potera, merluza y arroz negro, según mercado.</p></div>
+      <div class="tarjeta especialidad"><div class="icono" aria-hidden="true">🥩</div><h3>Carnes</h3><p>Picaña de Angus, abanico ibérico y nuestra parrillada de carnes.</p></div>
+      <div class="tarjeta especialidad"><div class="icono" aria-hidden="true">🍷</div><h3>Vinos</h3><p>Albariño, godello, mencía y una bodega pensada para maridar cada plato.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-gal">
+  <div class="contenedor">
+    <div class="cabeza-seccion"><span class="ornamento">Galería</span><h2 id="t-gal">Un vistazo al local</h2></div>
+    <div class="galeria" id="galeria"></div>
+    <div class="botones mt-m"><a class="btn btn-vino" href="local/">Ver todas las fotos</a></div>
+  </div>
+</section>
+
+<section class="seccion blanca" aria-labelledby="t-op">
+  <div class="contenedor">
+    <div class="cabeza-seccion"><span class="ornamento">Opiniones</span><h2 id="t-op">Lo que dicen nuestros clientes</h2></div>
+    <div class="rejilla" id="resenas"></div>
+    <p class="valoracion" id="valoracion"></p>
+    <p class="aviso-opiniones">Extractos de reseñas públicas de Google y Tripadvisor seleccionados por el establecimiento. Pepe Payá no puede verificar que cada reseña proceda de un cliente que haya consumido en el local; puedes consultar todas las opiniones en esas plataformas.</p>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="t-vis">
+  <div class="contenedor dos-columnas">
+    <div>
+      <span class="ornamento">Visítanos</span>
+      <h2 id="t-vis">Horario y ubicación</h2>
+      <p><span data-local="direccion"></span><br><span data-local="cp_ciudad"></span></p>
+      <table class="horario"><caption class="sr">Horario de apertura</caption><tbody id="tabla-horario"></tbody></table>
+      <div class="botones izq mt-m">
+        <a class="btn btn-vino" id="como-llegar" href="contacto/" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+        <a class="btn btn-oro" href="contacto/" data-tel>Llamar</a>
+      </div>
+    </div>
+    <div class="mapa-caja" id="mapa">
+      <div><button class="btn btn-vino" type="button">Mostrar mapa</button>
+      <p>Al mostrar el mapa se conectará con OpenStreetMap, que recibirá tu dirección IP. <a href="privacidad/">Más información</a>.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="pie">
+  <div class="contenedor">
+    <div class="rejilla" id="pie-datos"></div>
+    <div class="legal">
+      <div class="enlaces-legales"><a href="aviso-legal/">Aviso legal</a><a href="privacidad/">Política de privacidad</a><a href="cookies/">Política de cookies</a></div>
+      <p>Precios con IVA incluido · Información sobre alérgenos disponible en el establecimiento · Hojas de reclamaciones a disposición de los clientes</p>
+      © <span id="anio"></span> Pepe Payá · Vinoteca Restaurante · Santiago de Compostela
+    </div>
+  </div>
+</footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

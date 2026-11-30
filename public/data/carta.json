@@ -1,0 +1,453 @@
+{
+  "titulo": "Carta",
+  "nota_alergenos": "Consulte con nuestro personal en caso de alergia o intolerancia alimentaria (posibles trazas en cocina). Precios con IVA incluido. S/M: según mercado.",
+  "secciones": [
+    {
+      "nombre": "Entrantes",
+      "platos": [
+        {
+          "nombre": "Langostinos crujientes",
+          "descripcion": "",
+          "precio": "15,50 €",
+          "alergenos": [
+            "Crustáceos",
+            "Gluten"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Nuestras croquetas de la casa",
+          "descripcion": "",
+          "precio": "12,50 €",
+          "alergenos": [
+            "Gluten",
+            "Lácteos",
+            "Huevo"
+          ],
+          "destacado": true,
+          "disponible": true
+        },
+        {
+          "nombre": "Puerros confitados a la parrilla con burrata y almendra tostada",
+          "descripcion": "",
+          "precio": "18,00 €",
+          "alergenos": [
+            "Lácteos",
+            "Frutos secos"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Tempura de verduras",
+          "descripcion": "",
+          "precio": "18,00 €",
+          "alergenos": [
+            "Gluten",
+            "Huevo"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Zamburiñas del Pacífico con papada ibérica y ajada",
+          "descripcion": "",
+          "precio": "18,00 €",
+          "alergenos": [
+            "Moluscos"
+          ],
+          "destacado": false,
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "nombre": "Embutidos y quesos",
+      "platos": [
+        {
+          "nombre": "Jamón ibérico Dehesa de Extremadura",
+          "descripcion": "",
+          "precio": "22,00 €",
+          "alergenos": [],
+          "destacado": true,
+          "disponible": true
+        },
+        {
+          "nombre": "Cecina de vacuno selección con lascas de Parmigiano",
+          "descripcion": "",
+          "precio": "18,00 €",
+          "alergenos": [
+            "Lácteos"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Cecina de buey",
+          "descripcion": "",
+          "precio": "24,00 €",
+          "alergenos": [],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Tabla de embutidos",
+          "descripcion": "",
+          "precio": "22,00 €",
+          "alergenos": [
+            "Lácteos",
+            "Sulfitos"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Tabla de quesos selección Pepe Payá",
+          "descripcion": "",
+          "precio": "22,00 €",
+          "alergenos": [
+            "Lácteos",
+            "Frutos secos"
+          ],
+          "destacado": true,
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "nombre": "Ensaladas",
+      "platos": [
+        {
+          "nombre": "Ensalada de aguacate con ventresca y tomate",
+          "descripcion": "",
+          "precio": "17,90 €",
+          "alergenos": [
+            "Pescado"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Ensalada de cecina con burrata, pimientos del piquillo asados y frutos secos",
+          "descripcion": "",
+          "precio": "17,90 €",
+          "alergenos": [
+            "Lácteos",
+            "Frutos secos"
+          ],
+          "destacado": false,
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "nombre": "Huevos",
+      "platos": [
+        {
+          "nombre": "Huevos con jamón ibérico, patatas y ralladura de trufa",
+          "descripcion": "",
+          "precio": "18,00 €",
+          "alergenos": [
+            "Huevo"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Huevos fritos con espárragos trigueros, pimientos del piquillo y cecina",
+          "descripcion": "",
+          "precio": "18,00 €",
+          "alergenos": [
+            "Huevo"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Huevos rotos con langostinos al ajillo con gulas y verduritas de temporada",
+          "descripcion": "",
+          "precio": "22,00 €",
+          "alergenos": [
+            "Huevo",
+            "Crustáceos",
+            "Pescado"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Revuelto de setas con trigueros, verduritas y queso del país",
+          "descripcion": "",
+          "precio": "16,00 €",
+          "alergenos": [
+            "Huevo",
+            "Lácteos"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Tortilla de patatas",
+          "descripcion": "",
+          "precio": "14,00 €",
+          "alergenos": [
+            "Huevo"
+          ],
+          "destacado": false,
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "nombre": "Tostas",
+      "platos": [
+        {
+          "nombre": "Tosta de vegetales asados y salsa romesco",
+          "descripcion": "",
+          "precio": "15,00 €",
+          "alergenos": [
+            "Gluten",
+            "Frutos secos"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Tosta de jamón ibérico con huevos fritos y espárragos trigueros",
+          "descripcion": "",
+          "precio": "15,00 €",
+          "alergenos": [
+            "Gluten",
+            "Huevo"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Tosta de lomo ibérico con pesto, tomate seco y queso parmesano",
+          "descripcion": "",
+          "precio": "15,00 €",
+          "alergenos": [
+            "Gluten",
+            "Lácteos",
+            "Frutos secos"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Tosta de salmón ahumado con aguacate, tomate seco y burrata",
+          "descripcion": "",
+          "precio": "15,00 €",
+          "alergenos": [
+            "Gluten",
+            "Pescado",
+            "Lácteos"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Tosta de cecina con pimientos asados, queso azul y nueces",
+          "descripcion": "",
+          "precio": "15,00 €",
+          "alergenos": [
+            "Gluten",
+            "Lácteos",
+            "Frutos secos"
+          ],
+          "destacado": false,
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "nombre": "Pescados",
+      "platos": [
+        {
+          "nombre": "Pulpo a feira",
+          "descripcion": "",
+          "precio": "S/M",
+          "alergenos": [
+            "Moluscos"
+          ],
+          "destacado": true,
+          "disponible": true
+        },
+        {
+          "nombre": "Pulpo al ajo",
+          "descripcion": "Salteado de pulpo, ajo y San Simón",
+          "precio": "S/M",
+          "alergenos": [
+            "Moluscos",
+            "Lácteos"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Calamar de potera a la andaluza",
+          "descripcion": "",
+          "precio": "S/M",
+          "alergenos": [
+            "Moluscos",
+            "Gluten"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Merluza en tempura",
+          "descripcion": "",
+          "precio": "S/M",
+          "alergenos": [
+            "Pescado",
+            "Gluten",
+            "Huevo"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Arroz negro de calamar y alioli",
+          "descripcion": "",
+          "precio": "S/M",
+          "alergenos": [
+            "Moluscos",
+            "Huevo",
+            "Crustáceos"
+          ],
+          "destacado": false,
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "nombre": "Carnes",
+      "platos": [
+        {
+          "nombre": "Abanico ibérico con risotto de verduras",
+          "descripcion": "",
+          "precio": "22,00 €",
+          "alergenos": [
+            "Lácteos"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Picaña de Angus con patatas gajo",
+          "descripcion": "",
+          "precio": "29,00 €",
+          "alergenos": [],
+          "destacado": true,
+          "disponible": true
+        },
+        {
+          "nombre": "Parrillada de carnes",
+          "descripcion": "",
+          "precio": "36,00 €",
+          "alergenos": [],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Hamburguesa de ternera gallega",
+          "descripcion": "",
+          "precio": "15,50 €",
+          "alergenos": [
+            "Gluten",
+            "Lácteos",
+            "Huevo",
+            "Mostaza"
+          ],
+          "destacado": false,
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "nombre": "Postres",
+      "platos": [
+        {
+          "nombre": "Tarta de queso invertida",
+          "descripcion": "",
+          "precio": "6,50 €",
+          "alergenos": [
+            "Lácteos",
+            "Huevo",
+            "Gluten"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Tiramisú",
+          "descripcion": "",
+          "precio": "7,50 €",
+          "alergenos": [
+            "Lácteos",
+            "Huevo",
+            "Gluten"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Torrija de nata y crema con helado de vainilla",
+          "descripcion": "",
+          "precio": "7,50 €",
+          "alergenos": [
+            "Lácteos",
+            "Huevo",
+            "Gluten"
+          ],
+          "destacado": false,
+          "disponible": true
+        }
+      ]
+    },
+    {
+      "nombre": "Pan y para llevar",
+      "platos": [
+        {
+          "nombre": "Ración de pan",
+          "descripcion": "",
+          "precio": "1,20 €",
+          "alergenos": [
+            "Gluten"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Ración de pan con tomate",
+          "descripcion": "",
+          "precio": "4,00 €",
+          "alergenos": [
+            "Gluten"
+          ],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Bolsa de plástico para llevar",
+          "descripcion": "",
+          "precio": "0,20 €",
+          "alergenos": [],
+          "destacado": false,
+          "disponible": true
+        },
+        {
+          "nombre": "Táper para llevar",
+          "descripcion": "",
+          "precio": "0,90 €",
+          "alergenos": [],
+          "destacado": false,
+          "disponible": true
+        }
+      ]
+    }
+  ]
+}

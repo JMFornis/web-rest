@@ -1,0 +1,204 @@
+/* Pepe Payá · Vinoteca Restaurante */
+/* Tipografías alojadas en la propia web (sin Google Fonts: no se envían datos a terceros) */
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url("../fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/inter-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/inter-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/inter-latin-700-normal.woff2") format("woff2")}
+
+:root{
+  --vino:#6b1d2a; --vino-osc:#4a121c; --vino-claro:#8e2f3e;
+  --crema:#f7f1e8; --papel:#fffaf3; --tinta:#2a1d18; --suave:#6e5d55;
+  --oro:#b8893b; --oro-texto:#8a6420; --linea:#e6dccd; --ok:#2f6b3a;
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radio:14px; --ancho:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--tinta);background:var(--crema);line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+a{color:var(--vino)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0 0 .5em}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);color:var(--vino-osc)}
+h3{font-size:1.35rem}
+.contenedor{max-width:var(--ancho);margin:0 auto;padding:0 16px}
+.oculto{display:none!important}
+
+/* Cabecera */
+.cabecera{position:sticky;top:0;z-index:50;background:rgba(74,18,28,.97);color:#fff;backdrop-filter:blur(6px)}
+.cabecera .contenedor{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-family:var(--serif);font-size:1.6rem;font-weight:700;color:#fff;text-decoration:none;letter-spacing:.02em;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:#e8cfa0;font-weight:500;margin-top:3px}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:.95rem}
+.menu a:hover,.menu a[aria-current="page"]{background:rgba(255,255,255,.14)}
+.btn-menu{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer;padding:4px 8px}
+@media (max-width:760px){
+  .btn-menu{display:block}
+  .menu{display:none;position:absolute;top:64px;left:0;right:0;background:var(--vino-osc);flex-direction:column;padding:8px 16px 16px}
+  .menu.abierto{display:flex}
+  .menu a{display:block;padding:12px}
+}
+
+/* Hero */
+.hero{position:relative;color:#fff;text-align:center;padding:110px 0 120px;
+  background:radial-gradient(ellipse at 30% 20%,rgba(184,137,59,.35),transparent 55%),
+             radial-gradient(ellipse at 80% 90%,rgba(142,47,62,.7),transparent 60%),
+             linear-gradient(160deg,#3a0d16,#6b1d2a 60%,#2a0a10);overflow:hidden}
+.hero.con-foto{background-size:cover;background-position:center}
+.hero.con-foto::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,8,12,.55),rgba(30,8,12,.75))}
+.hero > *{position:relative}
+.hero .etiqueta{letter-spacing:.4em;text-transform:uppercase;font-size:.8rem;color:#e8cfa0}
+.hero h1{font-size:clamp(3rem,10vw,6rem);margin:.15em 0 .1em;font-weight:700}
+.hero p{max-width:640px;margin:0 auto 28px;font-size:1.12rem;color:#f3e6d6}
+.botones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:600;border:2px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-oro{background:var(--oro-texto);color:#fff}
+.btn-borde{border-color:#fff;color:#fff}
+.btn-vino{background:var(--vino);color:#fff}
+
+/* Secciones */
+.seccion{padding:72px 0}
+.seccion.blanca{background:var(--papel)}
+.cabeza-seccion{text-align:center;margin-bottom:36px}
+.cabeza-seccion p{color:var(--suave);max-width:620px;margin:0 auto}
+.ornamento{color:var(--oro-texto);letter-spacing:.5em;font-size:.8rem;text-transform:uppercase;display:block;margin-bottom:6px}
+.rejilla{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tarjeta{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:24px}
+.tarjeta h3{color:var(--vino)}
+.especialidad{text-align:center}
+.especialidad .icono{font-size:2.2rem;margin-bottom:6px}
+
+.dos-columnas{display:grid;gap:40px;grid-template-columns:1.1fr .9fr;align-items:center}
+@media (max-width:820px){.dos-columnas{grid-template-columns:1fr}}
+
+/* Promos y sugerencias */
+.banda-sugerencias{background:linear-gradient(135deg,#fff7e8,#fbecd2);border:1px solid #ecd6ab;border-radius:var(--radio);padding:24px}
+.banda-sugerencias h3{color:var(--vino-osc);margin-bottom:4px}
+.promo{background:var(--vino);color:#fff;border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column}
+.promo img{aspect-ratio:16/9;object-fit:cover}
+.promo .cuerpo{padding:22px}
+.promo h3{color:#fff}
+.promo .fechas{font-size:.85rem;color:#e8cfa0}
+
+/* Reseñas */
+.resena{font-family:var(--serif);font-size:1.3rem;font-style:italic;color:var(--tinta)}
+.resena footer{font-family:var(--sans);font-style:normal;font-size:.85rem;color:var(--suave);margin-top:10px}
+.valoracion{text-align:center;color:var(--oro-texto);font-weight:600;margin-top:20px}
+
+/* Galería */
+.galeria{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.galeria figure{margin:0;border-radius:12px;overflow:hidden;background:#e9dfd1;position:relative;aspect-ratio:4/3}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .3s;cursor:zoom-in}
+.galeria figure:hover img{transform:scale(1.04)}
+.galeria figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;color:#fff;font-size:.85rem;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.hueco-foto{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--suave);font-size:.9rem;padding:16px;height:100%;
+  background:repeating-linear-gradient(45deg,#efe6da,#efe6da 12px,#e9dfd1 12px,#e9dfd1 24px)}
+.visor{position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.visor img{max-height:90vh;border-radius:8px}
+
+/* Info */
+.horario{width:100%;border-collapse:collapse}
+.horario td{padding:10px 0;border-bottom:1px solid var(--linea)}
+.horario td:last-child{text-align:right;font-weight:600}
+.mapa{width:100%;height:340px;border:0;border-radius:var(--radio)}
+.aviso{background:#fff3cd;border:1px solid #f0d58a;padding:12px 16px;border-radius:10px;margin:16px 0}
+
+/* Carta (páginas QR) */
+.cabecera-carta{background:var(--vino-osc);color:#fff;text-align:center;padding:36px 16px 28px}
+.cabecera-carta h1{font-size:clamp(2.4rem,8vw,3.6rem);margin:0}
+.cabecera-carta p{margin:4px 0 0;color:#e8cfa0;letter-spacing:.3em;text-transform:uppercase;font-size:.75rem}
+.nav-secciones{position:sticky;top:64px;z-index:40;background:var(--papel);border-bottom:1px solid var(--linea);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.nav-secciones .contenedor{display:flex;gap:6px;padding-top:10px;padding-bottom:10px}
+.nav-secciones a{flex:none;text-decoration:none;color:var(--vino);border:1px solid var(--linea);background:#fff;padding:7px 14px;border-radius:999px;font-size:.9rem}
+.nav-secciones a.activo{background:var(--vino);color:#fff;border-color:var(--vino)}
+.carta{max-width:820px;margin:0 auto;padding:24px 16px 60px}
+.carta-seccion{margin:34px 0;scroll-margin-top:130px}
+.carta-seccion h2{border-bottom:2px solid var(--oro);padding-bottom:6px;font-size:2rem}
+.plato{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px dashed var(--linea)}
+.plato .nombre{font-weight:600}
+.plato .desc{grid-column:1/-1;color:var(--suave);font-size:.93rem;margin-top:-2px}
+.plato .precio{font-weight:700;color:var(--vino);white-space:nowrap}
+.plato .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.72rem;padding:2px 8px;border-radius:999px;background:#f1e9de;color:#5d4a40;border:1px solid #e6d9c7}
+.chip.dest{background:var(--oro-texto);color:#fff;border-color:var(--oro-texto)}
+.plato.agotado{opacity:.5}
+.plato.agotado .precio::after{content:" · agotado";font-weight:400;font-size:.8rem}
+.precios-vino{text-align:right;font-size:.9rem;white-space:nowrap}
+.precios-vino b{color:var(--vino);font-size:1rem}
+.filtro{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:14px 16px;margin-top:16px}
+.filtro summary{cursor:pointer;font-weight:600;color:var(--vino)}
+.filtro .opciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.filtro label{font-size:.88rem;background:var(--crema);border:1px solid var(--linea);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filtro input{margin-right:6px}
+.nota{color:var(--suave);font-size:.88rem;text-align:center;margin-top:30px}
+.cambio-carta{text-align:center;margin:30px 0 0}
+
+/* Pie */
+.pie{background:#24090e;color:#d9c8b8;padding:48px 0 28px;font-size:.93rem}
+.pie a{color:#e8cfa0}
+.pie .rejilla{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.pie h3{color:#fff;font-size:1.2rem}
+.pie .legal{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-top:18px;font-size:.8rem;text-align:center;color:#a99486}
+
+@media print{
+  .cabecera,.nav-secciones,.pie,.filtro,.cambio-carta{display:none!important}
+  body{background:#fff}
+}
+blockquote.tarjeta{margin:0}
+.hueco-foto{flex-direction:column}
+.rejilla.seis{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+
+/* Accesibilidad */
+.saltar{position:absolute;left:-9999px;top:8px;z-index:200;background:#fff;color:var(--vino);padding:10px 16px;border-radius:8px;font-weight:600}
+.saltar:focus{left:8px}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Utilidades (sin estilos en línea, para una política CSP estricta) */
+.izq{justify-content:flex-start}
+.mt-s{margin-top:12px}.mt-m{margin-top:20px}.mt-l{margin-top:28px}
+.texto-izq{text-align:left}
+.centrado{text-align:center}
+.nota.sub{text-align:left;margin:0 0 6px}
+.promo .ornamento{color:#e8cfa0}
+.mapa.alto{height:460px}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+
+/* Mapa bajo demanda: no se conecta con terceros hasta que el usuario lo pide */
+.mapa-caja{position:relative;min-height:340px;border-radius:var(--radio);overflow:hidden;background:
+  repeating-linear-gradient(0deg,transparent 0 38px,#e6dccd 38px 40px),repeating-linear-gradient(90deg,transparent 0 38px,#e6dccd 38px 40px),#f3ece1;
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.mapa-caja.alto{min-height:460px}
+.mapa-caja p{max-width:340px;font-size:.85rem;color:var(--suave);margin:10px auto 0}
+.mapa-caja iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* Páginas legales */
+.legal-texto{max-width:820px;margin:0 auto;padding:40px 16px 70px}
+.legal-texto h2{font-size:1.7rem;margin-top:1.6em}
+.legal-texto table{width:100%;border-collapse:collapse;margin:12px 0}
+.legal-texto td,.legal-texto th{border:1px solid var(--linea);padding:8px 10px;text-align:left;vertical-align:top;font-size:.93rem}
+.legal-texto th{background:#f1e9de}
+.pendiente{background:#fff3cd;padding:0 4px;border-radius:4px}
+.pie .enlaces-legales{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.aviso-opiniones{font-size:.8rem;color:var(--suave);text-align:center;max-width:680px;margin:10px auto 0}
+
+/* Página de códigos QR */
+  .qr-rejilla{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px;margin:0 auto}
+  .qr-tarjeta{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:28px 24px;text-align:center;break-inside:avoid}
+  .qr-tarjeta .marca{font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--vino-osc);line-height:1}
+  .qr-tarjeta .sub{letter-spacing:.3em;text-transform:uppercase;font-size:.65rem;color:var(--oro-texto);margin:4px 0 14px}
+  .qr-tarjeta .tipo{font-family:var(--serif);font-size:1.6rem;margin:10px 0 0;color:var(--vino)}
+  .qr-tarjeta .qr svg{width:220px;height:220px;margin:0 auto}
+  .qr-tarjeta .url{font-size:.75rem;color:var(--suave);word-break:break-all}
+  .acciones{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+  .acciones button{font:inherit;font-size:.85rem;padding:7px 14px;border-radius:999px;border:1px solid var(--vino);background:#fff;color:var(--vino);cursor:pointer}
+  .controles{max-width:760px;margin:0 auto 24px;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:16px}
+  .controles input{width:100%;font:inherit;padding:10px;border:1px solid var(--linea);border-radius:8px;margin-top:6px}
+  @media print{.controles,.acciones,.cabecera-carta,.no-imprimir{display:none!important}.qr-tarjeta{border:2px solid #000}}

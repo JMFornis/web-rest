@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Carta · Pepe Payá</title>
+<meta name="description" content="Carta de Pepe Payá: entrantes, embutidos y quesos, ensaladas, huevos, tostas, pescados, carnes y postres, con información de alérgenos.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Pepe Payá">
+<meta property="og:title" content="Carta · Pepe Payá">
+<meta property="og:description" content="Carta de Pepe Payá: entrantes, embutidos y quesos, ensaladas, huevos, tostas, pescados, carnes y postres, con información de alérgenos.">
+<meta property="og:image" content="../img/og-pepepaya.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4a121c">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/estilos.css">
+</head>
+<body data-pagina="carta">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <nav class="contenedor" aria-label="Principal">
+    <a class="logo" href="../">Pepe Payá<small>Vinoteca · Restaurante</small></a>
+    <button class="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">☰</button>
+    <ul class="menu" id="menu-principal">
+      <li><a href="../carta/" aria-current="page">Carta</a></li>
+      <li><a href="../vinos/">Vinos</a></li>
+      <li><a href="../local/">El local</a></li>
+      <li><a href="../contacto/">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="cabecera-carta"><p>Pepe Payá · Vinoteca Restaurante</p><h1>Carta</h1></div>
+<nav class="nav-secciones" aria-label="Secciones de la carta"><div class="contenedor" id="nav-secciones"></div></nav>
+<main class="carta" id="contenido">
+  <div id="sugerencias" class="oculto"></div>
+  <div class="oculto mt-s" data-si-hay><div id="promos"></div></div>
+  <details class="filtro oculto" id="filtro"><summary>Filtrar por alérgenos</summary><div class="opciones" id="filtro-opciones"></div></details>
+  <div id="carta" aria-live="polite"><p class="nota">Cargando la carta…</p></div>
+  <p class="nota" id="nota-carta"></p>
+  <p class="nota">La información sobre alérgenos de esta carta es orientativa. Si tienes alguna alergia o intolerancia, comunícalo a nuestro personal antes de pedir: te informaremos de forma detallada (Reglamento (UE) 1169/2011 y Real Decreto 126/2015).</p>
+  <p class="cambio-carta"><a class="btn btn-vino" href="../vinos/">Ver la carta de vinos</a></p>
+</main>
+<footer class="pie">
+  <div class="contenedor">
+    <div class="rejilla" id="pie-datos"></div>
+    <div class="legal">
+      <div class="enlaces-legales"><a href="../aviso-legal/">Aviso legal</a><a href="../privacidad/">Política de privacidad</a><a href="../cookies/">Política de cookies</a></div>
+      <p>Precios con IVA incluido · Información sobre alérgenos disponible en el establecimiento · Hojas de reclamaciones a disposición de los clientes</p>
+      © <span id="anio"></span> Pepe Payá · Vinoteca Restaurante · Santiago de Compostela
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

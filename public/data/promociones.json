@@ -1,0 +1,13 @@
+{
+  "promociones": [
+    {
+      "titulo": "Tabla + botella",
+      "texto": "Tabla de embutidos o de quesos con una botella de vino de la casa. Pregunta por el precio especial.",
+      "imagen": "",
+      "desde": "",
+      "hasta": "",
+      "activa": true,
+      "mostrar_en_carta": true
+    }
+  ]
+}

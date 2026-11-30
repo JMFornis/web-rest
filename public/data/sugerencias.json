@@ -1,0 +1,19 @@
+{
+  "activo": true,
+  "titulo": "Sugerencias del día",
+  "texto": "Fuera de carta, según mercado. Pregunte a nuestro personal.",
+  "platos": [
+    {
+      "nombre": "Chipirones a la plancha",
+      "descripcion": "Con aceite de ajo y perejil",
+      "precio": "S/M",
+      "disponible": true
+    },
+    {
+      "nombre": "Aguja de vaca madurada",
+      "descripcion": "A la parrilla, con pimientos de Padrón",
+      "precio": "S/M",
+      "disponible": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "nombre": "Pepe Payá",
+  "subtitulo": "Vinoteca · Restaurante",
+  "eslogan": "Jamón, embutidos, quesos, tostas, carnes y pescados, con una buena copa de vino en el corazón de Santiago.",
+  "sobre_nosotros": "En Pepe Payá cocinamos producto de calidad sin complicaciones: ibéricos cortados al momento, quesos seleccionados, tostas, pulpo a feira y carnes a la parrilla. Todo pensado para compartir y acompañar con vinos gallegos y de toda España, en un local acogedor en pleno Ensanche compostelano.",
+  "direccion": "Rúa do Cardeal Payá, 8, bajo",
+  "cp_ciudad": "15703 Santiago de Compostela, A Coruña",
+  "telefono": "981 07 43 55",
+  "email": "",
+  "instagram": "",
+  "facebook": "",
+  "reservas_url": "",
+  "titular": "",
+  "nif": "",
+  "domicilio_fiscal": "",
+  "email_legal": "",
+  "registro_mercantil": "",
+  "mapa_lat": 42.8780248,
+  "mapa_lng": -8.5430355,
+  "horario": [
+    {
+      "dias": "Lunes a viernes",
+      "horas": "10:00–17:00 y 19:00–00:00"
+    },
+    {
+      "dias": "Sábado",
+      "horas": "10:30–00:00"
+    },
+    {
+      "dias": "Domingo",
+      "horas": "Cerrado"
+    }
+  ],
+  "aviso": "",
+  "resenas": [
+    {
+      "texto": "Trato muy agradable, local bien decorado, comida perfecta y precio justo.",
+      "autor": "Tripadvisor"
+    },
+    {
+      "texto": "El mejor lugar para disfrutar de unos vinos con raciones generosas.",
+      "autor": "Tripadvisor"
+    },
+    {
+      "texto": "Excelente sitio para cenar o pinchar algo, pero sobre todo destacar la buena atención y el buen hacer.",
+      "autor": "Google"
+    },
+    {
+      "texto": "Buen sitio para tapear y buenos vinos.",
+      "autor": "Google"
+    },
+    {
+      "texto": "Se come como en casa.",
+      "autor": "Google"
+    }
+  ],
+  "valoracion": "4,4 ★ en Google · más de 950 opiniones"
+}
