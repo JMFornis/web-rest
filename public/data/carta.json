@@ -7,7 +7,6 @@
       "platos": [
         {
           "nombre": "Langostinos crujientes",
-          "descripcion": "",
           "precio": "15,50 €",
           "alergenos": [
             "Crustáceos",
@@ -18,7 +17,6 @@
         },
         {
           "nombre": "Nuestras croquetas de la casa",
-          "descripcion": "",
           "precio": "12,50 €",
           "alergenos": [
             "Gluten",
@@ -30,7 +28,6 @@
         },
         {
           "nombre": "Puerros confitados a la parrilla con burrata y almendra tostada",
-          "descripcion": "",
           "precio": "18,00 €",
           "alergenos": [
             "Lácteos",
@@ -41,7 +38,6 @@
         },
         {
           "nombre": "Tempura de verduras",
-          "descripcion": "",
           "precio": "18,00 €",
           "alergenos": [
             "Gluten",
@@ -52,13 +48,19 @@
         },
         {
           "nombre": "Zamburiñas del Pacífico con papada ibérica y ajada",
-          "descripcion": "",
           "precio": "18,00 €",
           "alergenos": [
             "Moluscos"
           ],
           "destacado": false,
           "disponible": true
+        },
+        {
+          "nombre": "Anchoas del Cantábrico 00 ",
+          "precio": "18,00 €",
+          "destacado": false,
+          "disponible": true,
+          "alergenos": []
         }
       ]
     },
@@ -67,15 +69,13 @@
       "platos": [
         {
           "nombre": "Jamón ibérico Dehesa de Extremadura",
-          "descripcion": "",
           "precio": "22,00 €",
-          "alergenos": [],
           "destacado": true,
-          "disponible": true
+          "disponible": true,
+          "alergenos": []
         },
         {
           "nombre": "Cecina de vacuno selección con lascas de Parmigiano",
-          "descripcion": "",
           "precio": "18,00 €",
           "alergenos": [
             "Lácteos"
@@ -85,15 +85,13 @@
         },
         {
           "nombre": "Cecina de buey",
-          "descripcion": "",
           "precio": "24,00 €",
-          "alergenos": [],
           "destacado": false,
-          "disponible": true
+          "disponible": true,
+          "alergenos": []
         },
         {
           "nombre": "Tabla de embutidos",
-          "descripcion": "",
           "precio": "22,00 €",
           "alergenos": [
             "Lácteos",
@@ -104,7 +102,6 @@
         },
         {
           "nombre": "Tabla de quesos selección Pepe Payá",
-          "descripcion": "",
           "precio": "22,00 €",
           "alergenos": [
             "Lácteos",
@@ -120,7 +117,6 @@
       "platos": [
         {
           "nombre": "Ensalada de aguacate con ventresca y tomate",
-          "descripcion": "",
           "precio": "17,90 €",
           "alergenos": [
             "Pescado"
@@ -130,7 +126,6 @@
         },
         {
           "nombre": "Ensalada de cecina con burrata, pimientos del piquillo asados y frutos secos",
-          "descripcion": "",
           "precio": "17,90 €",
           "alergenos": [
             "Lácteos",
@@ -146,7 +141,6 @@
       "platos": [
         {
           "nombre": "Huevos con jamón ibérico, patatas y ralladura de trufa",
-          "descripcion": "",
           "precio": "18,00 €",
           "alergenos": [
             "Huevo"
@@ -156,7 +150,6 @@
         },
         {
           "nombre": "Huevos fritos con espárragos trigueros, pimientos del piquillo y cecina",
-          "descripcion": "",
           "precio": "18,00 €",
           "alergenos": [
             "Huevo"
@@ -166,7 +159,6 @@
         },
         {
           "nombre": "Huevos rotos con langostinos al ajillo con gulas y verduritas de temporada",
-          "descripcion": "",
           "precio": "22,00 €",
           "alergenos": [
             "Huevo",
@@ -178,7 +170,6 @@
         },
         {
           "nombre": "Revuelto de setas con trigueros, verduritas y queso del país",
-          "descripcion": "",
           "precio": "16,00 €",
           "alergenos": [
             "Huevo",
@@ -189,7 +180,6 @@
         },
         {
           "nombre": "Tortilla de patatas",
-          "descripcion": "",
           "precio": "14,00 €",
           "alergenos": [
             "Huevo"
@@ -204,7 +194,6 @@
       "platos": [
         {
           "nombre": "Tosta de vegetales asados y salsa romesco",
-          "descripcion": "",
           "precio": "15,00 €",
           "alergenos": [
             "Gluten",
@@ -215,7 +204,6 @@
         },
         {
           "nombre": "Tosta de jamón ibérico con huevos fritos y espárragos trigueros",
-          "descripcion": "",
           "precio": "15,00 €",
           "alergenos": [
             "Gluten",
@@ -226,7 +214,6 @@
         },
         {
           "nombre": "Tosta de lomo ibérico con pesto, tomate seco y queso parmesano",
-          "descripcion": "",
           "precio": "15,00 €",
           "alergenos": [
             "Gluten",
@@ -238,7 +225,6 @@
         },
         {
           "nombre": "Tosta de salmón ahumado con aguacate, tomate seco y burrata",
-          "descripcion": "",
           "precio": "15,00 €",
           "alergenos": [
             "Gluten",
@@ -250,7 +236,6 @@
         },
         {
           "nombre": "Tosta de cecina con pimientos asados, queso azul y nueces",
-          "descripcion": "",
           "precio": "15,00 €",
           "alergenos": [
             "Gluten",
@@ -267,7 +252,6 @@
       "platos": [
         {
           "nombre": "Pulpo a feira",
-          "descripcion": "",
           "precio": "S/M",
           "alergenos": [
             "Moluscos"
@@ -288,7 +272,6 @@
         },
         {
           "nombre": "Calamar de potera a la andaluza",
-          "descripcion": "",
           "precio": "S/M",
           "alergenos": [
             "Moluscos",
@@ -299,7 +282,6 @@
         },
         {
           "nombre": "Merluza en tempura",
-          "descripcion": "",
           "precio": "S/M",
           "alergenos": [
             "Pescado",
@@ -311,7 +293,6 @@
         },
         {
           "nombre": "Arroz negro de calamar y alioli",
-          "descripcion": "",
           "precio": "S/M",
           "alergenos": [
             "Moluscos",
@@ -328,7 +309,6 @@
       "platos": [
         {
           "nombre": "Abanico ibérico con risotto de verduras",
-          "descripcion": "",
           "precio": "22,00 €",
           "alergenos": [
             "Lácteos"
@@ -338,23 +318,20 @@
         },
         {
           "nombre": "Picaña de Angus con patatas gajo",
-          "descripcion": "",
           "precio": "29,00 €",
-          "alergenos": [],
           "destacado": true,
-          "disponible": true
+          "disponible": true,
+          "alergenos": []
         },
         {
           "nombre": "Parrillada de carnes",
-          "descripcion": "",
           "precio": "36,00 €",
-          "alergenos": [],
           "destacado": false,
-          "disponible": true
+          "disponible": true,
+          "alergenos": []
         },
         {
           "nombre": "Hamburguesa de ternera gallega",
-          "descripcion": "",
           "precio": "15,50 €",
           "alergenos": [
             "Gluten",
@@ -372,7 +349,6 @@
       "platos": [
         {
           "nombre": "Tarta de queso invertida",
-          "descripcion": "",
           "precio": "6,50 €",
           "alergenos": [
             "Lácteos",
@@ -384,7 +360,6 @@
         },
         {
           "nombre": "Tiramisú",
-          "descripcion": "",
           "precio": "7,50 €",
           "alergenos": [
             "Lácteos",
@@ -396,7 +371,6 @@
         },
         {
           "nombre": "Torrija de nata y crema con helado de vainilla",
-          "descripcion": "",
           "precio": "7,50 €",
           "alergenos": [
             "Lácteos",
@@ -413,7 +387,6 @@
       "platos": [
         {
           "nombre": "Ración de pan",
-          "descripcion": "",
           "precio": "1,20 €",
           "alergenos": [
             "Gluten"
@@ -423,7 +396,6 @@
         },
         {
           "nombre": "Ración de pan con tomate",
-          "descripcion": "",
           "precio": "4,00 €",
           "alergenos": [
             "Gluten"
@@ -433,19 +405,17 @@
         },
         {
           "nombre": "Bolsa de plástico para llevar",
-          "descripcion": "",
           "precio": "0,20 €",
-          "alergenos": [],
           "destacado": false,
-          "disponible": true
+          "disponible": true,
+          "alergenos": []
         },
         {
           "nombre": "Táper para llevar",
-          "descripcion": "",
           "precio": "0,90 €",
-          "alergenos": [],
           "destacado": false,
-          "disponible": true
+          "disponible": true,
+          "alergenos": []
         }
       ]
     }
