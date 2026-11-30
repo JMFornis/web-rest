@@ -6,20 +6,9 @@
   "direccion": "Rúa do Cardeal Payá, 8, bajo",
   "cp_ciudad": "15703 Santiago de Compostela, A Coruña",
   "telefono": "981 07 43 55",
-  "email": "",
-  "instagram": "",
-  "facebook": "",
-  "reservas_url": "",
-  "titular": "",
-  "nif": "",
-  "domicilio_fiscal": "",
-  "email_legal": "",
-  "registro_mercantil": "",
-  "mapa_lat": 42.8780248,
-  "mapa_lng": -8.5430355,
   "horario": [
     {
-      "dias": "Lunes a viernes",
+      "dias": "Martes a Viernes",
       "horas": "10:00–17:00 y 19:00–00:00"
     },
     {
@@ -27,11 +16,10 @@
       "horas": "10:30–00:00"
     },
     {
-      "dias": "Domingo",
+      "dias": "Domingos y Lunes ",
       "horas": "Cerrado"
     }
   ],
-  "aviso": "",
   "resenas": [
     {
       "texto": "Trato muy agradable, local bien decorado, comida perfecta y precio justo.",
@@ -54,5 +42,7 @@
       "autor": "Google"
     }
   ],
-  "valoracion": "4,4 ★ en Google · más de 950 opiniones"
+  "valoracion": "4,4 ★ en Google · más de 950 opiniones",
+  "mapa_lat": 42.8780248,
+  "mapa_lng": -8.5430355
 }
