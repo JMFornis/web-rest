@@ -118,3 +118,8 @@ legend{font-weight:700;padding:0 6px}
 .copias form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 .copias select{max-width:260px;margin:0}
 @media(max-width:600px){.barra nav{justify-content:flex-start}.cuerpo{padding:12px}.acciones-rapidas{width:100%}.acciones-rapidas .boton{flex:1}}
+.campo-color{margin:0 0 14px}
+.campo-color>label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+.campo-color input[type=color]{width:52px;height:38px;padding:2px;border:1px solid var(--linea);border-radius:6px;background:#fff;cursor:pointer}
+.campo-color .codigo-color{width:7.5em;padding:8px;border:1px solid var(--linea);border-radius:6px;font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace}
+.campo-imagen .vista[src*="subidas"]{object-fit:contain;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px}

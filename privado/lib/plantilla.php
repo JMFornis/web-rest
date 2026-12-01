@@ -29,6 +29,7 @@ function cabecera_publica(string $titulo, string $descripcion, string $raiz = '.
 <link rel="manifest" href="<?= $r ?>site.webmanifest">
 <link rel="preload" href="<?= $r ?>assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= $r ?>assets/css/estilos.css">
+<link rel="stylesheet" href="<?= $r ?>data/diseno.css">
 </head>
 <body data-pagina="reservas">
 <a class="saltar" href="#contenido">Saltar al contenido</a>

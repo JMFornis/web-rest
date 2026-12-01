@@ -99,14 +99,15 @@ domains/pepepaya.com/
 2. Revisa en *Ajustes* las **horas reservables** de cada día, el máximo de personas, el aforo y los días cerrados.
 3. Haz una reserva de prueba desde el móvil en `https://pepepaya.com/reservas/` con tu correo personal → te llega "solicitud recibida" y a reservas@ el aviso → en el panel pulsa **Confirmar** → te llega "reserva confirmada". Bórrala después.
 4. *Carta y web → Datos del local*: rellena los **datos LEGAL** (titular, NIF, domicilio, correo) y cambia el email a info@pepepaya.com.
-5. Entra en `https://pepepaya.com/qr/`, descarga los QR nuevos de la carta y los vinos e imprímelos.
+5. *Carta y web → Diseño*: logo propio, tipo de letra y colores de toda la web. Si un color dejaría textos sin leerse, el panel avisa y no lo guarda; *Versiones anteriores* deshace cualquier cambio.
+6. Entra en `https://pepepaya.com/qr/`, descarga los QR nuevos de la carta y los vinos e imprímelos.
 
 ## 9. Copias de seguridad
 
 - **Automáticas del hosting**: Hostinger Premium hace copia semanal; Business, diaria. Compruébalo en *Archivos → Copias de seguridad*.
 - **Tuyas, una vez al mes** (o antes de tocar algo): descarga con el Administrador de archivos
   - `privado/datos/pepepaya.sqlite` (las reservas y usuarios)
-  - `public_html/data/` (carta, vinos, sugerencias…) y `public_html/img/subidas/` (fotos subidas)
+  - `public_html/data/` (carta, vinos, sugerencias, diseño…) y `public_html/img/subidas/` (fotos subidas)
 - Además, cada vez que guardas un apartado de la carta, el panel guarda la versión anterior: *Carta y web → (apartado) → Versiones anteriores*.
 
 ## 10. Lista de seguridad

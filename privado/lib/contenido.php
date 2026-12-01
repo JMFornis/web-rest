@@ -4,6 +4,8 @@
    (los mismos campos que .pages.yml). Al guardar se valida todo y se guarda una copia de la versión anterior. */
 declare(strict_types=1);
 
+require_once __DIR__ . '/diseno.php';
+
 const ALERGENOS = ['Gluten', 'Crustáceos', 'Huevo', 'Pescado', 'Cacahuetes', 'Soja', 'Lácteos', 'Frutos secos', 'Apio', 'Mostaza', 'Sésamo', 'Sulfitos', 'Altramuces', 'Moluscos'];
 
 function f(string $n, string $l, string $t = 'string', array $extra = []): array { return ['n' => $n, 'l' => $l, 't' => $t] + $extra; }
@@ -70,6 +72,7 @@ function esquemas(): array {
             f('valoracion', 'Texto de valoración (ej. 4,4 ★ en Google)'),
             f('mapa_lat', 'Latitud del mapa', 'number'), f('mapa_lng', 'Longitud del mapa', 'number'),
         ]],
+        'diseno' => ['icono' => '🎨', 'titulo' => 'Diseño: logo, letras y colores', 'desc' => 'Cambia el logo, el tipo de letra y los colores de toda la web. Si un color no se leería bien, el panel te avisa y no lo guarda.', 'campos' => campos_diseno()],
     ];
 }
 
@@ -108,6 +111,15 @@ function limpiar_campos(array $campos, $datos, string $ruta = ''): array {
                 if ($v !== '' && (!preg_match('#^/img/[A-Za-z0-9_\-./]+\.(jpe?g|png|webp|gif|svg)$#i', $v) || str_contains($v, '..')))
                     throw new InvalidArgumentException("$donde: imagen no válida (súbela con el botón).");
                 $res[$c['n']] = $v; break;
+            case 'color':
+                $v = strtolower(linea($v ?? '', 7));
+                if ($v === '') $v = (string) ($c['def'] ?? '');
+                if (!preg_match('/^#[0-9a-f]{6}$/', $v)) throw new InvalidArgumentException("$donde: color no válido (formato #RRGGBB).");
+                $res[$c['n']] = $v; break;
+            case 'select':
+                $v = linea($v ?? '', 120);
+                $res[$c['n']] = in_array($v, $c['opc'], true) ? $v : (string) ($c['def'] ?? $c['opc'][0]);
+                break;
             case 'multi':
                 $v = is_array($v) ? array_values(array_intersect($c['opc'], $v)) : [];
                 $res[$c['n']] = $v; break;
@@ -131,6 +143,7 @@ function guardar_contenido(string $nombre, array $datos, string $usuario): void 
     $esq = esquemas()[$nombre] ?? null;
     if (!$esq) throw new InvalidArgumentException('Apartado desconocido.');
     $limpio = limpiar_campos($esq['campos'], $datos);
+    if ($nombre === 'diseno') validar_diseno($limpio);
     $json = json_encode($limpio, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     if ($json === false || strlen($json) > 1_500_000) throw new InvalidArgumentException('El contenido es demasiado grande.');
     $destino = ruta_datos($nombre);
@@ -147,6 +160,7 @@ function guardar_contenido(string $nombre, array $datos, string $usuario): void 
         @unlink($tmp);
         throw new RuntimeException('No se pudo guardar el archivo. Revisa los permisos de la carpeta data/.');
     }
+    if ($nombre === 'diseno') escribir_css_diseno($limpio);
     anotar($usuario, 'Editó ' . $esq['titulo']);
 }
 

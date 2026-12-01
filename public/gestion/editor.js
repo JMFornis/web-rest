@@ -50,6 +50,26 @@
       return { nodo: fs, valor: function () { return cajas.filter(function (x) { return x.checked; }).map(function (x) { return x.value; }); } };
     }
     if (c.t === "image") return imagenCampo(c, valor || "", id);
+    if (c.t === "select") {
+      var sel = el("select", { id: id });
+      c.opc.forEach(function (o) { var op = el("option", { value: o, texto: o }); sel.appendChild(op); });
+      sel.value = c.opc.indexOf(valor) >= 0 ? valor : (c.def || c.opc[0]);
+      return { nodo: el("label", { for: id }, [document.createTextNode(c.l), sel]), valor: function () { return sel.value; } };
+    }
+    if (c.t === "color") {
+      var inicial = /^#[0-9a-fA-F]{6}$/.test(valor || "") ? valor.toLowerCase() : (c.def || "#000000");
+      var paleta = el("input", { type: "color", id: id, "aria-label": c.l });
+      var codigo = el("input", { type: "text", maxlength: "7", clase: "codigo-color", "aria-label": c.l + " (código)", spellcheck: "false" });
+      var original = el("button", { type: "button", clase: "boton sec peq", texto: "Volver al original" });
+      paleta.value = inicial; codigo.value = inicial;
+      paleta.addEventListener("input", function () { codigo.value = paleta.value; });
+      codigo.addEventListener("input", function () { if (/^#[0-9a-fA-F]{6}$/.test(codigo.value)) paleta.value = codigo.value.toLowerCase(); });
+      original.addEventListener("click", function () { paleta.value = codigo.value = c.def; marcar(); });
+      return {
+        nodo: el("div", { clase: "campo-color" }, [el("label", { for: id, texto: c.l }), el("div", { clase: "botones" }, [paleta, codigo, c.def ? original : null])]),
+        valor: function () { return /^#[0-9a-fA-F]{6}$/.test(codigo.value) ? codigo.value.toLowerCase() : paleta.value; }
+      };
+    }
     var input;
     if (c.t === "text") { input = el("textarea", { id: id, rows: "3" }); input.value = valor || ""; }
     else {
