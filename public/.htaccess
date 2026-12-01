@@ -33,7 +33,8 @@ ErrorDocument 404 /404.html
     Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
   </FilesMatch>
   Header unset X-Powered-By
-  <FilesMatch "\.json$">
+  <FilesMatch "\.(json|css|js)$">
+    # El navegador comprueba si hay versión nueva (si no la hay, no se descarga otra vez)
     Header set Cache-Control "no-cache"
   </FilesMatch>
   <FilesMatch "\.(woff2|png|jpe?g|webp|svg|ico)$">

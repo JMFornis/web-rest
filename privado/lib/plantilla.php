@@ -28,8 +28,8 @@ function cabecera_publica(string $titulo, string $descripcion, string $raiz = '.
 <link rel="apple-touch-icon" href="<?= $r ?>img/apple-touch-icon.png">
 <link rel="manifest" href="<?= $r ?>site.webmanifest">
 <link rel="preload" href="<?= $r ?>assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="<?= $r ?>assets/css/estilos.css">
-<link rel="stylesheet" href="<?= $r ?>data/diseno.css">
+<link rel="stylesheet" href="<?= $r ?>assets/css/estilos.css?v=20261201b">
+<link rel="stylesheet" href="<?= $r ?>data/diseno.css?v=20261201b">
 </head>
 <body data-pagina="reservas">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -64,7 +64,7 @@ function pie_publico(string $raiz = '../', array $scripts = []): void {
     </div>
   </div>
 </footer>
-<script src="<?= $r ?>assets/js/app.js"></script>
+<script src="<?= $r ?>assets/js/app.js?v=20261201b"></script>
 <?php foreach ($scripts as $s): ?><script src="<?= $r . e($s) ?>"></script>
 <?php endforeach; ?>
 </body>
