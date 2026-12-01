@@ -1,0 +1,47 @@
+# Pepe Payá · configuración del servidor (Apache / LiteSpeed: Hostinger, Raiola, cPanel…)
+Options -Indexes
+DirectoryIndex index.html index.php
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # 1) Siempre HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # 2) Siempre sin "www" (una sola dirección: mejor para Google y para los QR)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+  # 3) Bloquear archivos ocultos (.git, .env…), copias y configuraciones
+  RewriteRule (^|/)\.(?!well-known/) - [F]
+  RewriteRule (^|/)_headers$ - [F]
+  RewriteRule \.(bak|old|orig|save|swp|sql|sqlite|db|log|ini|sh|md|yml|yaml|tmp)$ - [F,NC]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # La CSP de las páginas estáticas (las páginas PHP mandan la suya propia).
+  # Va en FilesMatch porque LiteSpeed (Hostinger) no entiende «Header setifempty».
+  <FilesMatch "\.html?$">
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  </FilesMatch>
+  Header unset X-Powered-By
+  <FilesMatch "\.(json|css|js)$">
+    # El navegador comprueba si hay versión nueva (si no la hay, no se descarga otra vez)
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(woff2|png|jpe?g|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>

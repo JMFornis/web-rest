@@ -1,7 +1,10 @@
 # Web de Pepe Payá · Vinoteca Restaurante
 
-Web estática (HTML + CSS + un poco de JavaScript), sin base de datos ni servidor propio.
-La web está en la carpeta `public/`. Todo el contenido editable vive en `public/data/` en archivos `.json`, que el propietario
+Web en HTML + CSS + un poco de JavaScript, con una pequeña parte en PHP para las **reservas online** y el **área privada `/gestion/`**.
+La web está en la carpeta `public/`; la configuración y la base de datos de reservas, en `privado/` (fuera de la zona pública).
+
+> **Para ponerla en pepepaya.com con reservas y correos, sigue [GUIA-HOSTING.md](GUIA-HOSTING.md).**
+ Todo el contenido editable vive en `public/data/` en archivos `.json`, que el propietario
 cambia desde un **panel con formularios** (Pages CMS). No hace falta saber programar.
 
 ## Por qué esta forma de hacerla
@@ -19,7 +22,9 @@ cambia desde un **panel con formularios** (Pages CMS). No hace falta saber progr
 | `/local/` | Fotos del local |
 | `/contacto/` | Dirección, horario, teléfono, mapa |
 | `/qr/` | Genera e imprime los dos QR (PNG/SVG y tarjetas para las mesas) |
-| `/admin/` | Acceso directo al panel de edición |
+| `/reservas/` | Formulario de reservas online (necesita el hosting con PHP) |
+| `/gestion/` | Área privada: reservas, carta, vinos, sugerencias, promociones, fotos, ajustes y usuarios |
+| `/admin/` | Acceso directo a la gestión |
 | `/aviso-legal/`, `/privacidad/`, `/cookies/` | Textos legales (LSSI-CE, RGPD, cookies) |
 
 Las direcciones `/carta/` y `/vinos/` **no cambian nunca**: los QR se imprimen una vez y siempre muestran la carta actualizada.
@@ -35,6 +40,9 @@ Doble clic en `ver-en-local.bat` (necesita Python). Se abre en http://localhost:
 - Entrar en `https://tudominio/qr/` y descargar o imprimir los dos QR.
 
 ## Editar la carta, vinos, sugerencias y promociones
+**En el hosting (pepepaya.com):** entrar en `https://pepepaya.com/gestion/` → *Carta y web*. Lo que se guarda aparece al momento en la web y en los QR.
+
+**Mientras siga solo en GitHub Pages (vista previa):**
 1. Ir a **https://app.pagescms.org** (o a `tudominio/admin/`) y entrar con la cuenta de GitHub.
 2. Elegir el proyecto. En el menú aparecen: ⭐ Sugerencias del día · 🎉 Promociones · 🍽️ Carta · 🍷 Vinos · 📷 Fotos · ℹ️ Datos del local.
 3. Cambiar lo que se quiera y pulsar **Guardar**. En 1-2 minutos está en la web y en los QR.
@@ -60,7 +68,9 @@ public/      ← la web (index.html, carta/, vinos/, local/, contacto/, qr/, adm
 public/data/ ← contenido editable (carta.json, vinos.json, sugerencias.json, promociones.json, galeria.json, local.json)
 public/img/  ← fotos (las que se suben desde el panel van aquí)
 public/assets/ ← estilos y JavaScript
-.pages.yml   ← configuración del panel de edición
+public/reservas/, public/gestion/, public/api/ ← reservas y área privada (PHP)
+privado/     ← configuración (config.php), código PHP común y base de datos SQLite. Va FUERA de public_html
+.pages.yml   ← configuración de Pages CMS (solo para la vista previa en GitHub)
 ```
 
 Ver también `SEGURIDAD-Y-LEGAL.md` (revisión de seguridad y normativa).

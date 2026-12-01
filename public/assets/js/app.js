@@ -224,8 +224,7 @@
       if (max) fotos = fotos.slice(0, max);
       if (!fotos.length) {
         var huecos = ["El local", "Jamón ibérico", "Tablas de quesos", "Nuestra bodega", "Tostas", "Pulpo a feira"].slice(0, max || 6);
-        var sello = document.querySelector(".logo .sello");
-        var icono = sello ? sello.outerHTML.replace('class="sello" ', "") : "";
+        var icono = '<span class="marca-hueco" aria-hidden="true">pepe payá</span>';
         destino.innerHTML = huecos.map(function (t) {
           return '<figure><div class="hueco-foto">' + icono + "<b>" + t + "</b><small>Próximamente</small></div></figure>";
         }).join("");

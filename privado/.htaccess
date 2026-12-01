@@ -1,0 +1,3 @@
+# Esta carpeta NO debe estar dentro de public_html. Si por error lo está, nadie puede abrirla.
+Require all denied
+Deny from all

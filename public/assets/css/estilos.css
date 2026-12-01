@@ -4,6 +4,7 @@
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url("../fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2")}
+@font-face{font-family:"Big Shoulders Inline";font-style:normal;font-weight:400 900;font-display:swap;src:url("../fonts/big-shoulders-inline-display-latin-700-normal.woff2") format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/inter-latin-500-normal.woff2") format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/inter-latin-600-normal.woff2") format("woff2")}
@@ -11,6 +12,7 @@
 
 /* ============ Tokens ============ */
 :root{
+  --marca:"Big Shoulders Inline", "Arial Narrow", sans-serif;
   --noche:#170d0e; --noche-2:#22131a; --vino:#5e1624; --vino-2:#7a2233; --vino-claro:#9c3a4b;
   --papel:#f6f0e6; --crema:#efe6d6; --blanco:#fffcf7; --tinta:#1f1615; --suave:#6b5a52;
   --oro:#c29a52; --oro-texto:#7d5a1e; --linea:#dccfb9; --linea-osc:rgba(232,207,160,.18);
@@ -20,7 +22,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--sans);color:var(--tinta);background:var(--papel);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:var(--sans);color:var(--tinta);background:var(--papel);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+.plato .nombre,.plato .desc,.pizarra h3,.promo h3,.promo p{overflow-wrap:anywhere;min-width:0}
 img{max-width:100%;display:block}
 a{color:var(--vino)}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0 0 .45em;letter-spacing:-.005em}
@@ -37,7 +40,7 @@ p{margin:0 0 1em}
 /* ============ Cabecera ============ */
 .cabecera{position:sticky;top:0;z-index:50;background:rgba(23,13,14,.94);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid var(--linea-osc)}
 .cabecera .contenedor{display:flex;align-items:center;justify-content:space-between;height:var(--cab);gap:12px}
-.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;min-width:0}
 .logo .sello{width:38px;height:38px;flex:none}
 .logo span{font-family:var(--serif);font-size:1.5rem;font-weight:700;line-height:1;letter-spacing:.01em}
 .logo small{display:block;font-family:var(--sans);font-size:.56rem;letter-spacing:.38em;text-transform:uppercase;color:var(--oro);font-weight:600;margin-top:4px}
@@ -166,7 +169,7 @@ button.btn{cursor:pointer;font-family:inherit}
 @media (max-width:860px){.resenas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding-bottom:10px;margin:0 -20px;padding-left:20px;padding-right:20px}
   .resena{flex:0 0 82%;scroll-snap-align:start}}
 .valoracion{text-align:center;color:var(--oro);font-weight:600;margin-top:36px;letter-spacing:.04em}
-.aviso-opiniones{font-size:.78rem;color:#9d8b7c;text-align:center;max-width:680px;margin:12px auto 0}
+.aviso-opiniones{font-size:.78rem;color:#a99686;text-align:center;max-width:680px;margin:12px auto 0}
 
 /* Galería */
 .galeria{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);grid-auto-rows:240px}
@@ -233,7 +236,7 @@ button.btn{cursor:pointer;font-family:inherit}
 .cambio-carta{text-align:center;margin:36px 0 0}
 
 /* ============ Pie ============ */
-.pie{background:#100909;color:#bfae9d;padding:64px 0 30px;font-size:.92rem}
+.pie{background:var(--noche-pie,#100909);color:#bfae9d;padding:64px 0 30px;font-size:.92rem}
 .pie a{color:#e8cfa0;text-decoration:none}
 .pie a:hover{text-decoration:underline}
 .pie .marca-pie{display:flex;align-items:center;gap:14px;margin-bottom:36px}
@@ -241,7 +244,7 @@ button.btn{cursor:pointer;font-family:inherit}
 .pie .marca-pie span{font-family:var(--serif);font-size:2rem;color:#fff;font-weight:700;line-height:1}
 .pie .rejilla{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px}
 .pie h3{color:var(--oro);font-family:var(--sans);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
-.pie .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:44px;padding-top:22px;font-size:.78rem;text-align:center;color:#8b796c}
+.pie .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:44px;padding-top:22px;font-size:.78rem;text-align:center;color:#a08e80}
 .pie .enlaces-legales{display:flex;gap:6px 20px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 .pie .enlaces-legales a{padding:6px 0}
 .pie .legal p{margin:0 0 8px}
@@ -301,3 +304,39 @@ button.btn{cursor:pointer;font-family:inherit}
 }
 .hero .contenido{margin:auto 0}
 @media (max-width:620px){.hero::before{display:none}.hero .contenido{padding:56px 20px 36px}.hero .sello-grande{width:76px;height:76px}}
+
+/* ============ Reservas ============ */
+.reservas{padding-top:32px}
+.reservas .intro{font-size:1.05rem;color:var(--suave)}
+.formulario{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:24px;margin-top:18px}
+.formulario .fila2,.formulario .fila3{display:grid;gap:0 16px;grid-template-columns:1fr}
+@media (min-width:620px){.formulario .fila2{grid-template-columns:1fr 1fr}.formulario .fila3{grid-template-columns:1.3fr .7fr 1fr}}
+.formulario .campo{margin:0 0 18px}
+.formulario label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+.formulario input[type=text],.formulario input[type=tel],.formulario input[type=email],.formulario input[type=date],.formulario select,.formulario textarea{
+  width:100%;font:inherit;padding:12px 14px;min-height:48px;border:1px solid #cdbda3;border-radius:var(--radio);background:#fff;color:var(--tinta)}
+.formulario textarea{min-height:90px;resize:vertical}
+.formulario input:focus,.formulario select:focus,.formulario textarea:focus{outline:2px solid var(--oro);outline-offset:1px;border-color:var(--oro)}
+.formulario select:disabled{background:#f1ece4;color:#8d7d70}
+.formulario .ayuda{display:block;font-weight:400;font-size:.82rem;color:var(--suave);margin-top:4px}
+label .ayuda{display:inline!important}
+.formulario .casilla label{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.formulario .casilla input{width:20px;height:20px;margin-top:2px;accent-color:var(--vino);flex:none}
+.formulario .con-error input,.formulario .con-error select,.formulario .con-error textarea{border-color:#b3261e;background:#fff8f7}
+.error-campo{display:block;color:#b3261e;font-size:.85rem;margin-top:4px;font-weight:500}
+.aviso.error{background:#fdecea;border-color:#f3b8b2;color:#8c1d18}
+.campo-trampa{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.rgpd{font-size:.78rem;color:var(--suave);line-height:1.55;background:var(--crema);padding:12px 14px;border-radius:var(--radio)}
+.caja-ok{background:var(--blanco);border:1px solid var(--linea);border-top:4px solid var(--oro);border-radius:var(--radio);padding:28px;text-align:center}
+.caja-ok h2{font-size:2.2rem}
+
+
+/* ============ Marca: «pepe payá» con la letra del cartel de la puerta ============ */
+.logo>span{font-family:var(--marca);font-weight:700;text-transform:lowercase;font-size:2.1rem;line-height:.85;letter-spacing:.02em}
+.logo small{font-size:.56rem;line-height:1.2;margin-top:6px}
+.hero h1{font-family:var(--marca);font-weight:700;text-transform:lowercase;font-size:clamp(4.6rem,22vw,11rem);line-height:.88;letter-spacing:.01em}
+.hero .sello-grande{display:none}
+.pie .marca-pie span{font-family:var(--marca);text-transform:lowercase;font-size:2.8rem;color:var(--oro)}
+.marca-hueco{font-family:var(--marca);font-weight:700;font-size:2.4rem;line-height:1;color:var(--oro);opacity:.8}
+@media (max-width:620px){.logo>span{font-size:1.8rem}}
+@media (max-width:360px){.logo>span{font-size:1.6rem}}
