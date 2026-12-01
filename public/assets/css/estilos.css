@@ -301,3 +301,28 @@ button.btn{cursor:pointer;font-family:inherit}
 }
 .hero .contenido{margin:auto 0}
 @media (max-width:620px){.hero::before{display:none}.hero .contenido{padding:56px 20px 36px}.hero .sello-grande{width:76px;height:76px}}
+
+/* ============ Reservas ============ */
+.reservas{padding-top:32px}
+.reservas .intro{font-size:1.05rem;color:var(--suave)}
+.formulario{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:24px;margin-top:18px}
+.formulario .fila2,.formulario .fila3{display:grid;gap:0 16px;grid-template-columns:1fr}
+@media (min-width:620px){.formulario .fila2{grid-template-columns:1fr 1fr}.formulario .fila3{grid-template-columns:1.3fr .7fr 1fr}}
+.formulario .campo{margin:0 0 18px}
+.formulario label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+.formulario input[type=text],.formulario input[type=tel],.formulario input[type=email],.formulario input[type=date],.formulario select,.formulario textarea{
+  width:100%;font:inherit;padding:12px 14px;min-height:48px;border:1px solid #cdbda3;border-radius:var(--radio);background:#fff;color:var(--tinta)}
+.formulario textarea{min-height:90px;resize:vertical}
+.formulario input:focus,.formulario select:focus,.formulario textarea:focus{outline:2px solid var(--oro);outline-offset:1px;border-color:var(--oro)}
+.formulario select:disabled{background:#f1ece4;color:#8d7d70}
+.formulario .ayuda{display:block;font-weight:400;font-size:.82rem;color:var(--suave);margin-top:4px}
+label .ayuda{display:inline!important}
+.formulario .casilla label{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.formulario .casilla input{width:20px;height:20px;margin-top:2px;accent-color:var(--vino);flex:none}
+.formulario .con-error input,.formulario .con-error select,.formulario .con-error textarea{border-color:#b3261e;background:#fff8f7}
+.error-campo{display:block;color:#b3261e;font-size:.85rem;margin-top:4px;font-weight:500}
+.aviso.error{background:#fdecea;border-color:#f3b8b2;color:#8c1d18}
+.campo-trampa{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.rgpd{font-size:.78rem;color:var(--suave);line-height:1.55;background:var(--crema);padding:12px 14px;border-radius:var(--radio)}
+.caja-ok{background:var(--blanco);border:1px solid var(--linea);border-top:4px solid var(--oro);border-radius:var(--radio);padding:28px;text-align:center}
+.caja-ok h2{font-size:2.2rem}

@@ -1,0 +1,195 @@
+<?php
+/* Edición de la carta, vinos, sugerencias, promociones, fotos y datos del local desde /gestion/.
+   Cada apartado es un archivo public/data/*.json. Los formularios se generan a partir de estos esquemas
+   (los mismos campos que .pages.yml). Al guardar se valida todo y se guarda una copia de la versión anterior. */
+declare(strict_types=1);
+
+const ALERGENOS = ['Gluten', 'Crustáceos', 'Huevo', 'Pescado', 'Cacahuetes', 'Soja', 'Lácteos', 'Frutos secos', 'Apio', 'Mostaza', 'Sésamo', 'Sulfitos', 'Altramuces', 'Moluscos'];
+
+function f(string $n, string $l, string $t = 'string', array $extra = []): array { return ['n' => $n, 'l' => $l, 't' => $t] + $extra; }
+function lista(string $n, string $l, array $campos, string $titulo = 'nombre'): array { return ['n' => $n, 'l' => $l, 't' => 'lista', 'campos' => $campos, 'titulo' => $titulo]; }
+
+function esquemas(): array {
+    return [
+        'sugerencias' => ['icono' => '⭐', 'titulo' => 'Sugerencias del día', 'desc' => 'Platos fuera de carta. Salen en la portada y arriba de la carta del QR.', 'campos' => [
+            f('activo', 'Mostrar sugerencias en la web', 'boolean', ['def' => true]),
+            f('titulo', 'Título'),
+            f('texto', 'Texto bajo el título'),
+            lista('platos', 'Platos sugeridos', [
+                f('nombre', 'Plato', 'string', ['req' => true]), f('descripcion', 'Descripción'),
+                f('precio', 'Precio (ej. 14,50 € o S/M)'), f('disponible', 'Disponible', 'boolean', ['def' => true]),
+            ]),
+        ]],
+        'promociones' => ['icono' => '🎉', 'titulo' => 'Promociones', 'desc' => 'Ofertas y eventos. Con fecha «Hasta» desaparecen solas al pasar el día.', 'campos' => [
+            lista('promociones', 'Promociones', [
+                f('titulo', 'Título', 'string', ['req' => true]), f('texto', 'Texto', 'text'), f('imagen', 'Imagen (opcional)', 'image'),
+                f('desde', 'Desde (opcional)', 'date'), f('hasta', 'Hasta (opcional, se oculta sola al pasar la fecha)', 'date'),
+                f('activa', 'Activa', 'boolean', ['def' => true]), f('mostrar_en_carta', 'Mostrar también en la carta del QR', 'boolean', ['def' => true]),
+            ], 'titulo'),
+        ]],
+        'carta' => ['icono' => '🍽️', 'titulo' => 'Carta de comida', 'desc' => 'La carta del QR de comida. Desmarca «Disponible» si un plato se agota.', 'campos' => [
+            f('titulo', 'Título'),
+            f('nota_alergenos', 'Nota al pie (alérgenos, IVA…)', 'text'),
+            lista('secciones', 'Secciones', [
+                f('nombre', 'Nombre de la sección', 'string', ['req' => true]), f('nota', 'Nota de la sección (opcional)'),
+                lista('platos', 'Platos', [
+                    f('nombre', 'Plato', 'string', ['req' => true]), f('descripcion', 'Descripción (opcional)'),
+                    f('precio', 'Precio (ej. 18,00 € o S/M)'), f('alergenos', 'Alérgenos', 'multi', ['opc' => ALERGENOS]),
+                    f('destacado', 'Marcar como recomendado', 'boolean', ['def' => false]),
+                    f('disponible', 'Disponible (desmarca si se agota)', 'boolean', ['def' => true]),
+                ]),
+            ]),
+        ]],
+        'vinos' => ['icono' => '🍷', 'titulo' => 'Carta de vinos', 'desc' => 'La carta del QR de vinos.', 'campos' => [
+            f('titulo', 'Título'),
+            f('nota', 'Nota al pie', 'text'),
+            lista('secciones', 'Secciones', [
+                f('nombre', 'Sección (Blancos, Tintos…)', 'string', ['req' => true]),
+                lista('vinos', 'Vinos', [
+                    f('nombre', 'Vino', 'string', ['req' => true]), f('bodega', 'Bodega'), f('zona', 'Denominación / zona'), f('uva', 'Uva'),
+                    f('descripcion', 'Nota de cata (opcional)'), f('precio_copa', 'Precio copa (vacío si no se sirve por copa)'),
+                    f('precio_botella', 'Precio botella'), f('destacado', 'Marcar como recomendado', 'boolean', ['def' => false]),
+                    f('disponible', 'Disponible', 'boolean', ['def' => true]),
+                ]),
+            ]),
+        ]],
+        'galeria' => ['icono' => '📷', 'titulo' => 'Fotos del local', 'desc' => 'Fotos propias del local y de los platos (JPG o PNG, máx. 8 MB; se reducen solas).', 'campos' => [
+            lista('fotos', 'Fotos', [f('imagen', 'Foto', 'image', ['req' => true]), f('texto', 'Pie de foto (opcional)')], 'texto'),
+        ]],
+        'local' => ['icono' => 'ℹ️', 'titulo' => 'Datos del local, horario y opiniones', 'desc' => 'Dirección, horario, redes, aviso temporal y datos legales del titular.', 'campos' => [
+            f('nombre', 'Nombre'), f('subtitulo', 'Subtítulo'), f('eslogan', 'Frase de portada', 'text'),
+            f('foto_portada', 'Foto de portada (opcional)', 'image'),
+            f('aviso', 'Aviso temporal (vacaciones, cierre…). Déjalo vacío para no mostrar nada'),
+            f('sobre_nosotros', 'Sobre nosotros', 'text'), f('direccion', 'Dirección'), f('cp_ciudad', 'Código postal y ciudad'),
+            f('telefono', 'Teléfono'), f('email', 'Email'), f('instagram', 'Instagram (enlace completo)', 'url'), f('facebook', 'Facebook (enlace completo)', 'url'),
+            f('reservas_url', 'Enlace de reservas externo (déjalo vacío para usar las reservas de esta web)', 'url'),
+            f('titular', 'LEGAL · Titular (nombre o razón social)'), f('nif', 'LEGAL · NIF / CIF'), f('domicilio_fiscal', 'LEGAL · Domicilio social'),
+            f('email_legal', 'LEGAL · Email para privacidad y contacto'), f('registro_mercantil', 'LEGAL · Datos del Registro Mercantil (solo sociedades)'),
+            lista('horario', 'Horario', [f('dias', 'Días'), f('horas', 'Horas')], 'dias'),
+            lista('resenas', 'Opiniones destacadas', [f('texto', 'Opinión', 'text'), f('autor', 'Fuente o autor')], 'autor'),
+            f('valoracion', 'Texto de valoración (ej. 4,4 ★ en Google)'),
+            f('mapa_lat', 'Latitud del mapa', 'number'), f('mapa_lng', 'Longitud del mapa', 'number'),
+        ]],
+    ];
+}
+
+function ruta_datos(string $nombre): string { return PUBLICA . '/data/' . $nombre . '.json'; }
+
+function leer_contenido(string $nombre): array {
+    $f = ruta_datos($nombre);
+    $d = is_file($f) ? json_decode((string) file_get_contents($f), true) : [];
+    return is_array($d) ? $d : [];
+}
+
+/** Limpia un valor según su esquema. Lanza InvalidArgumentException con un mensaje claro si algo no vale. */
+function limpiar_campos(array $campos, $datos, string $ruta = ''): array {
+    if (!is_array($datos)) $datos = [];
+    $res = [];
+    foreach ($campos as $c) {
+        $v = $datos[$c['n']] ?? null;
+        $donde = trim($ruta . ' › ' . $c['l'], ' ›');
+        switch ($c['t']) {
+            case 'boolean': $res[$c['n']] = $v === null ? (bool) ($c['def'] ?? false) : (bool) $v; break;
+            case 'number':
+                if ($v === '' || $v === null) { $res[$c['n']] = null; break; }
+                if (!is_numeric($v)) throw new InvalidArgumentException("$donde: debe ser un número.");
+                $res[$c['n']] = $v + 0; break;
+            case 'text': $res[$c['n']] = texto($v ?? '', 4000); break;
+            case 'date':
+                $v = linea($v ?? '', 10);
+                if ($v !== '' && !fecha_valida($v)) throw new InvalidArgumentException("$donde: fecha no válida.");
+                $res[$c['n']] = $v; break;
+            case 'url':
+                $v = linea($v ?? '', 500);
+                if ($v !== '' && !preg_match('#^https?://[^\s<>"]+$#i', $v)) throw new InvalidArgumentException("$donde: tiene que empezar por https://");
+                $res[$c['n']] = $v; break;
+            case 'image':
+                $v = linea($v ?? '', 300);
+                if ($v !== '' && (!preg_match('#^/img/[A-Za-z0-9_\-./]+\.(jpe?g|png|webp|gif|svg)$#i', $v) || str_contains($v, '..')))
+                    throw new InvalidArgumentException("$donde: imagen no válida (súbela con el botón).");
+                $res[$c['n']] = $v; break;
+            case 'multi':
+                $v = is_array($v) ? array_values(array_intersect($c['opc'], $v)) : [];
+                $res[$c['n']] = $v; break;
+            case 'lista':
+                $items = [];
+                foreach (array_values(is_array($v) ? $v : []) as $i => $it) {
+                    if (count($items) >= 500) break;
+                    $items[] = limpiar_campos($c['campos'], $it, $donde . ' ' . ($i + 1));
+                }
+                $res[$c['n']] = $items; break;
+            default: $res[$c['n']] = linea($v ?? '', 300);
+        }
+        if (!empty($c['req']) && ($res[$c['n']] === '' || $res[$c['n']] === null)) throw new InvalidArgumentException("$donde: es obligatorio.");
+    }
+    // Conserva claves que existan en el archivo pero no en el esquema (por compatibilidad), solo si son texto simple
+    foreach ($datos as $k => $v) if (!array_key_exists($k, $res) && is_string($k) && preg_match('/^[a-z_]{1,40}$/', $k) && (is_scalar($v) || $v === null)) $res[$k] = is_string($v) ? linea($v, 300) : $v;
+    return $res;
+}
+
+function guardar_contenido(string $nombre, array $datos, string $usuario): void {
+    $esq = esquemas()[$nombre] ?? null;
+    if (!$esq) throw new InvalidArgumentException('Apartado desconocido.');
+    $limpio = limpiar_campos($esq['campos'], $datos);
+    $json = json_encode($limpio, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($json === false || strlen($json) > 1_500_000) throw new InvalidArgumentException('El contenido es demasiado grande.');
+    $destino = ruta_datos($nombre);
+    // Copia de la versión anterior (se guardan las 30 últimas de cada apartado)
+    $copias = DATOS . '/copias';
+    if (!is_dir($copias)) mkdir($copias, 0700, true);
+    if (is_file($destino)) copy($destino, $copias . '/' . $nombre . '-' . date('Ymd-His') . '.json');
+    $viejas = glob($copias . '/' . $nombre . '-*.json') ?: [];
+    rsort($viejas);
+    foreach (array_slice($viejas, 30) as $v) @unlink($v);
+    // Escritura atómica: primero a un temporal y luego se renombra
+    $tmp = $destino . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    if (file_put_contents($tmp, $json . "\n", LOCK_EX) === false || !rename($tmp, $destino)) {
+        @unlink($tmp);
+        throw new RuntimeException('No se pudo guardar el archivo. Revisa los permisos de la carpeta data/.');
+    }
+    anotar($usuario, 'Editó ' . $esq['titulo']);
+}
+
+function copias_de(string $nombre): array {
+    $l = glob(DATOS . '/copias/' . $nombre . '-*.json') ?: [];
+    rsort($l);
+    return array_map(fn($f) => basename($f), $l);
+}
+
+/**
+ * Sube una imagen: comprueba que de verdad es una imagen, la vuelve a generar (quita datos ocultos y metadatos GPS)
+ * y la reduce a 2000 px como máximo. Devuelve la ruta pública "/img/subidas/…".
+ */
+function subir_imagen(array $f): string {
+    if (($f['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name'])) throw new InvalidArgumentException('No ha llegado ninguna imagen.');
+    if ($f['size'] > 8 * 1024 * 1024) throw new InvalidArgumentException('La imagen pesa más de 8 MB.');
+    $tipo = (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);
+    $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$tipo] ?? null;
+    if (!$ext || !@getimagesize($f['tmp_name'])) throw new InvalidArgumentException('Solo se admiten fotos JPG, PNG o WebP.');
+    $dir = PUBLICA . '/img/subidas';
+    if (!is_dir($dir)) mkdir($dir, 0755, true);
+    $nombre = date('Ym') . '-' . bin2hex(random_bytes(6));
+    if (function_exists('imagecreatefromstring')) {
+        $img = @imagecreatefromstring((string) file_get_contents($f['tmp_name']));
+        if (!$img) throw new InvalidArgumentException('La imagen está dañada.');
+        if ($ext === 'jpg' && function_exists('exif_read_data')) {   // gira las fotos del móvil según su orientación
+            $o = (int) (@exif_read_data($f['tmp_name'])['Orientation'] ?? 1);
+            if (in_array($o, [3, 6, 8], true)) $img = imagerotate($img, [3 => 180, 6 => -90, 8 => 90][$o], 0);
+        }
+        $w = imagesx($img); $h = imagesy($img); $max = 2000;
+        if (max($w, $h) > $max) {
+            $k = $max / max($w, $h);
+            $n = imagecreatetruecolor((int) round($w * $k), (int) round($h * $k));
+            imagealphablending($n, false); imagesavealpha($n, true);
+            imagecopyresampled($n, $img, 0, 0, 0, 0, imagesx($n), imagesy($n), $w, $h);
+            $img = $n;
+        }
+        if ($ext === 'png') { imagesavealpha($img, true); $ok = imagepng($img, "$dir/$nombre.png", 7); }
+        elseif ($ext === 'webp' && function_exists('imagewebp')) { $ok = imagewebp($img, "$dir/$nombre.webp", 82); }
+        else { $ext = 'jpg'; $ok = imagejpeg($img, "$dir/$nombre.jpg", 82); }
+        if (!$ok) throw new RuntimeException('No se pudo guardar la imagen.');
+    } else {
+        if (!move_uploaded_file($f['tmp_name'], "$dir/$nombre.$ext")) throw new RuntimeException('No se pudo guardar la imagen.');
+    }
+    return "/img/subidas/$nombre.$ext";
+}

@@ -1,0 +1,8 @@
+# Los datos son públicos (los lee la web), pero no se ejecuta nada aquí
+Options -Indexes
+<FilesMatch "\.(tmp|php\d?|phtml)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
