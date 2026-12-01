@@ -6,6 +6,7 @@
 declare(strict_types=1);
 
 const DISENO_DEF = [
+    'fuente_marca' => 'Big Shoulders Inline (la del cartel de la puerta)',
     'fuente_titulos' => 'Cormorant Garamond (la de ahora)',
     'fuente_texto' => 'Inter (la de ahora)',
     'color_principal' => '#5e1624',
@@ -29,6 +30,10 @@ function fuentes_titulos(): array {
         'Inter' => ['"Inter", system-ui, sans-serif', null, null],
     ];
 }
+/** Letras para el nombre «pepe payá» (cabecera, portada y pie) */
+function fuentes_marca(): array {
+    return ['Big Shoulders Inline (la del cartel de la puerta)' => ['"Big Shoulders Inline", "Arial Narrow", sans-serif', null, null]] + fuentes_titulos();
+}
 function fuentes_texto(): array {
     return [
         'Inter (la de ahora)' => ['"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif', null, null],
@@ -41,13 +46,14 @@ function fuentes_texto(): array {
 
 function campos_diseno(): array {
     return [
+        f('fuente_marca', 'Letra del nombre «pepe payá» (cabecera, portada y pie)', 'select', ['opc' => array_keys(fuentes_marca()), 'def' => DISENO_DEF['fuente_marca']]),
         f('fuente_titulos', 'Letra de los títulos y del nombre', 'select', ['opc' => array_keys(fuentes_titulos()), 'def' => DISENO_DEF['fuente_titulos']]),
         f('fuente_texto', 'Letra del texto (carta, precios, menús)', 'select', ['opc' => array_keys(fuentes_texto()), 'def' => DISENO_DEF['fuente_texto']]),
         f('color_principal', 'Color principal (botones y títulos de la carta)', 'color', ['def' => DISENO_DEF['color_principal']]),
         f('color_acento', 'Color de detalle (el dorado de cabecera, portada y pie)', 'color', ['def' => DISENO_DEF['color_acento']]),
         f('color_oscuro', 'Color de fondo oscuro (cabecera, portada y pie). Tiene que ser muy oscuro', 'color', ['def' => DISENO_DEF['color_oscuro']]),
         f('color_fondo', 'Color de fondo claro (páginas de carta y vinos). Tiene que ser muy claro', 'color', ['def' => DISENO_DEF['color_fondo']]),
-        f('logo', 'Logo propio (opcional). Mejor PNG con fondo transparente. Sustituye al sello «PP»', 'image'),
+        f('logo', 'Logo propio (opcional). Mejor PNG con fondo transparente. Sale junto al nombre en la cabecera, la portada y el pie', 'image'),
         f('logo_tamano', 'Tamaño del logo', 'select', ['opc' => ['Normal', 'Pequeño', 'Grande'], 'def' => 'Normal']),
         f('logo_con_nombre', 'Mostrar el nombre «Pepe Payá» al lado del logo en la cabecera', 'boolean', ['def' => true]),
     ];
@@ -97,7 +103,7 @@ function css_diseno(array $d): string {
     $d += DISENO_DEF;
     $raiz = '../assets/fonts/';
     $out = []; $vars = []; $caras = [];
-    foreach ([['fuente_titulos', fuentes_titulos(), '--serif'], ['fuente_texto', fuentes_texto(), '--sans']] as [$k, $lista, $var]) {
+    foreach ([['fuente_marca', fuentes_marca(), '--marca'], ['fuente_titulos', fuentes_titulos(), '--serif'], ['fuente_texto', fuentes_texto(), '--sans']] as [$k, $lista, $var]) {
         if (($d[$k] ?? '') === DISENO_DEF[$k] || !isset($lista[$d[$k]])) continue;
         [$pila, $normal, $negrita] = $lista[$d[$k]];
         $vars[] = "$var:$pila";
@@ -120,6 +126,9 @@ function css_diseno(array $d): string {
     if ($o !== DISENO_DEF['color_oscuro']) { $vars[] = "--noche:$o"; $vars[] = '--noche-2:' . mezcla($o, $p, 0.12); $vars[] = '--noche-pie:' . mezcla($o, '#000000', 0.3); }
     if ($f !== DISENO_DEF['color_fondo']) { $vars[] = "--papel:$f"; $vars[] = '--crema:' . mezcla($f, '#000000', 0.03); }
     if ($vars) $out[] = ':root{' . implode(';', $vars) . '}';
+    // Las letras normales son mucho más anchas que la del cartel: se reduce el tamaño del nombre para que quepa
+    if (($d['fuente_marca'] ?? DISENO_DEF['fuente_marca']) !== DISENO_DEF['fuente_marca'])
+        $out[] = '.logo>span{font-size:1.5rem;line-height:1}.hero h1{font-size:clamp(3.2rem,12vw,8rem);line-height:1}.pie .marca-pie span{font-size:2rem}@media (max-width:620px){.logo>span{font-size:1.25rem}}';
 
     if ($d['logo'] !== '' && preg_match('#^/img/[A-Za-z0-9_\-./]+\.(jpe?g|png|webp)$#i', $d['logo']) && !str_contains($d['logo'], '..')) {
         $esc = ['Pequeño' => 0.8, 'Normal' => 1.0, 'Grande' => 1.3][$d['logo_tamano']] ?? 1.0;
@@ -127,7 +136,7 @@ function css_diseno(array $d): string {
         $alto = round(44 * $esc); $ancho = round(170 * $esc);
         $out[] = '.logo .sello,.hero .sello-grande svg,.pie .marca-pie svg{display:none}';
         $out[] = '.logo::before{content:"";flex:none;width:' . $ancho . 'px;max-width:46vw;height:' . $alto . 'px;background:' . $u . ' left center/contain no-repeat}';
-        $out[] = '.hero .sello-grande{width:min(' . round(320 * $esc) . 'px,80vw);height:' . round(110 * $esc) . 'px;background:' . $u . ' center/contain no-repeat}';
+        $out[] = '.hero .sello-grande{display:block;margin:0 auto 26px;width:min(' . round(320 * $esc) . 'px,80vw);height:' . round(110 * $esc) . 'px;background:' . $u . ' center/contain no-repeat}';
         $out[] = '.pie .marca-pie::before{content:"";flex:none;width:' . round(180 * $esc) . 'px;max-width:60vw;height:' . round(56 * $esc) . 'px;background:' . $u . ' left center/contain no-repeat}';
         $tope = empty($d['logo_con_nombre']) ? '60vw' : '32vw';
         $out[] = '@media (max-width:620px){.logo::before{height:' . round(36 * $esc) . 'px;width:' . round(130 * $esc) . 'px;max-width:' . $tope . '}.hero .sello-grande{height:' . round(84 * $esc) . 'px}}';

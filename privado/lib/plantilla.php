@@ -35,7 +35,7 @@ function cabecera_publica(string $titulo, string $descripcion, string $raiz = '.
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
   <nav class="contenedor" aria-label="Principal">
-    <a class="logo" href="<?= $r ?>" aria-label="Pepe Payá, inicio"><?= str_replace('<svg ', '<svg class="sello" ', SELLO_SVG) ?><span>Pepe Payá<small>Vinoteca · Restaurante</small></span></a>
+    <a class="logo" href="<?= $r ?>" aria-label="Pepe Payá, inicio"><span>Pepe Payá<small>Vinoteca · Restaurante</small></span></a>
     <button class="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
     <ul class="menu" id="menu-principal">
       <li><a href="<?= $r ?>carta/">Carta</a></li>
@@ -55,7 +55,7 @@ function pie_publico(string $raiz = '../', array $scripts = []): void {
     ?>
 <footer class="pie">
   <div class="contenedor">
-    <div class="marca-pie"><?= SELLO_SVG ?><span>Pepe Payá</span></div>
+    <div class="marca-pie"><span>Pepe Payá</span></div>
     <div class="rejilla" id="pie-datos"></div>
     <div class="legal">
       <div class="enlaces-legales"><a href="<?= $r ?>aviso-legal/">Aviso legal</a><a href="<?= $r ?>privacidad/">Política de privacidad</a><a href="<?= $r ?>cookies/">Política de cookies</a></div>

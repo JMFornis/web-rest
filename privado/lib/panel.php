@@ -126,7 +126,7 @@ function cabecera_panel(string $titulo, string $activa = ''): void {
 </head>
 <body data-pendientes="<?= $pend ?>">
 <header class="barra">
-  <a class="marca" href="./"><?= SELLO_SVG ?><span>Gestión <small>Pepe Payá</small></span></a>
+  <a class="marca" href="./"><span>Gestión <small>Pepe Payá</small></span></a>
   <?php if ($u): ?>
   <nav aria-label="Panel">
     <?php foreach ($menu as $k => $t): ?>

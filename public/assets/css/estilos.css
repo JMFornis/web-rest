@@ -4,6 +4,7 @@
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url("../fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2")}
+@font-face{font-family:"Big Shoulders Inline";font-style:normal;font-weight:400 900;font-display:swap;src:url("../fonts/big-shoulders-inline-display-latin-700-normal.woff2") format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/inter-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/inter-latin-500-normal.woff2") format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/inter-latin-600-normal.woff2") format("woff2")}
@@ -11,6 +12,7 @@
 
 /* ============ Tokens ============ */
 :root{
+  --marca:"Big Shoulders Inline", "Arial Narrow", sans-serif;
   --noche:#170d0e; --noche-2:#22131a; --vino:#5e1624; --vino-2:#7a2233; --vino-claro:#9c3a4b;
   --papel:#f6f0e6; --crema:#efe6d6; --blanco:#fffcf7; --tinta:#1f1615; --suave:#6b5a52;
   --oro:#c29a52; --oro-texto:#7d5a1e; --linea:#dccfb9; --linea-osc:rgba(232,207,160,.18);
@@ -328,5 +330,13 @@ label .ayuda{display:inline!important}
 .caja-ok{background:var(--blanco);border:1px solid var(--linea);border-top:4px solid var(--oro);border-radius:var(--radio);padding:28px;text-align:center}
 .caja-ok h2{font-size:2.2rem}
 
-/* Pantallas muy estrechas: el nombre del logo un poco más pequeño */
-@media (max-width:360px){.logo span{font-size:1.15rem}}
+
+/* ============ Marca: «pepe payá» con la letra del cartel de la puerta ============ */
+.logo>span{font-family:var(--marca);font-weight:700;text-transform:lowercase;font-size:2.1rem;line-height:.85;letter-spacing:.02em}
+.logo small{font-size:.56rem;line-height:1.2;margin-top:6px}
+.hero h1{font-family:var(--marca);font-weight:700;text-transform:lowercase;font-size:clamp(4.6rem,22vw,11rem);line-height:.88;letter-spacing:.01em}
+.hero .sello-grande{display:none}
+.pie .marca-pie span{font-family:var(--marca);text-transform:lowercase;font-size:2.8rem;color:var(--oro)}
+.marca-hueco{font-family:var(--marca);font-weight:700;font-size:2.4rem;line-height:1;color:var(--oro);opacity:.8}
+@media (max-width:620px){.logo>span{font-size:1.8rem}}
+@media (max-width:360px){.logo>span{font-size:1.6rem}}
