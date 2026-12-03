@@ -1,0 +1,31 @@
+/* Pepe Payá · portada «Bodegón»: escena 3D a sangre con el texto encima, a la izquierda */
+.bodegon-hero{position:relative;display:block;grid-template-columns:none;background:#1c0b0f;color:#efe2c6;min-height:min(calc(100svh - var(--cab)),900px);overflow:hidden;border-bottom:0;isolation:isolate}
+.bodegon{position:absolute;inset:0;z-index:-1}
+.bodegon canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .9s var(--ease-out)}
+.bodegon.listo canvas{opacity:1}
+/* sin WebGL: un fondo de mesa cálido para que el texto se lea igual */
+.bodegon.sin-3d{background:radial-gradient(120% 90% at 75% 70%,#4a2a18 0%,#2a1410 45%,#1c0b0f 100%)}
+/* velo a la izquierda para que el texto se lea sobre la escena */
+.bodegon-hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(28,11,15,.92) 0%,rgba(28,11,15,.72) 32%,rgba(28,11,15,0) 58%)}
+.bodegon-texto{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-height:inherit;padding-top:clamp(48px,8vh,96px);padding-bottom:clamp(40px,7vh,80px)}
+.bodegon-texto>*{max-width:560px}
+.bodegon-hero h1{font-family:var(--marca);font-weight:700;text-transform:lowercase;color:var(--paja);font-size:clamp(4rem,9vw,8.6rem);line-height:.82;padding-bottom:.18em;margin:0 0 0 -.04em;white-space:nowrap;letter-spacing:0;max-width:none}
+.bodegon-hero .rotulo{color:var(--paja-2)}
+.bodegon-hero .rotulo i{background:var(--paja)}
+.bodegon-hero .eslogan{color:#e6d6bf;max-width:34ch}
+.bodegon-hero .ficha{border-top-color:rgba(236,217,138,.25)}
+.bodegon-hero .ficha dt{color:#cdb79c}
+.bodegon-hero .ficha dd,.bodegon-hero .ficha a{color:#fbf3e2}
+.bodegon-hero .ficha a:hover{color:var(--paja)}
+.bodegon-hero .ficha .estado.abierto::before{background:#6fcf8e}
+.bodegon-hero .ficha .estado.cerrado::before{background:#ff8a7a}
+.bodegon-hero :focus-visible{outline-color:var(--paja)}
+
+@media (max-width:860px){
+  .bodegon-hero{min-height:0;display:flex;flex-direction:column}
+  .bodegon{position:relative;inset:auto;height:clamp(260px,46svh,440px);z-index:0}
+  .bodegon-hero::before{inset:auto 0 0 0;top:clamp(200px,calc(46svh - 60px),380px);height:60px;background:linear-gradient(180deg,rgba(28,11,15,0),#1c0b0f)}
+  .bodegon-texto{min-height:0;padding-top:4px;padding-bottom:36px}
+  .bodegon-hero h1{font-size:clamp(3.4rem,17vw,6rem)}
+  .ficha div{grid-template-columns:84px 1fr}
+}
