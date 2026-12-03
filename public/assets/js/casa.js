@@ -39,3 +39,13 @@
     }
   }
 })();
+
+/* Vídeo de portada: aparece cuando hay imagen; se pausa fuera de pantalla */
+(function () {
+  var v = document.getElementById("video-portada"); if (!v) return;
+  var mostrar = function () { v.classList.add("listo"); };
+  if (v.readyState >= 2) mostrar(); else v.addEventListener("loadeddata", mostrar);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+  }).observe(v);
+})();
