@@ -1,0 +1,100 @@
+/* Pepe Payá · portada alternativa «La copa»
+   Misma letra y misma carta que «La puerta»; cambia solo la portada.
+   Movimiento (criterio Emil Kowalski): una sola escena al cargar, la copa se sirve;
+   el texto entra en ola corta; nada se mueve después. */
+:root{
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+}
+
+/* ---------- Portada ---------- */
+.copa-hero{background:var(--piedra);color:var(--tinta);border-bottom:2px solid var(--tinta)}
+.copa-rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:24px clamp(32px,6vw,96px);align-items:center;padding-top:clamp(48px,9vh,104px);padding-bottom:clamp(48px,8vh,96px)}
+.copa-hero h1{font-family:var(--marca);font-weight:700;text-transform:lowercase;color:var(--mencia-2);font-size:clamp(4.4rem,12.5vw,11.5rem);line-height:.82;padding-bottom:.18em;margin:0 0 0 -.04em;white-space:nowrap;letter-spacing:0}
+.copa-hero .rotulo{display:flex;align-items:center;gap:14px;font-family:var(--rotulo);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(1.1rem,2.2vw,1.5rem);color:var(--tinta);margin:.4em 0 22px}
+.copa-hero .rotulo i{width:7px;height:7px;background:var(--mencia-2);transform:rotate(45deg);display:inline-block}
+.copa-hero .eslogan{max-width:36ch;font-size:clamp(1.05rem,1.5vw,1.22rem);line-height:1.55;color:var(--suave);margin:0 0 32px}
+.acciones-copa{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.estado-linea{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:28px 0 0;padding-top:16px;border-top:1px solid var(--linea);font-size:.95rem;color:var(--suave)}
+.estado-linea .estado{display:inline-flex;align-items:center;gap:9px;color:var(--tinta)}
+.estado-linea .estado::before{width:9px;height:9px;box-shadow:none}
+.estado-linea .estado.abierto::before{background:#2f7a4a}
+.estado-linea .estado.cerrado::before{background:var(--mencia-3)}
+.estado-linea a{color:var(--mencia-2);font-weight:600;text-decoration:none}
+.estado-linea a::before{content:"Tel. ";font-weight:400;color:var(--suave)}
+.estado-linea a:hover{text-decoration:underline}
+
+/* ---------- La copa ---------- */
+.copa{margin:0;justify-self:center;width:100%;max-width:340px}
+.copa svg{display:block;width:100%;height:auto;overflow:visible}
+.copa .cristal path{fill:none;stroke:var(--mencia-2);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.copa .cristal-luz path{fill:none;stroke:var(--piedra);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.copa .brillo{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:3;stroke-linecap:round}
+.copa .ola{fill:var(--mencia)}
+.copa .chorro{fill:var(--mencia);clip-path:inset(100% 0 0 0)}  /* reposo: sin chorro */
+.copa .vino{transform:none}                                       /* reposo: copa servida */
+
+/* Escena de carga: cae el chorro, sube el vino, se corta el chorro, la superficie se calma */
+.js .copa .chorro{animation:chorro 1.8s linear .35s both}
+.js .copa .vino{animation:llenar 1.4s var(--ease-out) .65s both}
+.js .copa .ola{animation:ola 1.6s linear .65s 2}
+@keyframes chorro{
+  0%{clip-path:inset(0 0 100% 0);animation-timing-function:var(--ease-out)}
+  22%{clip-path:inset(0 0 0 0)}
+  78%{clip-path:inset(0 0 0 0);animation-timing-function:var(--ease-out)}
+  100%{clip-path:inset(100% 0 0 0)}
+}
+@keyframes llenar{from{transform:translateY(124px)}to{transform:none}}
+@keyframes ola{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+
+/* Texto: una ola corta, el nombre primero */
+.js .entra{animation:entra .6s var(--ease-out) both}
+.js .e1{animation-delay:0ms}
+.js .e2{animation-delay:100ms;animation-duration:.5s}
+.js .e3{animation-delay:170ms;animation-duration:.5s}
+.js .e4{animation-delay:220ms;animation-duration:.5s}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .js .entra{animation:fundido .4s ease both!important}
+  .js .copa .chorro,.js .copa .vino,.js .copa .ola{animation:none!important}
+}
+@keyframes fundido{from{opacity:0}}
+
+/* Móvil: la copa al lado del texto, dentro de la primera pantalla */
+@media (max-width:760px){
+  .copa-rejilla{grid-template-columns:minmax(0,1fr) 104px;grid-template-areas:"nombre nombre" "rotulo rotulo" "eslogan copa" "acciones acciones" "estado estado";gap:0 16px;align-items:start;padding-top:36px;padding-bottom:40px}
+  .copa-texto{display:contents}
+  .copa-hero h1{grid-area:nombre;font-size:clamp(3.6rem,22vw,7rem)}
+  .copa-hero .rotulo{grid-area:rotulo;margin:.3em 0 20px}
+  .copa-hero .eslogan{grid-area:eslogan;margin-bottom:26px}
+  .copa{grid-area:copa;max-width:104px;margin-top:-6px}
+  .acciones-copa{grid-area:acciones}
+  .estado-linea{grid-area:estado}
+}
+
+/* ---------- Hoy en la casa ---------- */
+.hoy-rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,6vw,88px);align-items:start}
+.hoy h2{font-size:clamp(3rem,7vw,5.2rem);margin-bottom:24px}
+.hoy-texto{font-size:1.12rem;line-height:1.65;color:#efe2c6;max-width:50ch}
+.hoy .enlace-flecha{color:var(--paja)}
+.hoy-tablas{display:grid;gap:18px}
+.hoy .promo{background:var(--mencia-2)!important;border:1px solid var(--linea-osc)}
+.hoy .rejilla{display:grid;gap:18px}
+@media (max-width:860px){.hoy-rejilla{grid-template-columns:1fr}}
+
+/* ---------- Mostrador de especialidades: rejilla de 3 con nombre grande ---------- */
+.mostrador{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--tinta)}
+.mostrador li{padding:26px 28px 30px 0;border-bottom:1px solid var(--linea)}
+.mostrador li:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--linea)}
+.mostrador h3{font-size:clamp(2.4rem,4.5vw,3.6rem);margin:0 0 10px;color:var(--mencia-2)}
+.mostrador p{margin:0;color:var(--suave);max-width:34ch}
+@media (max-width:860px){
+  .mostrador{grid-template-columns:1fr 1fr}
+  .mostrador li,.mostrador li:not(:nth-child(3n+1)){padding:20px 16px 22px 0;border-left:0}
+  .mostrador li:nth-child(2n){padding-left:16px;border-left:1px solid var(--linea)}
+}
+@media (max-width:480px){
+  .mostrador{grid-template-columns:1fr}
+  .mostrador li,.mostrador li:nth-child(2n){padding:18px 0;border-left:0}
+}
