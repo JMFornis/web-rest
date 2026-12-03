@@ -12,9 +12,9 @@
 :root{
   --mencia:#4d0d1d; --mencia-2:#6b1528; --mencia-3:#86203a;
   --paja:#ecd98a; --paja-2:#f6eab8;
-  --piedra:#e7e5df; --piedra-2:#d9d6ce; --granito:#3b3a37; --granito-2:#2c2b29;
+  --piedra:#f6f0e6; --piedra-2:#efe6d6; --granito:#3b3a37; --granito-2:#2c2b29;
   --botella:#173328; --botella-2:#21453a;
-  --tinta:#1c1717; --suave:#57514c; --linea:#c9c5bb; --linea-osc:rgba(236,217,138,.22);
+  --tinta:#1c1717; --suave:#57514c; --linea:#dccfb9; --linea-osc:rgba(236,217,138,.22);
   /* el resto de la web hereda estos nombres */
   --noche:#2a0812; --noche-2:#3a0b18; --vino:#6b1528; --vino-2:#86203a; --vino-claro:#a83a52;
   --papel:var(--piedra); --crema:var(--piedra-2); --blanco:#f3f2ee;
@@ -202,7 +202,7 @@ h3{font-size:1.6rem}
 .cabecera-carta p{color:var(--paja-2);letter-spacing:.18em;font-size:.75rem}
 .cabecera-carta h1{color:var(--paja);font-size:clamp(3.4rem,14vw,5.5rem);line-height:.9}
 .cabecera-carta h1 em{color:var(--paja)}
-.nav-secciones{background:rgba(231,229,223,.97);border-bottom:2px solid var(--tinta)}
+.nav-secciones{background:rgba(246,240,230,.97);border-bottom:2px solid var(--tinta)}
 .nav-secciones a{border-radius:0;color:var(--tinta);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem}
 .nav-secciones a.activo{background:var(--mencia-2);color:#fff}
 .carta-seccion h2{text-align:left;font-size:clamp(2.6rem,10vw,3.4rem);border-bottom:2px solid var(--tinta);padding-bottom:8px;margin-bottom:4px}
