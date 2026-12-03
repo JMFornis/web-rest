@@ -72,10 +72,10 @@ h3{font-size:1.6rem}
 .puerta::before{display:none}
 .puerta-rejilla{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"nombre nombre" "texto cartel";gap:28px 60px;align-items:end;align-content:center;padding-top:clamp(40px,8vh,96px);padding-bottom:clamp(32px,6vh,72px);flex:1}
 .puerta-nombre{grid-area:nombre}.puerta-texto{grid-area:texto}.cartel{grid-area:cartel}
-.puerta h1{font-family:var(--marca);font-weight:700;text-transform:lowercase;color:var(--paja);font-size:clamp(4.4rem,17.5vw,15.5rem);line-height:.82;white-space:nowrap;letter-spacing:0;margin:0 0 .12em;margin-left:-.04em}
-.rotulo{display:flex;align-items:center;gap:14px;font-family:var(--rotulo);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(1.15rem,2.4vw,1.6rem);color:var(--paja);margin:.9em 0 0}
+.puerta h1{font-family:var(--marca);font-weight:700;text-transform:lowercase;color:var(--paja);font-size:clamp(4.4rem,17.5vw,15.5rem);line-height:.82;white-space:nowrap;padding-bottom:.2em;letter-spacing:0;margin:0 0 .12em;margin-left:-.04em}
+.rotulo{display:flex;align-items:center;gap:14px;font-family:var(--rotulo);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(1.15rem,2.4vw,1.6rem);color:var(--paja);margin:.6em 0 0}
 .rotulo i{width:7px;height:7px;background:currentColor;transform:rotate(45deg);display:inline-block}
-.puerta .eslogan{max-width:34ch;font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.5;color:#efe2c6;margin:0 0 36px;text-align:left}
+.puerta p.eslogan{max-width:34ch;font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.5;color:#efe2c6;margin:0 0 36px;text-align:left}
 .acciones-puerta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px}
 .enlace-puerta{display:inline-flex;align-items:center;gap:8px;color:var(--paja-2);text-decoration:none;font-weight:600;padding:12px 0;border-bottom:2px solid rgba(236,217,138,.45);transition:border-color .25s var(--ease)}
 .enlace-puerta:hover{border-color:var(--paja)}
@@ -113,7 +113,7 @@ h3{font-size:1.6rem}
   .placa .estado{font-size:1.4rem}
   .placa-tel{border:0;padding:0;margin:0}
   .rotulo{margin-bottom:0}
-  .puerta .eslogan{margin-bottom:26px}
+  .puerta p.eslogan{margin-bottom:26px}
 }
 
 /* ---------- Secciones ---------- */
