@@ -78,6 +78,7 @@
       var nav = navigator.languages || [navigator.language || "es"];
       for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (/^(es|gl|en|fr|ca|eu|pt)$/.test(c)) { preferido = c; break; } }
       if (preferido === "ca" || preferido === "eu" || preferido === "pt") preferido = "es";
+      if (!preferido) preferido = "en";   // alemán, italiano…: la versión en inglés
     }
     if (preferido && preferido !== IDIOMA && (guardado || IDIOMA === "es")) {
       var destino = document.querySelector('a[data-idioma="' + preferido + '"]');

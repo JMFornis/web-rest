@@ -1,0 +1,519 @@
+{
+    "textos": {
+        "4,4 ★ en Google · más de 950 opiniones": {
+            "gl": "4,4 ★ en Google · máis de 950 opinións",
+            "en": "4.4 ★ on Google · over 950 reviews",
+            "fr": "4,4 ★ sur Google · plus de 950 avis"
+        },
+        "A la parrilla, con pimientos de Padrón": {
+            "gl": "Á grella, con pementos de Padrón",
+            "en": "Grilled, with Padrón peppers",
+            "fr": "Grillée, avec des piments de Padrón"
+        },
+        "Abanico ibérico con risotto de verduras": {
+            "gl": "Abano ibérico con risotto de verduras",
+            "en": "Iberian pork skirt with vegetable risotto",
+            "fr": "Abanico ibérique et risotto de légumes"
+        },
+        "Albariño": {
+            "gl": "Albariño",
+            "en": "Albariño",
+            "fr": "Albariño",
+            "manual": [
+                "gl",
+                "en",
+                "fr"
+            ]
+        },
+        "Anchoas del Cantábrico 00 con piquillos y Queso de Tetilla": {
+            "gl": "Anchoas do Cantábrico 00 con pementos do piquillo e Queixo Tetilla",
+            "en": "Cantabrian 00 anchovies with piquillo peppers and Tetilla cheese",
+            "fr": "Anchois de Cantabrie 00, piquillos et fromage Tetilla"
+        },
+        "Arroz negro de calamar y alioli": {
+            "gl": "Arroz negro de lura e allo-aceite",
+            "en": "Black squid-ink rice with alioli",
+            "fr": "Riz noir à l'encre de calamar et aïoli"
+        },
+        "Blancos": {
+            "gl": "Brancos",
+            "en": "White",
+            "fr": "Blancs"
+        },
+        "Bolsa de plástico para llevar": {
+            "gl": "Bolsa de plástico para levar",
+            "en": "Plastic takeaway bag",
+            "fr": "Sac plastique à emporter"
+        },
+        "Calamar de potera a la andaluza": {
+            "gl": "Lura de poteira á andaluza",
+            "en": "Line-caught squid, Andalusian style (fried)",
+            "fr": "Calamar de ligne frit à l'andalouse"
+        },
+        "Carnes": {
+            "gl": "Carnes",
+            "en": "Meat",
+            "fr": "Viandes"
+        },
+        "Carta": {
+            "gl": "Carta",
+            "en": "Menu",
+            "fr": "Carte"
+        },
+        "Carta de vinos": {
+            "gl": "Carta de viños",
+            "en": "Wine list",
+            "fr": "Carte des vins"
+        },
+        "Cava Brut Nature": {
+            "gl": "Cava Brut Nature",
+            "en": "Cava Brut Nature",
+            "fr": "Cava Brut Nature",
+            "manual": [
+                "gl",
+                "en",
+                "fr"
+            ]
+        },
+        "Cecina de buey con AOVE": {
+            "gl": "Cecina de boi con AOVE",
+            "en": "Cured ox beef with extra virgin olive oil",
+            "fr": "Cecina de bœuf à l'huile d'olive vierge extra"
+        },
+        "Cecina de vacuno selección con lascas de Parmigiano": {
+            "gl": "Cecina de vacún selección con lascas de Parmigiano",
+            "en": "Selected cured beef with Parmigiano shavings",
+            "fr": "Cecina de bœuf sélection et copeaux de parmesan"
+        },
+        "Cerrado": {
+            "gl": "Pechado",
+            "en": "Closed",
+            "fr": "Fermé"
+        },
+        "Chipirones a la plancha": {
+            "gl": "Chipiróns á prancha",
+            "en": "Grilled baby squid",
+            "fr": "Chipirons à la plancha"
+        },
+        "Con aceite de ajo y perejil": {
+            "gl": "Con aceite de allo e perexil",
+            "en": "With garlic and parsley oil",
+            "fr": "À l'huile d'ail et de persil"
+        },
+        "Consultar": {
+            "gl": "Consultar",
+            "en": "Ask",
+            "fr": "Nous consulter"
+        },
+        "Consulte con nuestro personal en caso de alergia o intolerancia alimentaria (posibles trazas en cocina). Precios con IVA incluido. S/M: según mercado.": {
+            "gl": "Consulte co noso persoal en caso de alerxia ou intolerancia alimentaria (posibles trazas na cociña). Prezos con IVE incluído. S/M: segundo mercado.",
+            "en": "Please ask our staff if you have a food allergy or intolerance (traces may be present from the kitchen). Prices include VAT. S/M: market price.",
+            "fr": "Veuillez consulter notre personnel en cas d'allergie ou d'intolérance alimentaire (traces possibles en cuisine). Prix TVA comprise. S/M : selon le marché."
+        },
+        "Crianza": {
+            "gl": "Crianza",
+            "en": "Crianza (oak-aged)",
+            "fr": "Crianza (élevé en fût)"
+        },
+        "Croca de Angus": {
+            "gl": "Croca de Angus",
+            "en": "Angus rump (croca)",
+            "fr": "Croca d'Angus (pointe de culotte)"
+        },
+        "Domingos y Lunes": {
+            "gl": "Domingos e luns",
+            "en": "Sundays and Mondays",
+            "fr": "Dimanche et lundi"
+        },
+        "Dulces y generosos": {
+            "gl": "Doces e xenerosos",
+            "en": "Sweet and fortified",
+            "fr": "Doux et vins mutés"
+        },
+        "Embutidos y quesos": {
+            "gl": "Embutidos e queixos",
+            "en": "Cured meats and cheeses",
+            "fr": "Charcuterie et fromages"
+        },
+        "En Pepe Payá cocinamos producto de calidad sin complicaciones: ibéricos cortados al momento, quesos seleccionados, tostas, pulpo a feira y carnes a la parrilla. Todo pensado para compartir y acompañar con vinos gallegos y de toda España, en un local acogedor en pleno Ensanche compostelano.": {
+            "gl": "En Pepe Payá cociñamos produto de calidade sen complicacións: ibéricos cortados no momento, queixos seleccionados, tostas, polbo á feira e carnes á grella. Todo pensado para compartir e acompañar con viños galegos e de toda España, nun local acolledor en pleno Ensanche compostelán.",
+            "en": "At Pepe Payá we cook quality produce without fuss: Iberian ham carved to order, selected cheeses, tostas, Galician-style octopus and grilled meat. Everything is made for sharing, with wines from Galicia and all over Spain, in a cosy spot in the heart of Santiago's Ensanche.",
+            "fr": "Chez Pepe Payá, nous cuisinons de bons produits sans chichis : ibériques tranchés à la minute, fromages sélectionnés, tostas, poulpe à la galicienne et viandes grillées. Tout est pensé pour être partagé, avec des vins de Galice et de toute l'Espagne, dans un lieu chaleureux en plein Ensanche de Saint-Jacques."
+        },
+        "Ensalada de aguacate con ventresca y tomate": {
+            "gl": "Ensalada de aguacate con ventresca e tomate",
+            "en": "Avocado salad with tuna belly and tomato",
+            "fr": "Salade d'avocat, ventrèche de thon et tomate"
+        },
+        "Ensalada de cecina con burrata, pimientos del piquillo asados y frutos secos": {
+            "gl": "Ensalada de cecina con burrata, pementos do piquillo asados e froitos secos",
+            "en": "Cured beef salad with burrata, roasted piquillo peppers and nuts",
+            "fr": "Salade de cecina, burrata, piquillos rôtis et fruits secs"
+        },
+        "Ensaladas": {
+            "gl": "Ensaladas",
+            "en": "Salads",
+            "fr": "Salades"
+        },
+        "Entrantes": {
+            "gl": "Entrantes",
+            "en": "Starters",
+            "fr": "Entrées"
+        },
+        "Fino": {
+            "gl": "Fino",
+            "en": "Fino",
+            "fr": "Fino",
+            "manual": [
+                "gl",
+                "en",
+                "fr"
+            ]
+        },
+        "Fresco, aromático y salino. Perfecto con marisco y pescado.": {
+            "gl": "Fresco, aromático e salino. Perfecto con marisco e peixe.",
+            "en": "Fresh, aromatic and saline. Perfect with seafood and fish.",
+            "fr": "Frais, aromatique et salin. Parfait avec fruits de mer et poisson."
+        },
+        "Fuera de carta, según mercado. Pregunte a nuestro personal.": {
+            "gl": "Fóra de carta, segundo mercado. Pregunte ao noso persoal.",
+            "en": "Off the menu, depending on the market. Please ask our staff.",
+            "fr": "Hors carte, selon le marché. Demandez à notre personnel."
+        },
+        "Godello": {
+            "gl": "Godello",
+            "en": "Godello",
+            "fr": "Godello",
+            "manual": [
+                "gl",
+                "en",
+                "fr"
+            ]
+        },
+        "Godeval Cepas Vellas": {
+            "gl": "Godeval Cepas Vellas",
+            "en": "Godeval Cepas Vellas",
+            "fr": "Godeval Cepas Vellas",
+            "manual": [
+                "gl",
+                "en",
+                "fr"
+            ]
+        },
+        "Hamburguesa de ternera gallega": {
+            "gl": "Hamburguesa de tenreira galega",
+            "en": "Galician veal burger",
+            "fr": "Burger de veau de Galice"
+        },
+        "Huevos": {
+            "gl": "Ovos",
+            "en": "Eggs",
+            "fr": "Œufs"
+        },
+        "Huevos con jamón ibérico, patatas y ralladura de trufa": {
+            "gl": "Ovos con xamón ibérico, patacas e ralladura de trufa",
+            "en": "Eggs with Iberian ham, potatoes and grated truffle",
+            "fr": "Œufs au jambon ibérique, pommes de terre et truffe râpée"
+        },
+        "Huevos fritos con espárragos trigueros, pimientos del piquillo y cecina": {
+            "gl": "Ovos fritidos con espárragos verdes, pementos do piquillo e cecina",
+            "en": "Fried eggs with wild asparagus, piquillo peppers and cured beef",
+            "fr": "Œufs au plat, asperges vertes, piquillos et cecina"
+        },
+        "Huevos rotos con langostinos al ajillo con gulas y verduritas de temporada": {
+            "gl": "Ovos rotos con lagostinos ao allo con gulas e verduras de tempada",
+            "en": "Broken eggs with garlic prawns, gulas and seasonal vegetables",
+            "fr": "Œufs cassés, gambas à l'ail, gulas et petits légumes de saison"
+        },
+        "Ideal con embutidos e ibéricos.": {
+            "gl": "Ideal con embutidos e ibéricos.",
+            "en": "Ideal with cured meats and Iberian ham.",
+            "fr": "Idéal avec la charcuterie et les ibériques."
+        },
+        "Imprescindible con el jamón ibérico.": {
+            "gl": "Imprescindible co xamón ibérico.",
+            "en": "A must with Iberian ham.",
+            "fr": "Incontournable avec le jambon ibérique."
+        },
+        "Jamón ibérico Dehesa de Extremadura": {
+            "gl": "Xamón ibérico Dehesa de Extremadura",
+            "en": "Dehesa de Extremadura Iberian ham",
+            "fr": "Jambon ibérique Dehesa de Extremadura"
+        },
+        "Jamón, embutidos, quesos, tostas, carnes y pescados, con una buena copa de vino en el corazón de Santiago.": {
+            "gl": "Xamón, embutidos, queixos, tostas, carnes e peixes, cunha boa copa de viño no corazón de Santiago.",
+            "en": "Ham, cured meats, cheeses, tostas, meat and fish, with a good glass of wine in the heart of Santiago.",
+            "fr": "Jambon, charcuterie, fromages, tostas, viandes et poissons, avec un bon verre de vin au cœur de Saint-Jacques."
+        },
+        "Langostinos crujientes": {
+            "gl": "Lagostinos crocantes",
+            "en": "Crispy king prawns",
+            "fr": "Gambas croustillantes"
+        },
+        "Ligero y floral, el clásico de la casa.": {
+            "gl": "Lixeiro e floral, o clásico da casa.",
+            "en": "Light and floral, the house classic.",
+            "fr": "Léger et floral, le classique de la maison."
+        },
+        "Martes a Viernes": {
+            "gl": "Martes a venres",
+            "en": "Tuesday to Friday",
+            "fr": "Du mardi au vendredi"
+        },
+        "Mencía": {
+            "gl": "Mencía",
+            "en": "Mencía",
+            "fr": "Mencía",
+            "manual": [
+                "gl",
+                "en",
+                "fr"
+            ]
+        },
+        "Merluza en tempura": {
+            "gl": "Pescada en tempura",
+            "en": "Hake in tempura",
+            "fr": "Merlu en tempura"
+        },
+        "Nuestras croquetas de la casa": {
+            "gl": "As nosas croquetas da casa",
+            "en": "Our house croquettes",
+            "fr": "Nos croquettes maison"
+        },
+        "Pan y para llevar": {
+            "gl": "Pan e para levar",
+            "en": "Bread and takeaway",
+            "fr": "Pain et à emporter"
+        },
+        "Para acompañar carnes a la parrilla.": {
+            "gl": "Para acompañar carnes á grella.",
+            "en": "To go with grilled meat.",
+            "fr": "Pour accompagner les viandes grillées."
+        },
+        "Para acompañar los postres y quesos curados.": {
+            "gl": "Para acompañar as sobremesas e os queixos curados.",
+            "en": "To go with desserts and aged cheeses.",
+            "fr": "Pour accompagner les desserts et les fromages affinés."
+        },
+        "Parrillada de carnes": {
+            "gl": "Grellada de carnes",
+            "en": "Mixed grill",
+            "fr": "Grillade de viandes"
+        },
+        "Pedro Ximénez": {
+            "gl": "Pedro Ximénez",
+            "en": "Pedro Ximénez",
+            "fr": "Pedro Ximénez",
+            "manual": [
+                "gl",
+                "en",
+                "fr"
+            ]
+        },
+        "Pescados": {
+            "gl": "Peixes",
+            "en": "Fish",
+            "fr": "Poissons"
+        },
+        "Picaña de Angus con patatas gajo": {
+            "gl": "Picaña de Angus con patacas en gallos",
+            "en": "Angus picanha with potato wedges",
+            "fr": "Picanha d'Angus et quartiers de pommes de terre"
+        },
+        "Postres": {
+            "gl": "Sobremesas",
+            "en": "Desserts",
+            "fr": "Desserts"
+        },
+        "Pregunte por nuestros vinos por copa del día. Precios con IVA incluido.": {
+            "gl": "Pregunte polos nosos viños por copa do día. Prezos con IVE incluído.",
+            "en": "Ask about our wines by the glass of the day. Prices include VAT.",
+            "fr": "Demandez nos vins au verre du jour. Prix TVA comprise."
+        },
+        "Puerros confitados a la parrilla con burrata y almendra tostada": {
+            "gl": "Porros confitados á grella con burrata e améndoa tostada",
+            "en": "Grilled confit leeks with burrata and toasted almonds",
+            "fr": "Poireaux confits grillés, burrata et amandes grillées"
+        },
+        "Pulpo a feira": {
+            "gl": "Polbo á feira",
+            "en": "Pulpo a feira (Galician-style octopus)",
+            "fr": "Pulpo a feira (poulpe à la galicienne)"
+        },
+        "Pulpo al ajo": {
+            "gl": "Polbo ao allo",
+            "en": "Octopus with garlic",
+            "fr": "Poulpe à l'ail"
+        },
+        "Ración de pan": {
+            "gl": "Ración de pan",
+            "en": "Bread",
+            "fr": "Pain"
+        },
+        "Ración de pan con tomate": {
+            "gl": "Ración de pan con tomate",
+            "en": "Bread with tomato",
+            "fr": "Pain à la tomate"
+        },
+        "Revuelto de setas con trigueros, verduritas y queso del país": {
+            "gl": "Revolto de cogomelos con espárragos verdes, verduras e queixo do país",
+            "en": "Scrambled eggs with mushrooms, wild asparagus, vegetables and Galician cheese",
+            "fr": "Brouillade aux champignons, asperges vertes, petits légumes et fromage galicien"
+        },
+        "Ribeiro": {
+            "gl": "Ribeiro",
+            "en": "Ribeiro",
+            "fr": "Ribeiro",
+            "manual": [
+                "gl",
+                "en",
+                "fr"
+            ]
+        },
+        "Roble": {
+            "gl": "Roble",
+            "en": "Roble (lightly oaked)",
+            "fr": "Roble (boisé léger)"
+        },
+        "Rosado": {
+            "gl": "Rosado",
+            "en": "Rosé",
+            "fr": "Rosé"
+        },
+        "Rosados y espumosos": {
+            "gl": "Rosados e espumosos",
+            "en": "Rosé and sparkling",
+            "fr": "Rosés et effervescents"
+        },
+        "Salteado de pulpo, ajo y San Simón": {
+            "gl": "Salteado de polbo, allo e San Simón",
+            "en": "Sautéed octopus with garlic and San Simón cheese",
+            "fr": "Poêlée de poulpe, ail et fromage San Simón"
+        },
+        "Sugerencias del día": {
+            "gl": "Suxestións do día",
+            "en": "Today's specials",
+            "fr": "Suggestions du jour"
+        },
+        "Sábado": {
+            "gl": "Sábado",
+            "en": "Saturday",
+            "fr": "Samedi"
+        },
+        "Tabla + botella": {
+            "gl": "Táboa + botella",
+            "en": "Board + bottle",
+            "fr": "Planche + bouteille"
+        },
+        "Tabla de embutidos": {
+            "gl": "Táboa de embutidos",
+            "en": "Cured meat board",
+            "fr": "Planche de charcuterie"
+        },
+        "Tabla de embutidos o de quesos con una botella de vino de la casa. Pregunta por el precio especial.": {
+            "gl": "Táboa de embutidos ou de queixos cunha botella de viño da casa. Pregunta polo prezo especial.",
+            "en": "A cured meat or cheese board with a bottle of house wine. Ask about the special price.",
+            "fr": "Planche de charcuterie ou de fromages avec une bouteille de vin maison. Demandez le prix spécial."
+        },
+        "Tabla de quesos selección Pepe Payá": {
+            "gl": "Táboa de queixos selección Pepe Payá",
+            "en": "Pepe Payá selection cheese board",
+            "fr": "Plateau de fromages sélection Pepe Payá"
+        },
+        "Tarta de queso invertida": {
+            "gl": "Torta de queixo invertida",
+            "en": "Deconstructed cheesecake",
+            "fr": "Cheesecake renversé"
+        },
+        "Tempura de verduras": {
+            "gl": "Tempura de verduras",
+            "en": "Vegetable tempura",
+            "fr": "Tempura de légumes"
+        },
+        "Tintos": {
+            "gl": "Tintos",
+            "en": "Red",
+            "fr": "Rouges"
+        },
+        "Tiramisú": {
+            "gl": "Tiramisú",
+            "en": "Tiramisu",
+            "fr": "Tiramisu"
+        },
+        "Torrija de nata y crema con helado de vainilla": {
+            "gl": "Torrija de nata e crema con xeado de vainilla",
+            "en": "Torrija (Spanish French toast) with cream, custard and vanilla ice cream",
+            "fr": "Torrija (pain perdu espagnol) à la crème et glace vanille"
+        },
+        "Tortilla de patatas": {
+            "gl": "Tortilla de patacas",
+            "en": "Spanish potato omelette",
+            "fr": "Tortilla de pommes de terre"
+        },
+        "Tosta de cecina con pimientos asados, queso azul y nueces": {
+            "gl": "Tosta de cecina con pementos asados, queixo azul e noces",
+            "en": "Tosta with cured beef, roasted peppers, blue cheese and walnuts",
+            "fr": "Tosta de cecina, poivrons rôtis, fromage bleu et noix"
+        },
+        "Tosta de jamón ibérico con huevos fritos y espárragos trigueros": {
+            "gl": "Tosta de xamón ibérico con ovos fritidos e espárragos verdes",
+            "en": "Tosta with Iberian ham, fried eggs and wild asparagus",
+            "fr": "Tosta au jambon ibérique, œufs au plat et asperges vertes"
+        },
+        "Tosta de lomo ibérico con pesto, tomate seco y queso parmesano": {
+            "gl": "Tosta de lombo ibérico con pesto, tomate seco e queixo parmesano",
+            "en": "Tosta with Iberian pork loin, pesto, sun-dried tomato and Parmesan",
+            "fr": "Tosta d'échine ibérique, pesto, tomate séchée et parmesan"
+        },
+        "Tosta de salmón ahumado con aguacate, tomate seco y burrata": {
+            "gl": "Tosta de salmón afumado con aguacate, tomate seco e burrata",
+            "en": "Tosta with smoked salmon, avocado, sun-dried tomato and burrata",
+            "fr": "Tosta au saumon fumé, avocat, tomate séchée et burrata"
+        },
+        "Tosta de vegetales asados y salsa romesco": {
+            "gl": "Tosta de vexetais asados e salsa romesco",
+            "en": "Tosta with roasted vegetables and romesco sauce",
+            "fr": "Tosta de légumes rôtis et sauce romesco"
+        },
+        "Tostas": {
+            "gl": "Tostas",
+            "en": "Tostas (open toasts)",
+            "fr": "Tostas (tartines)"
+        },
+        "Táper para llevar": {
+            "gl": "Táper para levar",
+            "en": "Takeaway container",
+            "fr": "Boîte à emporter"
+        },
+        "Untuoso y elegante, con notas de fruta blanca.": {
+            "gl": "Untuoso e elegante, con notas de froita branca.",
+            "en": "Rich and elegant, with notes of white fruit.",
+            "fr": "Onctueux et élégant, avec des notes de fruits blancs."
+        },
+        "Verdejo": {
+            "gl": "Verdejo",
+            "en": "Verdejo",
+            "fr": "Verdejo",
+            "manual": [
+                "gl",
+                "en",
+                "fr"
+            ]
+        },
+        "Vinoteca · Restaurante": {
+            "gl": "Viñoteca · Restaurante",
+            "en": "Wine bar · Restaurant",
+            "fr": "Bar à vins · Restaurant"
+        },
+        "Viñedo heroico del Sil. Fruta roja y frescura atlántica.": {
+            "gl": "Viñedo heroico do Sil. Froita vermella e frescura atlántica.",
+            "en": "Heroic vineyards of the Sil. Red fruit and Atlantic freshness.",
+            "fr": "Vignoble héroïque du Sil. Fruits rouges et fraîcheur atlantique."
+        },
+        "Zamburiñas del Pacífico con papada ibérica y ajada": {
+            "gl": "Zamburiñas do Pacífico con papada ibérica e allada",
+            "en": "Pacific queen scallops with Iberian pork jowl and Galician garlic sauce",
+            "fr": "Pétoncles du Pacifique, joue de porc ibérique et sauce à l'ail galicienne"
+        }
+    }
+}
