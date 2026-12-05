@@ -233,26 +233,3 @@ h3{font-size:1.6rem}
   .btn-menu{order:1}
 }
 @media print{.idiomas{display:none}}
-
-/* Fundido (crossfade) al cambiar de pestaña del menú: la cabecera se queda quieta y el contenido se funde */
-@view-transition{navigation:auto}
-.cabecera{view-transition-name:cabecera}
-::view-transition-group(root){animation-duration:280ms}
-::view-transition-old(root){animation:pp-sale 180ms cubic-bezier(.4,0,1,1) both}
-::view-transition-new(root){animation:pp-entra 280ms cubic-bezier(.16,1,.3,1) both}
-@keyframes pp-sale{to{opacity:0;filter:blur(2px)}}
-@keyframes pp-entra{from{opacity:0;filter:blur(2px)}}
-
-/* Lupa (magnification) al pasar el ratón por el menú: crece la opción y un poco sus vecinas */
-@media (hover:hover) and (pointer:fine) and (min-width:821px){
-  .menu li{transition:transform 220ms cubic-bezier(.16,1,.3,1)}
-  .menu li:hover{transform:scale(1.16)}
-  .menu li:has(+ li:hover),.menu li:hover + li{transform:scale(1.07)}
-  .menu li.cta:hover{transform:scale(1.08)}
-  .menu:hover li:not(.cta):not(:hover):not(:has(+ li:hover)):not(li:hover + li){opacity:.78}
-  .menu li{transition-property:transform,opacity}
-}
-@media (prefers-reduced-motion:reduce){
-  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
-  .menu li,.menu li:hover,.menu li:has(+ li:hover),.menu li:hover + li{transform:none!important;transition:none}
-}
