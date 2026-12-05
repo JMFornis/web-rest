@@ -16,7 +16,8 @@
   cargar("sugerencias").then(function (S) {
     var platos = (S.platos || []).filter(function (p) { return p.disponible !== false && p.nombre; });
     var grupo = document.getElementById("grupo-platos");
-    if (!S.activo || !platos.length) { grupo.hidden = true; return; }
+    if (!S.activo || !platos.length) return;
+    grupo.hidden = false;
     document.getElementById("tablero-platos").innerHTML = platos.slice(0, 4).map(function (p) {
       return fila(p.nombre.trim(), p.precio, p.descripcion);
     }).join("");
@@ -25,9 +26,9 @@
   cargar("vinos").then(function (V) {
     var secs = (V.secciones || []).map(function (s) { return (s.vinos || []).filter(function (v) { return v.disponible !== false && v.nombre; }); });
     var elegidos = [], vistos = {};
-    function meter(v) { var k = v.nombre.toLowerCase(); if (vistos[k] || elegidos.length >= 4) return; vistos[k] = 1; elegidos.push(v); }
+    function meter(v) { var k = v.nombre.toLowerCase(); if (vistos[k] || elegidos.length >= 3) return; vistos[k] = 1; elegidos.push(v); }
     secs.forEach(function (l) { l.forEach(function (v) { if (v.destacado) meter(v); }); });
-    for (var i = 0; elegidos.length < 4 && i < 20; i++) secs.forEach(function (l) { if (l[i]) meter(l[i]); });
+    for (var i = 0; elegidos.length < 3 && i < 20; i++) secs.forEach(function (l) { if (l[i]) meter(l[i]); });
     if (!elegidos.length) return;
     document.getElementById("tablero-vinos").innerHTML = elegidos.map(function (v) {
       var zona = (v.zona || "").replace(/^D\.?O\.?(Ca)?\.?\s*/i, "");

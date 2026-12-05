@@ -1,16 +1,18 @@
 /* Pepe Payá · portada «Pizarra»: sin animación. El nombre a la izquierda y, a la derecha,
    la pizarra de la barra con lo que hay hoy: fuera de carta, vinos para la copa y la promoción. */
 .tablero-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
-.tablero{background:var(--mencia);color:#efe2c6;display:flex;flex-direction:column;justify-content:center;gap:28px;
-  padding:clamp(40px,7vh,80px) max(20px,calc((100vw - 1160px)/2 + 20px)) clamp(40px,7vh,80px) clamp(28px,4vw,64px);min-width:0}
+.tablero{background:var(--mencia);color:#efe2c6;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3vh,28px);
+  padding:clamp(32px,6vh,72px) max(20px,calc((100vw - 1160px)/2 + 20px)) clamp(40px,7vh,80px) clamp(28px,4vw,64px);min-width:0}
 .tablero>*{max-width:470px;width:100%}
 .tablero-cab{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;border-bottom:2px solid var(--paja);padding-bottom:12px}
 .tablero h2{font-family:var(--rotulo);font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,4vw,3.4rem);line-height:.9;color:var(--paja);margin:0;letter-spacing:0}
 .tablero-fecha{margin:0;font-size:.9rem;color:#d9c3a6}
 .tablero-fecha:empty{display:none}
+.tablero-grupo[hidden]{display:none}
+.tablero .enlace-flecha{transition:color .15s ease}
 .tablero h3{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#d9c3a6;margin:0 0 6px}
 .tablero-lista{list-style:none;margin:0;padding:0}
-.tablero-lista li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(236,217,138,.18)}
+.tablero-lista li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:clamp(8px,1.2vh,11px) 0;border-bottom:1px solid rgba(236,217,138,.18)}
 .tablero-lista li:last-child{border-bottom:0}
 .t-nombre{font-family:var(--rotulo);font-weight:800;text-transform:uppercase;font-size:clamp(1.35rem,2vw,1.6rem);line-height:1.05;color:#fbf3e2;overflow-wrap:anywhere}
 .t-precio{font-weight:600;font-size:.95rem;color:var(--paja);font-variant-numeric:tabular-nums;white-space:nowrap}
