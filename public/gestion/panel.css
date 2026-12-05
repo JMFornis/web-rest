@@ -129,3 +129,43 @@ legend{font-weight:700;padding:0 6px}
 .traduccion label:not(.casilla){display:grid;grid-template-columns:48px 1fr;align-items:center;gap:10px;margin:0 0 8px}
 .traduccion label>span{font-weight:700;font-size:.85rem;color:var(--suave,#555)}
 .traduccion input,.traduccion textarea{margin-top:0!important}
+/* Calendario y semana de reservas */
+.agenda{display:grid;gap:16px;grid-template-columns:1fr;align-items:start}
+@media(min-width:860px){.agenda{grid-template-columns:340px 1fr}.calendario{position:sticky;top:76px}}
+.calendario{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:12px}
+.cal-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.cal-cab h2{margin:0;font-size:1.1rem}
+.cal-rejilla{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-sem{text-align:center;font-size:.75rem;font-weight:700;color:var(--suave);padding:2px 0}
+.cal-dia{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;border-radius:8px;text-decoration:none;color:var(--tinta);background:#fff;border:1px solid transparent;line-height:1.1}
+.cal-dia:hover{border-color:var(--oro)}
+.cal-dia .num{font-weight:600}
+.cal-dia .cuenta{font-size:.72rem;font-weight:700;margin-top:2px}
+.cal-dia.pasado{color:#9a8c84}
+.cal-dia.cerrado{background:var(--gris-f);color:#a89c94}
+.cal-dia.hay{background:var(--ok-f);color:var(--ok)}
+.cal-dia.con-pend{background:var(--pend-f);color:var(--pend)}
+.cal-dia.con-pend::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#e0a800}
+.cal-dia.hoy{border-color:var(--vino);box-shadow:inset 0 0 0 1px var(--vino)}
+.cal-dia.sel{background:var(--vino);color:#fff;border-color:var(--vino)}
+.cal-dia.sel.con-pend::after{background:#ffd75e}
+.cal-leyenda{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.78rem;color:var(--suave);margin:10px 0 0}
+.muestra{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--linea)}
+.muestra.hay{background:var(--ok-f)}.muestra.con-pend{background:var(--pend-f)}.muestra.cerrado{background:var(--gris-f)}
+.cal-ayuda{font-size:.78rem;color:var(--suave);margin:4px 0 0}
+.agenda-dia{min-width:0}
+.titulo-nav{flex:1;margin:0;font-size:1.25rem;text-align:center}
+.semana{display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:900px){.semana{grid-template-columns:repeat(7,1fr)}}
+.dia-semana{background:#fff;border:1px solid var(--linea);border-radius:10px;overflow:hidden;min-width:0}
+.dia-semana.hoy{border-color:var(--vino);box-shadow:0 0 0 1px var(--vino)}
+.dia-semana.cerrado{background:var(--gris-f)}
+.cab-dia{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;padding:8px 10px;background:var(--papel);border-bottom:1px solid var(--linea);text-decoration:none;color:var(--tinta)}
+.dia-semana.hoy .cab-dia{background:var(--vino);color:#fff}
+.nombre-dia{font-weight:700}
+.total-dia{font-size:.78rem;opacity:.85}
+.dia-semana ul{list-style:none;margin:0;padding:6px;display:grid;gap:4px}
+.mini-reserva a{display:block;padding:6px 8px;border-radius:6px;border-left:4px solid var(--ok);background:#fbfaf7;text-decoration:none;color:inherit;font-size:.86rem;line-height:1.3;overflow-wrap:anywhere}
+.mini-reserva.pendiente a{border-left-color:#e0a800;background:#fffbef}
+.mini-reserva.rechazada a,.mini-reserva.cancelada a,.mini-reserva.no_vino a{border-left-color:var(--linea);opacity:.6;text-decoration:line-through}
+.mini-reserva .chip{font-size:.68rem;padding:1px 6px;text-decoration:none}

@@ -169,6 +169,46 @@ function crear_usuario(array $p): array {
 
 function chip_estado(string $e): string { return '<span class="chip ' . e($e) . '">' . e(ESTADOS[$e] ?? $e) . '</span>'; }
 function tel_enlace(string $t): string { return '<a href="tel:' . e(preg_replace('/[^\d+]/', '', $t)) . '">' . e($t) . '</a>'; }
+function texto_dia_mes(string $ymd): string { $t = strtotime($ymd); return (int) date('j', $t) . ' de ' . MESES[(int) date('n', $t) - 1]; }
+function contar_reservas(array $filas): string { $n = count($filas); return $n . ($n === 1 ? ' reserva' : ' reservas'); }
+
+/** Calendario de un mes (AAAA-MM) con los días que tienen reservas marcados. Cada día lleva a su lista. */
+function calendario_mes(string $mes, string $sel): string {
+    $primero = new DateTimeImmutable($mes . '-01');
+    $ultimo = $primero->modify('last day of this month');
+    $q = bd()->prepare("SELECT fecha, COUNT(*) AS n, SUM(personas) AS p, SUM(estado = 'pendiente') AS pend
+                        FROM reservas WHERE fecha BETWEEN ? AND ? AND estado IN ('pendiente','confirmada') GROUP BY fecha");
+    $q->execute([$primero->format('Y-m-d'), $ultimo->format('Y-m-d')]);
+    $datos = [];
+    foreach ($q->fetchAll() as $f) $datos[$f['fecha']] = $f;
+    $aj = ajustes_reservas();
+    $cerradas = fechas_cerradas((string) $aj['cerrado']);
+    $hoy = date('Y-m-d');
+    $mesAnt = $primero->modify('-1 month')->format('Y-m'); $mesSig = $primero->modify('+1 month')->format('Y-m');
+    $enlace = fn(string $m) => './?p=reservas&amp;fecha=' . e($sel) . '&amp;mes=' . $m;
+    $h = '<section class="calendario" aria-label="Calendario de reservas">';
+    $h .= '<div class="cal-cab"><a class="boton sec peq" href="' . $enlace($mesAnt) . '" aria-label="Mes anterior">‹</a>'
+        . '<h2>' . e(ucfirst(MESES[(int) $primero->format('n') - 1])) . ' ' . $primero->format('Y') . '</h2>'
+        . '<a class="boton sec peq" href="' . $enlace($mesSig) . '" aria-label="Mes siguiente">›</a></div>';
+    $h .= '<div class="cal-rejilla" role="grid">';
+    foreach (['L', 'M', 'X', 'J', 'V', 'S', 'D'] as $i => $d) $h .= '<span class="cal-sem" title="' . e(DIAS_SEMANA[$i]) . '">' . $d . '</span>';
+    for ($i = 1; $i < (int) $primero->format('N'); $i++) $h .= '<span class="cal-vacio"></span>';
+    for ($d = $primero; $d <= $ultimo; $d = $d->modify('+1 day')) {
+        $f = $d->format('Y-m-d');
+        $x = $datos[$f] ?? null;
+        $cerrado = isset($cerradas[$f]) || lista_horas((string) ($aj['horas'][$d->format('N')] ?? '')) === [];
+        $cl = 'cal-dia' . ($x ? ' hay' : '') . ($x && $x['pend'] > 0 ? ' con-pend' : '') . ($f === $hoy ? ' hoy' : '')
+            . ($f === $sel ? ' sel' : '') . ($f < $hoy ? ' pasado' : '') . ($cerrado && !$x ? ' cerrado' : '');
+        $info = $x ? $x['n'] . ($x['n'] == 1 ? ' reserva' : ' reservas') . ', ' . $x['p'] . ' personas' . ($x['pend'] > 0 ? ', ' . $x['pend'] . ' pendiente(s)' : '') : ($cerrado ? 'cerrado' : 'sin reservas');
+        $h .= '<a class="' . $cl . '" href="./?p=reservas&amp;fecha=' . $f . '#lista"' . ($f === $sel ? ' aria-current="date"' : '')
+            . ' aria-label="' . e(fecha_larga($f) . ': ' . $info) . '">'
+            . '<span class="num">' . (int) $d->format('j') . '</span>'
+            . ($x ? '<span class="cuenta">' . (int) $x['p'] . 'p</span>' : '') . '</a>';
+    }
+    $h .= '</div><p class="cal-leyenda"><span class="muestra hay"></span> con reservas <span class="muestra con-pend"></span> alguna pendiente <span class="muestra cerrado"></span> cerrado</p>';
+    $h .= '<p class="cal-ayuda">El número pequeño son las personas que vienen ese día.</p></section>';
+    return $h;
+}
 
 switch ($p) {
 
@@ -178,12 +218,18 @@ case 'contador':
 
 // ----------------------- Listado de reservas -----------------------
 case 'reservas':
-    $vista = in_array($_GET['vista'] ?? '', ['dia', 'pendientes', 'proximas', 'buscar'], true) ? $_GET['vista'] : 'dia';
+    $vista = in_array($_GET['vista'] ?? '', ['dia', 'semana', 'pendientes', 'proximas', 'buscar'], true) ? $_GET['vista'] : 'dia';
     $fecha = fecha_valida((string) ($_GET['fecha'] ?? '')) ? $_GET['fecha'] : date('Y-m-d');
+    $mes = preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', (string) ($_GET['mes'] ?? '')) ? $_GET['mes'] : substr($fecha, 0, 7);
     $buscar = linea($_GET['q'] ?? '', 60);
+    $lunes = date('Y-m-d', strtotime($fecha . ' -' . ((int) date('N', strtotime($fecha)) - 1) . ' days'));
+    $domingo = date('Y-m-d', strtotime($lunes . ' +6 days'));
     if ($vista === 'dia') {
         $q = bd()->prepare("SELECT * FROM reservas WHERE fecha = ? ORDER BY hora, creada"); $q->execute([$fecha]);
         $titulo = ucfirst(fecha_larga($fecha));
+    } elseif ($vista === 'semana') {
+        $q = bd()->prepare("SELECT * FROM reservas WHERE fecha BETWEEN ? AND ? ORDER BY fecha, hora, creada"); $q->execute([$lunes, $domingo]);
+        $titulo = 'Semana del ' . texto_dia_mes($lunes) . ' al ' . texto_dia_mes($domingo);
     } elseif ($vista === 'pendientes') {
         $q = bd()->prepare("SELECT * FROM reservas WHERE estado = 'pendiente' AND fecha >= ? ORDER BY fecha, hora"); $q->execute([date('Y-m-d')]);
         $titulo = 'Pendientes de confirmar';
@@ -204,13 +250,60 @@ case 'reservas':
     $ant = date('Y-m-d', strtotime($fecha . ' -1 day')); $sig = date('Y-m-d', strtotime($fecha . ' +1 day'));
     ?>
     <div class="pestanas">
-      <a href="./?p=reservas"<?= $vista === 'dia' ? ' aria-current="page"' : '' ?>>Por día</a>
+      <a href="./?p=reservas&amp;fecha=<?= e($fecha) ?>"<?= $vista === 'dia' ? ' aria-current="page"' : '' ?>>Calendario</a>
+      <a href="./?p=reservas&amp;vista=semana&amp;fecha=<?= e($fecha) ?>"<?= $vista === 'semana' ? ' aria-current="page"' : '' ?>>Semana</a>
       <a href="./?p=reservas&amp;vista=pendientes"<?= $vista === 'pendientes' ? ' aria-current="page"' : '' ?>>Pendientes<?php if ($n = pendientes_futuras()): ?> <span class="globo"><?= $n ?></span><?php endif; ?></a>
       <a href="./?p=reservas&amp;vista=proximas"<?= $vista === 'proximas' ? ' aria-current="page"' : '' ?>>Próximos días</a>
       <form method="get" action="./" class="buscador"><input type="hidden" name="p" value="reservas"><input type="hidden" name="vista" value="buscar">
         <input type="search" name="q" value="<?= e($buscar) ?>" placeholder="Buscar nombre o teléfono" aria-label="Buscar"></form>
     </div>
+
+    <?php if ($vista === 'semana'):
+        $porDia = [];
+        foreach ($filas as $r) $porDia[$r['fecha']][] = $r;
+        $aj = ajustes_reservas(); $cerradas = fechas_cerradas((string) $aj['cerrado']);
+        $lunesAnt = date('Y-m-d', strtotime($lunes . ' -7 days')); $lunesSig = date('Y-m-d', strtotime($lunes . ' +7 days'));
+        $estaSemana = $lunes <= date('Y-m-d') && date('Y-m-d') <= $domingo;
+    ?>
+    <div class="navdia">
+      <a class="boton sec" href="./?p=reservas&amp;vista=semana&amp;fecha=<?= $lunesAnt ?>" aria-label="Semana anterior">‹</a>
+      <h1 class="titulo-nav"><?= e($titulo) ?></h1>
+      <a class="boton sec" href="./?p=reservas&amp;vista=semana&amp;fecha=<?= $lunesSig ?>" aria-label="Semana siguiente">›</a>
+      <?php if (!$estaSemana): ?><a class="boton sec" href="./?p=reservas&amp;vista=semana">Esta semana</a><?php endif; ?>
+    </div>
+    <p class="resumen"><?= contar_reservas($filas) ?> · <strong><?= $conf ?></strong> personas confirmadas<?= $pend ? " · <strong>$pend</strong> pendientes" : '' ?></p>
+    <div class="semana">
+    <?php for ($i = 0; $i < 7; $i++):
+        $f = date('Y-m-d', strtotime($lunes . " +$i days"));
+        $lista = $porDia[$f] ?? [];
+        $activas = array_filter($lista, fn($r) => in_array($r['estado'], ['pendiente', 'confirmada'], true));
+        $pers = array_sum(array_column($activas, 'personas'));
+        $cerrado = isset($cerradas[$f]) || lista_horas((string) ($aj['horas'][(string) date('N', strtotime($f))] ?? '')) === [];
+        $clases = 'dia-semana' . ($f === date('Y-m-d') ? ' hoy' : '') . ($cerrado ? ' cerrado' : '');
+    ?>
+      <section class="<?= $clases ?>">
+        <a class="cab-dia" href="./?p=reservas&amp;fecha=<?= $f ?>">
+          <span class="nombre-dia"><?= e(ucfirst(DIAS_SEMANA[$i])) ?> <?= (int) date('j', strtotime($f)) ?></span>
+          <span class="total-dia"><?= $activas ? count($activas) . ' res. · ' . $pers . ' pers.' : ($cerrado ? 'Cerrado' : 'Sin reservas') ?></span>
+        </a>
+        <?php if ($lista): ?>
+        <ul>
+          <?php foreach ($lista as $r): ?>
+          <li class="mini-reserva <?= e($r['estado']) ?>"><a href="./?p=reserva&amp;id=<?= (int) $r['id'] ?>">
+            <strong><?= e($r['hora']) ?></strong> <?= e($r['nombre']) ?> · <?= (int) $r['personas'] ?>p<?= $r['estado'] === 'pendiente' ? ' <span class="chip pendiente">Pendiente</span>' : '' ?><?= in_array($r['estado'], ['rechazada', 'cancelada', 'no_vino'], true) ? ' <span class="chip ' . e($r['estado']) . '">' . e(ESTADOS[$r['estado']]) . '</span>' : '' ?>
+          </a></li>
+          <?php endforeach; ?>
+        </ul>
+        <?php endif; ?>
+      </section>
+    <?php endfor; ?>
+    </div>
+    <?php pie_panel(); break; endif; ?>
+
     <?php if ($vista === 'dia'): ?>
+    <div class="agenda">
+      <?= calendario_mes($mes, $fecha) ?>
+      <div class="agenda-dia">
     <div class="navdia">
       <a class="boton sec" href="./?p=reservas&amp;fecha=<?= $ant ?>" aria-label="Día anterior">‹</a>
       <form method="get" action="./"><input type="hidden" name="p" value="reservas"><input type="date" name="fecha" value="<?= e($fecha) ?>" data-auto-envio aria-label="Elegir día"></form>
@@ -218,8 +311,8 @@ case 'reservas':
       <?php if ($fecha !== date('Y-m-d')): ?><a class="boton sec" href="./?p=reservas">Hoy</a><?php endif; ?>
     </div>
     <?php endif; ?>
-    <h1><?= e($titulo) ?></h1>
-    <p class="resumen"><?= count($filas) ?> reservas · <strong><?= $conf ?></strong> personas confirmadas<?= $pend ? " · <strong>$pend</strong> pendientes" : '' ?></p>
+    <h1 id="lista"><?= e($titulo) ?></h1>
+    <p class="resumen"><?= contar_reservas($filas) ?> · <strong><?= $conf ?></strong> personas confirmadas<?= $pend ? " · <strong>$pend</strong> pendientes" : '' ?></p>
     <?php if (!$filas): ?><p class="vacio">No hay reservas aquí.</p><?php endif; ?>
     <ul class="lista-reservas">
     <?php foreach ($filas as $r): ?>
@@ -240,6 +333,7 @@ case 'reservas':
       </li>
     <?php endforeach; ?>
     </ul>
+    <?php if ($vista === 'dia'): ?></div></div><?php endif; ?>
     <?php
     pie_panel();
     break;

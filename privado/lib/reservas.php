@@ -93,7 +93,7 @@ function validar_reserva(array $p, bool $desde_panel = false): array {
     elseif ($d['personas'] > $maxp) $err['personas'] = "Para más de $maxp personas, llámanos por teléfono y lo organizamos.";
     if (mb_strlen($d['nombre']) < 2) $err['nombre'] = 'Escribe tu nombre.';
     $digitos = preg_replace('/\D/', '', $d['telefono']);
-    if (strlen($digitos) < 9 || strlen($digitos) > 15 || !preg_match('/^[+\d][\d\s().-]*$/', $d['telefono'])) $err['telefono'] = 'Escribe un teléfono válido.';
+    if (strlen($digitos) < 9 || strlen($digitos) > 15 || !preg_match('/^[+\d][\d\s().-]*$/', $d['telefono'])) $err['telefono'] = 'Escribe un teléfono válido: lo necesitamos para confirmar tu reserva.';
     if ($desde_panel) {
         if ($d['email'] !== '' && !filter_var($d['email'], FILTER_VALIDATE_EMAIL)) $err['email'] = 'El correo no es válido.';
     } elseif (!filter_var($d['email'], FILTER_VALIDATE_EMAIL)) {

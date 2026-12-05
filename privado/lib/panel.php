@@ -122,7 +122,7 @@ function cabecera_panel(string $titulo, string $activa = ''): void {
 <meta name="referrer" content="no-referrer">
 <title><?= e($titulo) ?> · Gestión Pepe Payá</title>
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="panel.css?v=20261205c">
 </head>
 <body data-pendientes="<?= $pend ?>">
 <header class="barra">
