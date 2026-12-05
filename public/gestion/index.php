@@ -169,6 +169,35 @@ function crear_usuario(array $p): array {
 
 function chip_estado(string $e): string { return '<span class="chip ' . e($e) . '">' . e(ESTADOS[$e] ?? $e) . '</span>'; }
 function tel_enlace(string $t): string { return '<a href="tel:' . e(preg_replace('/[^\d+]/', '', $t)) . '">' . e($t) . '</a>'; }
+/** Enlace de WhatsApp (wa.me) con el mensaje ya escrito. Se abre en el WhatsApp del móvil u ordenador de quien lo pulsa; la web no envía nada. */
+function wa_enlace(array $r): string {
+    $t = trim((string) $r['telefono']);
+    $n = preg_replace('/\D/', '', $t);
+    if (str_starts_with($n, '00')) $n = substr($n, 2);
+    elseif ($t !== '' && $t[0] !== '+' && strlen($n) === 9) $n = '34' . $n;   // número español sin prefijo
+    if (strlen($n) < 10 || strlen($n) > 15) return '';
+    $nombre = trim(explode(' ', trim((string) $r['nombre']))[0] ?? '');
+    $cuando = fecha_larga($r['fecha']);
+    $cuando = preg_replace('/ de \d{4}$/', '', $cuando);
+    $pers = (int) $r['personas'] . ((int) $r['personas'] === 1 ? ' persona' : ' personas');
+    $hola = 'Hola' . ($nombre !== '' ? ' ' . $nombre : '') . ', ';
+    switch ($r['estado']) {
+        case 'rechazada':
+            $txt = $hola . 'te escribimos de Pepe Payá. Lo sentimos mucho, pero no podemos atender tu reserva para el ' . $cuando . ' a las ' . $r['hora'] . '. Si quieres, buscamos otra hora.';
+            break;
+        case 'cancelada':
+            $txt = $hola . 'te escribimos de Pepe Payá. Tu reserva para el ' . $cuando . ' a las ' . $r['hora'] . ' ha quedado anulada. ¡Esperamos verte pronto!';
+            break;
+        default:
+            $txt = $hola . 'te confirmamos tu reserva en Pepe Payá para el ' . $cuando . ' a las ' . $r['hora'] . ', ' . $pers . '. ¡Te esperamos! Si no puedes venir, avísanos por aquí, por favor.';
+    }
+    return 'https://wa.me/' . $n . '?text=' . rawurlencode($txt);
+}
+function boton_wa(array $r, string $clase = 'boton wa peq'): string {
+    $u = wa_enlace($r);
+    if ($u === '') return '';
+    return '<a class="' . e($clase) . '" href="' . e($u) . '" target="_blank" rel="noopener noreferrer" title="Abre WhatsApp con el mensaje ya escrito">WhatsApp</a>';
+}
 function texto_dia_mes(string $ymd): string { $t = strtotime($ymd); return (int) date('j', $t) . ' de ' . MESES[(int) date('n', $t) - 1]; }
 function contar_reservas(array $filas): string { $n = count($filas); return $n . ($n === 1 ? ' reserva' : ' reservas'); }
 
@@ -322,6 +351,7 @@ case 'reservas':
           <span class="quien"><strong><?= e($r['nombre']) ?></strong> · <?= (int) $r['personas'] ?> pers.<?= $r['comentarios'] !== '' ? ' · 💬' : '' ?><?= $r['origen'] === 'panel' ? ' · 📞' : '' ?></span>
           <?= chip_estado($r['estado']) ?>
         </a>
+        <?php if ($r['estado'] === 'confirmada'): ?><?= boton_wa($r, 'boton wa peq solo-wa') ?><?php endif; ?>
         <?php if ($r['estado'] === 'pendiente'): ?>
         <form method="post" action="./?p=estado" class="acciones-rapidas">
           <?= csrf_campo() ?><input type="hidden" name="id" value="<?= (int) $r['id'] ?>"><input type="hidden" name="avisar" value="1">
@@ -363,7 +393,7 @@ case 'reserva':
       <section class="tarjeta">
         <h1><?= e($r['nombre']) ?> <?= chip_estado($r['estado']) ?></h1>
         <p class="grande"><?= e(ucfirst(fecha_larga($r['fecha']))) ?> · <strong><?= e($r['hora']) ?></strong> · <strong><?= (int) $r['personas'] ?></strong> personas</p>
-        <p>📞 <?= tel_enlace($r['telefono']) ?><?php if ($r['email']): ?> · ✉️ <a href="mailto:<?= e($r['email']) ?>"><?= e($r['email']) ?></a><?php endif; ?></p>
+        <p>📞 <?= tel_enlace($r['telefono']) ?> <?= boton_wa($r) ?><?php if ($r['email']): ?> · ✉️ <a href="mailto:<?= e($r['email']) ?>"><?= e($r['email']) ?></a><?php endif; ?></p>
         <?php if ($r['comentarios'] !== ''): ?><p class="comentario">💬 <?= nl2br(e($r['comentarios'])) ?></p><?php endif; ?>
         <?php if ($r['motivo'] !== ''): ?><p class="nota">Mensaje enviado: <?= e($r['motivo']) ?></p><?php endif; ?>
         <p class="nota">Recibida el <?= e(date('d/m/Y H:i', strtotime($r['creada']))) ?> (<?= $r['origen'] === 'web' ? 'web' : 'creada en el panel' ?>)<?= $r['gestionada_por'] ? ' · última gestión: ' . e($r['gestionada_por']) . ', ' . e(date('d/m H:i', strtotime($r['actualizada']))) : '' ?></p>
@@ -373,6 +403,7 @@ case 'reserva':
           <label id="rechazar">Mensaje para el cliente <span class="ayuda">(opcional; va en el correo. Ej.: «Os ponemos en la terraza», «Ese día estamos completos»)</span>
             <textarea name="motivo" rows="2" maxlength="500"></textarea></label>
           <label class="casilla"><input type="checkbox" name="avisar" value="1"<?= $r['email'] ? ' checked' : ' disabled' ?>> Avisar al cliente por correo<?= $r['email'] ? '' : ' (no dejó correo: llámale)' ?></label>
+          <p class="nota">Para avisar también por WhatsApp, pulsa el botón verde «WhatsApp» de arriba después de confirmar: se abre tu WhatsApp con el mensaje escrito y solo tienes que enviarlo.</p>
           <div class="botones">
             <?php if ($r['estado'] !== 'confirmada'): ?><button class="boton ok" name="estado" value="confirmada">✓ Confirmar</button><?php endif; ?>
             <?php if ($r['estado'] === 'pendiente'): ?><button class="boton peligro" name="estado" value="rechazada">✕ Rechazar</button><?php endif; ?>
