@@ -183,7 +183,7 @@ function correo_cliente(array $r, string $tipo): bool {
         case 'recibida':
             $asunto = 'Hemos recibido tu solicitud de reserva';
             $txt = $hola . "Gracias por reservar en Pepe Payá. Hemos recibido tu solicitud:\n\n" . resumen_reserva($r)
-                 . "\nTODAVÍA NO ESTÁ CONFIRMADA. Te escribiremos en cuanto la revisemos" . ($tel ? " (si es para hoy, puedes llamarnos al $tel)" : '') . ".\n\n"
+                 . "\nOjo: todavía no está confirmada. Te escribiremos en cuanto la revisemos" . ($tel ? " (si es para hoy, puedes llamarnos al $tel)" : '') . ".\n\n"
                  . "Si necesitas anularla: " . enlace_cancelar($r) . "\n";
             break;
         case 'confirmada':

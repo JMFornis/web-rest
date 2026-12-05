@@ -23,21 +23,22 @@ function enviar_correo(string $para, string $asunto, string $cuerpo, string $res
         'Message-ID: <' . bin2hex(random_bytes(12)) . "@$dominio>",
         'MIME-Version: 1.0',
         'Content-Type: text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding: base64',
+        'Content-Transfer-Encoding: quoted-printable',
         'Auto-Submitted: auto-generated',
     ];
     if ($responder_a) $cab[] = "Reply-To: <$responder_a>";
-    $cuerpo_b64 = rtrim(chunk_split(base64_encode(str_replace("\n", "\r\n", str_replace("\r\n", "\n", $cuerpo))), 76, "\r\n"));
+    // quoted-printable y no base64: el texto en base64 es una señal típica de spam (regla MIME_BASE64_TEXT)
+    $cuerpo_cod = quoted_printable_encode(str_replace("\n", "\r\n", str_replace("\r\n", "\n", $cuerpo)));
 
     $host = (string) cfg('smtp.host', '');
     try {
         if ($host === '') {
             // mail() del hosting: To y Subject van aparte
             $extra = array_values(array_filter($cab, fn($l) => !preg_match('/^(To|Subject):/', $l)));
-            return mail($para, codificar_cabecera(linea($asunto, 200)), $cuerpo_b64, implode("\r\n", $extra), '-f' . $de);
+            return mail($para, codificar_cabecera(linea($asunto, 200)), $cuerpo_cod, implode("\r\n", $extra), '-f' . $de);
         }
         return smtp_enviar($host, (int) cfg('smtp.puerto', 465), (string) cfg('smtp.cifrado', 'ssl'),
-            (string) cfg('smtp.usuario', ''), (string) cfg('smtp.clave', ''), $de, $para, implode("\r\n", $cab) . "\r\n\r\n" . $cuerpo_b64);
+            (string) cfg('smtp.usuario', ''), (string) cfg('smtp.clave', ''), $de, $para, implode("\r\n", $cab) . "\r\n\r\n" . $cuerpo_cod);
     } catch (Throwable $e) {
         error_log('[pepepaya] correo no enviado a ' . $para . ': ' . $e->getMessage());
         return false;
