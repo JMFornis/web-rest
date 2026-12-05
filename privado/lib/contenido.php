@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/diseno.php';
+require_once __DIR__ . '/traducir.php';
 
 const ALERGENOS = ['Gluten', 'Crustáceos', 'Huevo', 'Pescado', 'Cacahuetes', 'Soja', 'Lácteos', 'Frutos secos', 'Apio', 'Mostaza', 'Sésamo', 'Sulfitos', 'Altramuces', 'Moluscos'];
 
@@ -139,7 +140,8 @@ function limpiar_campos(array $campos, $datos, string $ruta = ''): array {
     return $res;
 }
 
-function guardar_contenido(string $nombre, array $datos, string $usuario): void {
+/** Guarda un apartado. Devuelve el resultado de la traducción automática (o null si el apartado no se traduce). */
+function guardar_contenido(string $nombre, array $datos, string $usuario): ?array {
     $esq = esquemas()[$nombre] ?? null;
     if (!$esq) throw new InvalidArgumentException('Apartado desconocido.');
     $limpio = limpiar_campos($esq['campos'], $datos);
@@ -162,6 +164,7 @@ function guardar_contenido(string $nombre, array $datos, string $usuario): void 
     }
     if ($nombre === 'diseno') escribir_css_diseno($limpio);
     anotar($usuario, 'Editó ' . $esq['titulo']);
+    return in_array($nombre, APARTADOS_TRADUCIBLES, true) ? traducir_pendientes() : null;
 }
 
 function copias_de(string $nombre): array {

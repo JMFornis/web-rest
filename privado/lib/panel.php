@@ -112,7 +112,7 @@ function cabecera_panel(string $titulo, string $activa = ''): void {
     $u = usuario_actual();
     $pend = 0;
     if ($u) $pend = pendientes_futuras();
-    $menu = ['reservas' => 'Reservas', 'nueva' => '+ Nueva', 'contenido' => 'Carta y web', 'ajustes' => 'Ajustes', 'cuenta' => 'Mi cuenta'];
+    $menu = ['reservas' => 'Reservas', 'nueva' => '+ Nueva', 'contenido' => 'Carta y web', 'idiomas' => 'Idiomas', 'ajustes' => 'Ajustes', 'cuenta' => 'Mi cuenta'];
     ?><!doctype html>
 <html lang="es">
 <head>

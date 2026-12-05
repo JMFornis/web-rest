@@ -8,10 +8,82 @@
   var RAIZ = document.documentElement.getAttribute("data-raiz") || "";
   var pagina = document.body.getAttribute("data-pagina");
 
-  function cargar(nombre) {
-    return fetch(RAIZ + "data/" + nombre + ".json", { cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw new Error(nombre); return r.json(); });
+  /* ---------- Idiomas: castellano (principal), gallego, inglés y francés ----------
+     Los textos del panel se traducen solos al guardarlos (data/traducciones.json).
+     Si falta una traducción, se muestra el texto en castellano. */
+  var IDIOMA = (document.documentElement.lang || "es").slice(0, 2);
+  var LOCALE = { es: "es-ES", gl: "gl-ES", en: "en-GB", fr: "fr-FR" }[IDIOMA] || "es-ES";
+  var UI = {
+    es: { recomendado: "Recomendado", abiertoHasta: "Abierto ahora · hasta las {h}", abreHoy: "Cerrado · abre hoy a las {h}", abreManana: "Cerrado · abre mañana a las {h}", abreDia: "Cerrado · abre el {d} a las {h}", cerrado: "Cerrado",
+      dias: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], direccion: "Dirección", contacto: "Contacto", horario: "Horario", fueraCarta: "Fuera de carta", sugerencias: "Sugerencias",
+      hasta: "Hasta el {f}", desde: "Desde el {f}", promocion: "Promoción", proximamente: "Próximamente", huecos: ["El local", "Jamón ibérico", "Tablas de quesos", "Nuestra bodega", "Tostas", "Pulpo a feira"],
+      fotoAmpliada: "Foto ampliada (pulsa para cerrar)", mapa: "Mapa de situación de {n}", sin: "Sin {a}", errorCarta: "No se ha podido cargar la carta. Pregunte a nuestro personal.", errorVinos: "No se ha podido cargar la carta de vinos. Pregunte a nuestro personal.", copa: "Copa", botella: "Botella", reservar: "Reservar mesa" },
+    gl: { recomendado: "Recomendado", abiertoHasta: "Aberto agora · ata as {h}", abreHoy: "Pechado · abre hoxe ás {h}", abreManana: "Pechado · abre mañá ás {h}", abreDia: "Pechado · abre o {d} ás {h}", cerrado: "Pechado",
+      dias: ["domingo", "luns", "martes", "mércores", "xoves", "venres", "sábado"], direccion: "Enderezo", contacto: "Contacto", horario: "Horario", fueraCarta: "Fóra de carta", sugerencias: "Suxestións",
+      hasta: "Ata o {f}", desde: "Desde o {f}", promocion: "Promoción", proximamente: "Proximamente", huecos: ["O local", "Xamón ibérico", "Táboas de queixos", "A nosa adega", "Tostas", "Polbo á feira"],
+      fotoAmpliada: "Foto ampliada (preme para pechar)", mapa: "Mapa de situación de {n}", sin: "Sen {a}", errorCarta: "Non se puido cargar a carta. Pregunte ao noso persoal.", errorVinos: "Non se puido cargar a carta de viños. Pregunte ao noso persoal.", copa: "Copa", botella: "Botella", reservar: "Reservar mesa" },
+    en: { recomendado: "Recommended", abiertoHasta: "Open now · until {h}", abreHoy: "Closed · opens today at {h}", abreManana: "Closed · opens tomorrow at {h}", abreDia: "Closed · opens on {d} at {h}", cerrado: "Closed",
+      dias: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], direccion: "Address", contacto: "Contact", horario: "Opening hours", fueraCarta: "Off the menu", sugerencias: "Today's specials",
+      hasta: "Until {f}", desde: "From {f}", promocion: "Offer", proximamente: "Coming soon", huecos: ["The place", "Iberian ham", "Cheese boards", "Our cellar", "Tostas", "Galician octopus"],
+      fotoAmpliada: "Enlarged photo (tap to close)", mapa: "Map showing {n}", sin: "No {a}", errorCarta: "The menu could not be loaded. Please ask our staff.", errorVinos: "The wine list could not be loaded. Please ask our staff.", copa: "Glass", botella: "Bottle", reservar: "Book a table" },
+    fr: { recomendado: "Recommandé", abiertoHasta: "Ouvert · jusqu'à {h}", abreHoy: "Fermé · ouvre aujourd'hui à {h}", abreManana: "Fermé · ouvre demain à {h}", abreDia: "Fermé · ouvre {d} à {h}", cerrado: "Fermé",
+      dias: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], direccion: "Adresse", contacto: "Contact", horario: "Horaires", fueraCarta: "Hors carte", sugerencias: "Suggestions du jour",
+      hasta: "Jusqu'au {f}", desde: "À partir du {f}", promocion: "Offre", proximamente: "Bientôt", huecos: ["Le lieu", "Jambon ibérique", "Plateaux de fromages", "Notre cave", "Tostas", "Poulpe à la galicienne"],
+      fotoAmpliada: "Photo agrandie (touchez pour fermer)", mapa: "Plan d'accès : {n}", sin: "Sans {a}", errorCarta: "Impossible de charger la carte. Demandez à notre personnel.", errorVinos: "Impossible de charger la carte des vins. Demandez à notre personnel.", copa: "Verre", botella: "Bouteille", reservar: "Réserver une table" }
+  };
+  var ALERGENOS = {
+    gl: { "Gluten": "Glute", "Crustáceos": "Crustáceos", "Huevo": "Ovo", "Pescado": "Peixe", "Cacahuetes": "Cacahuetes", "Soja": "Soia", "Lácteos": "Lácteos", "Frutos secos": "Froitos secos", "Apio": "Apio", "Mostaza": "Mostaza", "Sésamo": "Sésamo", "Sulfitos": "Sulfitos", "Altramuces": "Chochos", "Moluscos": "Moluscos" },
+    en: { "Gluten": "Gluten", "Crustáceos": "Crustaceans", "Huevo": "Egg", "Pescado": "Fish", "Cacahuetes": "Peanuts", "Soja": "Soy", "Lácteos": "Milk", "Frutos secos": "Nuts", "Apio": "Celery", "Mostaza": "Mustard", "Sésamo": "Sesame", "Sulfitos": "Sulphites", "Altramuces": "Lupin", "Moluscos": "Molluscs" },
+    fr: { "Gluten": "Gluten", "Crustáceos": "Crustacés", "Huevo": "Œuf", "Pescado": "Poisson", "Cacahuetes": "Arachides", "Soja": "Soja", "Lácteos": "Lait", "Frutos secos": "Fruits à coque", "Apio": "Céleri", "Mostaza": "Moutarde", "Sésamo": "Sésame", "Sulfitos": "Sulfites", "Altramuces": "Lupin", "Moluscos": "Mollusques" }
+  };
+  function u(clave, datos) {
+    var t = (UI[IDIOMA] || UI.es)[clave]; if (t == null) t = UI.es[clave];
+    if (datos) Object.keys(datos).forEach(function (k) { t = t.replace("{" + k + "}", datos[k]); });
+    return t;
   }
+  // Campos del panel que se traducen (el resto: precios, teléfonos, nombres de bodega… se quedan igual)
+  var CAMPOS = { titulo: 1, nota: 1, nota_alergenos: 1, nombre: 1, descripcion: 1, texto: 1, subtitulo: 1, eslogan: 1, aviso: 1, sobre_nosotros: 1, dias: 1, horas: 1, precio: 1, precio_copa: 1, precio_botella: 1, valoracion: 1 };
+  var memoria = IDIOMA === "es" ? Promise.resolve(null) :
+    fetch(RAIZ + "data/traducciones.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  function traducir(v, clave, M) {
+    if (Array.isArray(v)) return v.map(function (x) { return clave === "alergenos" ? ((ALERGENOS[IDIOMA] || {})[x] || x) : traducir(x, "", M); });
+    if (v && typeof v === "object") {
+      var o = {}; Object.keys(v).forEach(function (k) { o[k] = traducir(v[k], k, M); }); return o;
+    }
+    if (typeof v === "string" && CAMPOS[clave] && M) { var e = M[v.trim()]; if (e && e[IDIOMA]) return e[IDIOMA]; }
+    return v;
+  }
+  function cargar(nombre) {
+    return Promise.all([
+      fetch(RAIZ + "data/" + nombre + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(nombre); return r.json(); }),
+      memoria
+    ]).then(function (res) {
+      if (IDIOMA === "es" || !res[1]) return res[0];
+      var t = traducir(res[0], "", res[1].textos || res[1]);
+      Object.defineProperty(t, "_es", { value: res[0] });   // el horario original sirve para calcular «abierto ahora»
+      return t;
+    });
+  }
+
+  /* Primera visita: si el navegador está en gallego, inglés o francés, se abre esa versión.
+     Si el visitante elige un idioma en el selector, se respeta siempre. */
+  (function () {
+    var guardado = null;
+    try { guardado = localStorage.getItem("idioma"); } catch (e) {}
+    document.querySelectorAll("a[data-idioma]").forEach(function (a) {
+      a.addEventListener("click", function () { try { localStorage.setItem("idioma", a.getAttribute("data-idioma")); } catch (e) {} });
+    });
+    var preferido = guardado;
+    if (!preferido) {
+      var nav = navigator.languages || [navigator.language || "es"];
+      for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (/^(es|gl|en|fr|ca|eu|pt)$/.test(c)) { preferido = c; break; } }
+      if (preferido === "ca" || preferido === "eu" || preferido === "pt") preferido = "es";
+    }
+    if (preferido && preferido !== IDIOMA && (guardado || IDIOMA === "es")) {
+      var destino = document.querySelector('a[data-idioma="' + preferido + '"]');
+      if (destino) location.replace(destino.href + location.hash);
+    }
+  })();
   function esc(t) {
     return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -45,7 +117,7 @@
   function fechaBonita(f) {
     if (!f) return "";
     var d = new Date(f + "T12:00:00");
-    return d.toLocaleDateString("es-ES", { day: "numeric", month: "long" });
+    return d.toLocaleDateString(LOCALE, { day: "numeric", month: "long" });
   }
 
   function filaPlato(p, extraClase) {
@@ -53,7 +125,7 @@
       (p.alergenos ? ' data-alergenos="' + esc((p.alergenos || []).join("|")) + '"' : "") + ">" +
       '<span class="nombre">' + esc(p.nombre) + '</span><span class="lider" aria-hidden="true"></span><span class="precio">' + esc(p.precio) + "</span>" +
       (p.descripcion ? '<span class="desc">' + esc(p.descripcion) + "</span>" : "") +
-      ((p.destacado || (p.alergenos || []).length) ? '<span class="meta">' + (p.destacado ? '<span class="chip dest">Recomendado</span>' : "") +
+      ((p.destacado || (p.alergenos || []).length) ? '<span class="meta">' + (p.destacado ? '<span class="chip dest">' + u("recomendado") + "</span>" : "") +
         (p.alergenos || []).map(function (a) { return '<span class="chip">' + esc(a) + "</span>"; }).join("") + "</span>" : "") +
       "</div>";
   }
@@ -89,19 +161,18 @@
     (horario || []).forEach(function (h) { diasDe(h.dias).forEach(function (d) { porDia[d] = tramos(h.horas); }); });
     if (!Object.keys(porDia).length) return null;
     var ayer = (dia + 6) % 7, t;
-    for (t of (porDia[ayer] || [])) if (t[1] > 1440 && min < t[1] - 1440) return { abierto: true, texto: "Abierto ahora · hasta las " + t[3] };
+    for (t of (porDia[ayer] || [])) if (t[1] > 1440 && min < t[1] - 1440) return { abierto: true, texto: u("abiertoHasta", { h: t[3] }) };
     for (t of (porDia[dia] || [])) {
-      if (min >= t[0] && min < t[1]) return { abierto: true, texto: "Abierto ahora · hasta las " + t[3] };
-      if (min < t[0]) return { abierto: false, texto: "Cerrado · abre hoy a las " + t[2] };
+      if (min >= t[0] && min < t[1]) return { abierto: true, texto: u("abiertoHasta", { h: t[3] }) };
+      if (min < t[0]) return { abierto: false, texto: u("abreHoy", { h: t[2] }) };
     }
     for (var k = 1; k <= 7; k++) {
       var d = (dia + k) % 7;
       if ((porDia[d] || []).length) {
-        var nombre = k === 1 ? "mañana" : "el " + ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][d];
-        return { abierto: false, texto: "Cerrado · abre " + nombre + " a las " + porDia[d][0][2] };
+        return { abierto: false, texto: k === 1 ? u("abreManana", { h: porDia[d][0][2] }) : u("abreDia", { d: u("dias")[d], h: porDia[d][0][2] }) };
       }
     }
-    return { abierto: false, texto: "Cerrado" };
+    return { abierto: false, texto: u("cerrado") };
   }
 
   /* ---------- Aparición suave al hacer scroll ---------- */
@@ -130,10 +201,10 @@
     var horario = (L.horario || []).map(function (h) { return esc(h.dias) + ": " + esc(h.horas); }).join("<br>");
     var pie = $("#pie-datos");
     if (pie) pie.innerHTML =
-      '<div><h3>Dirección</h3><p>' + esc(L.direccion) + "<br>" + esc(L.cp_ciudad) + "</p></div>" +
-      "<div><h3>Contacto</h3><p>" + tel + (L.email ? '<br><a href="mailto:' + esc(L.email) + '">' + esc(L.email) + "</a>" : "") +
+      '<div><h3>' + u("direccion") + '</h3><p>' + esc(L.direccion) + "<br>" + esc(L.cp_ciudad) + "</p></div>" +
+      "<div><h3>" + u("contacto") + "</h3><p>" + tel + (L.email ? '<br><a href="mailto:' + esc(L.email) + '">' + esc(L.email) + "</a>" : "") +
       (redes.length ? "<br>" + redes.join(" · ") : "") + "</p></div>" +
-      "<div><h3>Horario</h3><p>" + horario + "</p></div>";
+      "<div><h3>" + u("horario") + "</h3><p>" + horario + "</p></div>";
     var anio = $("#anio"); if (anio) anio.textContent = new Date().getFullYear();
 
     document.querySelectorAll("[data-local]").forEach(function (el) {
@@ -164,7 +235,7 @@
       var btnMapa = cajaMapa.querySelector("button");
       if (btnMapa) btnMapa.addEventListener("click", function () {
         var d = 0.004, f = document.createElement("iframe");
-        f.title = "Mapa de situación de " + (L.nombre || "Pepe Payá");
+        f.title = u("mapa", { n: L.nombre || "Pepe Payá" });
         f.referrerPolicy = "no-referrer";
         f.src = "https://www.openstreetmap.org/export/embed.html?bbox=" + (lo - d) + "%2C" + (la - d / 2) + "%2C" + (lo + d) + "%2C" + (la + d / 2) + "&layer=mapnik&marker=" + la + "%2C" + lo;
         cajaMapa.innerHTML = ""; cajaMapa.appendChild(f);
@@ -177,12 +248,12 @@
     if (res) res.innerHTML = (L.resenas || []).slice(0, 6).map(function (r) {
       return '<blockquote class="resena">' + esc(r.texto) + "<footer>" + esc(r.autor) + "</footer></blockquote>";
     }).join("");
-    var est = $("#estado"), e = estadoApertura(L.horario);
+    var est = $("#estado"), e = estadoApertura((L._es || L).horario);
     if (est && e) { est.textContent = e.texto; est.classList.add(e.abierto ? "abierto" : "cerrado"); est.classList.remove("oculto"); }
     var val = $("#valoracion"); if (val && L.valoracion) val.textContent = L.valoracion;
 
     var reservar = $("#btn-reservar");
-    if (reservar && enlaceSeguro(L.reservas_url)) { reservar.href = enlaceSeguro(L.reservas_url); reservar.rel = "noopener noreferrer"; reservar.target = "_blank"; reservar.textContent = "Reservar mesa"; }
+    if (reservar && enlaceSeguro(L.reservas_url)) { reservar.href = enlaceSeguro(L.reservas_url); reservar.rel = "noopener noreferrer"; reservar.target = "_blank"; reservar.textContent = u("reservar"); }
 
     if (ruta(L.foto_portada)) {
       var hero = $(".hero");
@@ -195,7 +266,7 @@
     return cargar("sugerencias").then(function (S) {
       var platos = (S.platos || []).filter(function (p) { return p.disponible !== false; });
       if (!S.activo || !platos.length) return;
-      destino.innerHTML = '<div class="pizarra"><span class="ornamento">Fuera de carta</span><h3>' + esc(S.titulo || "Sugerencias") + "</h3>" +
+      destino.innerHTML = '<div class="pizarra"><span class="ornamento">' + u("fueraCarta") + '</span><h3>' + esc(S.titulo || u("sugerencias")) + "</h3>" +
         (S.texto ? '<p class="nota sub">' + esc(S.texto) + "</p>" : "") +
         platos.map(function (p) { return filaPlato({ nombre: p.nombre, precio: p.precio, descripcion: p.descripcion }); }).join("") + "</div>";
       destino.classList.remove("oculto");
@@ -207,9 +278,9 @@
         .filter(function (p) { return !soloCarta || p.mostrar_en_carta; });
       if (!lista.length) return;
       destino.innerHTML = '<div class="rejilla">' + lista.map(function (p) {
-        var f = p.hasta ? "Hasta el " + fechaBonita(p.hasta) : (p.desde ? "Desde el " + fechaBonita(p.desde) : "");
+        var f = p.hasta ? u("hasta", { f: fechaBonita(p.hasta) }) : (p.desde ? u("desde", { f: fechaBonita(p.desde) }) : "");
         return '<article class="promo">' + (p.imagen ? '<img src="' + esc(ruta(p.imagen)) + '" alt="" loading="lazy">' : "") +
-          '<div class="cuerpo"><span class="ornamento">Promoción</span><h3>' + esc(p.titulo) + "</h3><p>" + esc(p.texto) + "</p>" +
+          '<div class="cuerpo"><span class="ornamento">' + u("promocion") + '</span><h3>' + esc(p.titulo) + "</h3><p>" + esc(p.texto) + "</p>" +
           (f ? '<span class="fechas">' + esc(f) + "</span>" : "") + "</div></article>";
       }).join("") + "</div>";
       var sec = destino.closest("[data-si-hay]") || destino;
@@ -223,10 +294,10 @@
       var fotos = (G.fotos || []).filter(function (f) { return f.imagen; });
       if (max) fotos = fotos.slice(0, max);
       if (!fotos.length) {
-        var huecos = ["El local", "Jamón ibérico", "Tablas de quesos", "Nuestra bodega", "Tostas", "Pulpo a feira"].slice(0, max || 6);
+        var huecos = u("huecos").slice(0, max || 6);
         var icono = '<span class="marca-hueco" aria-hidden="true">pepe payá</span>';
         destino.innerHTML = huecos.map(function (t) {
-          return '<figure><div class="hueco-foto">' + icono + "<b>" + t + "</b><small>Próximamente</small></div></figure>";
+          return '<figure><div class="hueco-foto">' + icono + "<b>" + t + "</b><small>" + u("proximamente") + "</small></div></figure>";
         }).join("");
         return;
       }
@@ -237,7 +308,7 @@
       destino.addEventListener("click", function (e) {
         if (e.target.tagName !== "IMG") return;
         var v = document.createElement("div"), im = document.createElement("img");
-        v.className = "visor"; v.setAttribute("role", "dialog"); v.setAttribute("aria-label", "Foto ampliada (pulsa para cerrar)");
+        v.className = "visor"; v.setAttribute("role", "dialog"); v.setAttribute("aria-label", u("fotoAmpliada"));
         im.src = e.target.src; im.alt = e.target.alt; v.appendChild(im); v.tabIndex = -1;
         function cerrar() { v.remove(); document.removeEventListener("keydown", tecla); }
         function tecla(ev) { if (ev.key === "Escape") cerrar(); }
@@ -290,7 +361,7 @@
       var cont = $("#filtro-opciones");
       if (cont && lista.length) {
         cont.innerHTML = lista.map(function (a) {
-          return '<label><input type="checkbox" value="' + esc(a) + '">Sin ' + esc(a.toLowerCase()) + "</label>";
+          return '<label><input type="checkbox" value="' + esc(a) + '">' + esc(u("sin", { a: IDIOMA === "en" ? a : a.toLowerCase() })) + "</label>";
         }).join("");
         cont.addEventListener("change", function () {
           var fuera = [].map.call(cont.querySelectorAll("input:checked"), function (i) { return i.value; });
@@ -302,7 +373,7 @@
         $("#filtro").classList.remove("oculto");
       }
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
-    }).catch(function () { $("#carta").innerHTML = '<p class="nota">No se ha podido cargar la carta. Pregunte a nuestro personal.</p>'; });
+    }).catch(function () { $("#carta").innerHTML = '<p class="nota">' + u("errorCarta") + '</p>'; });
   }
 
   /* ---------- Carta de vinos ---------- */
@@ -314,18 +385,18 @@
           s.vinos.map(function (v) {
             var sub = [v.bodega, v.zona, v.uva].filter(Boolean).map(esc).join(" · ");
             var precios = "";
-            if (v.precio_copa) precios += "Copa <b>" + esc(v.precio_copa) + "</b><br>";
-            if (v.precio_botella) precios += "Botella <b>" + esc(v.precio_botella) + "</b>";
+            if (v.precio_copa) precios += u("copa") + " <b>" + esc(v.precio_copa) + "</b><br>";
+            if (v.precio_botella) precios += u("botella") + " <b>" + esc(v.precio_botella) + "</b>";
             return '<div class="plato' + (v.disponible === false ? " agotado" : "") + '">' +
               '<span class="nombre">' + esc(v.nombre) + '</span><span class="lider" aria-hidden="true"></span><span class="precios-vino">' + precios + "</span>" +
               (sub ? '<span class="desc">' + sub + "</span>" : "") +
               (v.descripcion ? '<span class="desc"><em>' + esc(v.descripcion) + "</em></span>" : "") +
-              (v.destacado ? '<span class="meta"><span class="chip dest">Recomendado</span></span>' : "") + "</div>";
+              (v.destacado ? '<span class="meta"><span class="chip dest">' + u("recomendado") + "</span></span>" : "") + "</div>";
           }).join("") + "</section>";
       }).join("");
       var nota = $("#nota-carta"); if (nota && V.nota) nota.textContent = V.nota;
       navSecciones(secciones);
-    }).catch(function () { $("#carta").innerHTML = '<p class="nota">No se ha podido cargar la carta de vinos. Pregunte a nuestro personal.</p>'; });
+    }).catch(function () { $("#carta").innerHTML = '<p class="nota">' + u("errorVinos") + '</p>'; });
   }
 
   document.querySelectorAll("[data-imprimir]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });

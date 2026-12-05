@@ -464,8 +464,8 @@ case 'guardar':
     $cuerpo = json_decode((string) file_get_contents('php://input', false, null, 0, 2_000_000), true);
     try {
         if (!is_array($cuerpo)) throw new InvalidArgumentException('Datos no válidos.');
-        guardar_contenido($f, $cuerpo, $yo);
-        json_salida(['ok' => true]);
+        $tr = guardar_contenido($f, $cuerpo, $yo);
+        json_salida(['ok' => true, 'traduccion' => $tr]);
     } catch (InvalidArgumentException $ex) {
         json_salida(['error' => $ex->getMessage()], 422);
     }
@@ -490,6 +490,110 @@ case 'subir':
     } catch (InvalidArgumentException $ex) {
         json_salida(['error' => $ex->getMessage()], 422);
     }
+
+// ----------------------- Idiomas: traducción automática -----------------------
+case 'idiomas':
+    $nombres_ap = ['carta' => 'Carta de comida', 'vinos' => 'Vinos', 'sugerencias' => 'Sugerencias', 'promociones' => 'Promociones', 'galeria' => 'Fotos', 'local' => 'Datos del local'];
+    $ap = (string) ($_GET['ap'] ?? 'carta');
+    if (!isset($nombres_ap[$ap])) $ap = 'carta';
+    if ($post) {
+        $accion = (string) ($_POST['accion'] ?? '');
+        if ($accion === 'clave') {
+            $c = trim((string) ($_POST['deepl_clave'] ?? ''));
+            if ($c !== '' && !preg_match('/^[A-Za-z0-9\-]{20,80}(:fx)?$/', $c)) { aviso_flash('Esa clave no parece de DeepL. Cópiala entera desde tu cuenta de DeepL.', 'error'); redirigir('./?p=idiomas'); }
+            guardar_ajuste('deepl_clave', $c);
+            anotar($yo, $c === '' ? 'Quitó la clave de DeepL' : 'Guardó la clave de DeepL');
+            if ($c !== '') {
+                $r = traducir_pendientes();
+                aviso_flash($r['error'] ? 'Clave guardada, pero la traducción ha fallado: ' . $r['error'] : 'Clave guardada. Textos traducidos ahora: ' . $r['nuevas'] . '.', $r['error'] ? 'error' : 'ok');
+            } else aviso_flash('Clave quitada. Lo nuevo se verá en castellano hasta que pongas otra.');
+        } elseif ($accion === 'traducir') {
+            $r = traducir_pendientes(!empty($_POST['todo']));
+            anotar($yo, 'Tradujo los textos pendientes', (string) $r['nuevas']);
+            aviso_flash($r['error'] ? 'No se pudo traducir: ' . $r['error'] : ($r['nuevas'] ? 'Textos traducidos: ' . $r['nuevas'] . '.' : 'Todo estaba ya traducido.'), $r['error'] ? 'error' : 'ok');
+        } elseif ($accion === 'corregir') {
+            $cambios = [];
+            foreach ((array) ($_POST['k'] ?? []) as $i => $t) {
+                if (!is_string($t)) continue;
+                foreach (IDIOMAS_WEB as $l => $_) if (isset($_POST[$l][$i])) $cambios[$t][$l] = (string) $_POST[$l][$i];
+            }
+            $iguales = [];
+            foreach ((array) ($_POST['igual'] ?? []) as $i) if (isset($_POST['k'][$i]) && is_string($_POST['k'][$i])) $iguales[] = $_POST['k'][$i];
+            $n = guardar_correcciones($cambios, $iguales);
+            anotar($yo, 'Corrigió traducciones', (string) $n);
+            aviso_flash($n ? 'Traducciones guardadas (' . $n . ' cambios).' : 'No había cambios.');
+        }
+        redirigir('./?p=idiomas&ap=' . rawurlencode($ap));
+    }
+    $clave = clave_deepl();
+    $est = ajuste('traduccion_estado', null);
+    $mem = leer_traducciones();
+    $todos = textos_traducibles();
+    $faltan = 0;
+    foreach ($todos as $t => $_) foreach (IDIOMAS_WEB as $l => $__) if (trim((string) ($mem[$t][$l] ?? '')) === '') { $faltan++; break; }
+    cabecera_panel('Idiomas', 'idiomas');
+    ?>
+    <h1>Idiomas de la web</h1>
+    <p class="nota">La web está en castellano y también en <strong>galego</strong>, <strong>English</strong> y <strong>français</strong>. Tú escribes la carta en castellano: al guardar, lo nuevo se traduce solo. Aquí puedes revisar y corregir cualquier traducción.</p>
+
+    <section class="tarjeta">
+      <h2>Traducción automática (DeepL)</h2>
+      <?php if ($clave): ?>
+        <p>✓ Clave guardada (termina en <code><?= e(substr($clave, -6)) ?></code>).</p>
+      <?php else: ?>
+        <p><strong>Falta la clave de DeepL.</strong> Sin ella, los platos nuevos se ven en castellano en las otras versiones.</p>
+        <ol class="ayuda">
+          <li>Entra en <a href="https://www.deepl.com/pro-api" target="_blank" rel="noopener noreferrer">deepl.com/pro-api</a> y crea una cuenta con el plan <strong>DeepL API Free</strong> (gratis, 500.000 caracteres al mes; la carta entera ocupa unos 11.000).</li>
+          <li>En tu cuenta de DeepL, ve a «Claves API» y copia la clave (termina en <code>:fx</code>).</li>
+          <li>Pégala aquí abajo y pulsa Guardar.</li>
+        </ol>
+      <?php endif; ?>
+      <form method="post" action="./?p=idiomas" class="form">
+        <?= csrf_campo() ?><input type="hidden" name="accion" value="clave">
+        <label><?= $clave ? 'Cambiar la clave' : 'Clave de DeepL' ?> <input type="password" name="deepl_clave" autocomplete="off" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx:fx"></label>
+        <button class="boton" type="submit">Guardar clave</button>
+        <?php if ($clave): ?><span class="ayuda">Si la dejas vacía y guardas, se quita.</span><?php endif; ?>
+      </form>
+      <?php if ($est): ?>
+        <p class="nota">Última traducción: <?= e(DateTime::createFromFormat('Y-m-d H:i:s', (string) $est['momento'])?->format('d/m/Y H:i') ?? '') ?> · <?= (int) $est['nuevas'] ?> textos nuevos<?= $est['error'] ? ' · <strong>' . e($est['error']) . '</strong>' : '' ?></p>
+      <?php endif; ?>
+      <p><?= $faltan ? '<strong>' . $faltan . ' textos</strong> sin traducir del todo.' : 'Todos los textos están traducidos.' ?></p>
+      <form method="post" action="./?p=idiomas&amp;ap=<?= e($ap) ?>" class="form fila">
+        <?= csrf_campo() ?><input type="hidden" name="accion" value="traducir">
+        <button class="boton sec" type="submit"<?= $clave ? '' : ' disabled' ?>>Traducir ahora lo que falte</button>
+      </form>
+    </section>
+
+    <nav class="pestanas" aria-label="Apartados">
+      <?php foreach ($nombres_ap as $k => $n): ?><a href="./?p=idiomas&amp;ap=<?= e($k) ?>"<?= $k === $ap ? ' aria-current="page"' : '' ?>><?= e($n) ?></a><?php endforeach; ?>
+    </nav>
+    <section class="tarjeta">
+      <h2>Revisar traducciones · <?= e($nombres_ap[$ap]) ?></h2>
+      <p class="ayuda">Corrige lo que quieras y pulsa Guardar. Lo que corrijas tú se queda así y DeepL no lo vuelve a cambiar. Si borras una traducción, se vuelve a traducir sola. Marca «No traducir» en nombres propios (por ejemplo «Pulpo á feira» o «Croca»): saldrán igual en todos los idiomas.</p>
+      <?php $lista = array_keys(array_filter($todos, fn($a) => $a === $ap)); ?>
+      <?php if (!$lista): ?><p class="nota">No hay textos en este apartado.</p><?php else: ?>
+      <form method="post" action="./?p=idiomas&amp;ap=<?= e($ap) ?>" class="form traducciones">
+        <?= csrf_campo() ?><input type="hidden" name="accion" value="corregir">
+        <?php foreach ($lista as $i => $t): $e = $mem[$t] ?? []; $man = (array) ($e['manual'] ?? []); ?>
+        <fieldset class="traduccion">
+          <legend><?= e($t) ?></legend>
+          <input type="hidden" name="k[<?= $i ?>]" value="<?= e($t) ?>">
+          <?php foreach (IDIOMAS_WEB as $l => $nom): $largo = mb_strlen($t) > 70; ?>
+            <label><span><?= strtoupper($l) ?><?= in_array($l, $man, true) ? ' <small title="Corregido a mano">✎</small>' : '' ?></span>
+              <?php if ($largo): ?><textarea name="<?= $l ?>[<?= $i ?>]" rows="2" lang="<?= $l ?>"><?= e($e[$l] ?? '') ?></textarea>
+              <?php else: ?><input type="text" name="<?= $l ?>[<?= $i ?>]" value="<?= e($e[$l] ?? '') ?>" lang="<?= $l ?>" placeholder="(sin traducir: se ve en castellano)"><?php endif; ?>
+            </label>
+          <?php endforeach; ?>
+          <label class="casilla"><input type="checkbox" name="igual[]" value="<?= $i ?>"> No traducir (igual en todos los idiomas)</label>
+        </fieldset>
+        <?php endforeach; ?>
+        <div class="barra-guardar"><button class="boton" type="submit">Guardar traducciones</button></div>
+      </form>
+      <?php endif; ?>
+    </section>
+    <?php
+    pie_panel();
+    break;
 
 // ----------------------- Mi cuenta: contraseña y 2FA -----------------------
 case 'cuenta':

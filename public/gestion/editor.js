@@ -193,7 +193,11 @@
       body: JSON.stringify(raiz.valor())
     }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
-        if (x.ok) { cambios = false; estado.textContent = "✓ Guardado. Ya está en la web."; estado.className = "ok"; }
+        if (x.ok) {
+          cambios = false; estado.className = "ok";
+          var tr = x.d && x.d.traduccion;
+          estado.textContent = "✓ Guardado. Ya está en la web." + (tr ? (tr.error ? " Traducción pendiente: " + tr.error : (tr.nuevas ? " Traducido a gallego, inglés y francés." : "")) : "");
+        }
         else { estado.textContent = "⚠️ " + (x.d.error || "No se pudo guardar."); estado.className = "error"; }
       })
       .catch(function () { estado.textContent = "⚠️ No se pudo guardar. Revisa la conexión."; estado.className = "error"; })
