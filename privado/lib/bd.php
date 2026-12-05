@@ -61,6 +61,15 @@ function migrar(PDO $pdo): void {
         );
         PRAGMA user_version = 1;
         ");
+        $v = 1;
+    }
+    if ($v < 2) {
+        // Zona de la mesa (baja, alta, barra), recordatorio enviado y confirmación de asistencia del cliente
+        $cols = array_column($pdo->query('PRAGMA table_info(reservas)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+        if (!in_array('zona', $cols, true)) $pdo->exec("ALTER TABLE reservas ADD COLUMN zona TEXT NOT NULL DEFAULT ''");
+        if (!in_array('recordatorio', $cols, true)) $pdo->exec("ALTER TABLE reservas ADD COLUMN recordatorio TEXT NOT NULL DEFAULT ''");
+        if (!in_array('asistencia', $cols, true)) $pdo->exec("ALTER TABLE reservas ADD COLUMN asistencia TEXT NOT NULL DEFAULT ''");
+        $pdo->exec('PRAGMA user_version = 2');
     }
 }
 

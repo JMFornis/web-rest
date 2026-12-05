@@ -7,7 +7,8 @@ require PRIVADA . '/lib/plantilla.php';
 
 $aj = ajustes_reservas();
 $errores = [];
-$d = ['fecha' => '', 'hora' => '', 'personas' => 2, 'nombre' => '', 'telefono' => '', 'email' => '', 'comentarios' => ''];
+$d = ['fecha' => '', 'hora' => '', 'personas' => 2, 'nombre' => '', 'telefono' => '', 'email' => '', 'comentarios' => '', 'zona' => ''];
+$zonas_cliente = $aj['zona_cliente'] && count(zonas_local($aj)) > 1 ? zonas_local($aj) : [];
 $hecha = null;
 
 function origen_valido(): bool {
@@ -72,7 +73,7 @@ cabecera_publica('Reservar mesa', 'Reserva tu mesa en Pepe Payá, vinoteca y res
   <div class="caja-ok" role="status">
     <h2>¡Solicitud enviada!</h2>
     <?php if ($hecha): ?>
-      <p>Hemos recibido tu solicitud para el <strong><?= e(fecha_larga($hecha['fecha'])) ?></strong> a las <strong><?= e($hecha['hora']) ?></strong>, <?= (int) $hecha['personas'] ?> <?= $hecha['personas'] == 1 ? 'persona' : 'personas' ?>.</p>
+      <p>Hemos recibido tu solicitud para el <strong><?= e(fecha_larga($hecha['fecha'])) ?></strong> a las <strong><?= e($hecha['hora']) ?></strong>, <?= (int) $hecha['personas'] ?> <?= $hecha['personas'] == 1 ? 'persona' : 'personas' ?><?= isset(ZONAS[$hecha['zona']]) ? ' (' . e(mb_strtolower(ZONAS[$hecha['zona']])) . ')' : '' ?>.</p>
       <p><strong>Aún no está confirmada.</strong> La revisamos enseguida y te escribimos a <strong><?= e($hecha['email']) ?></strong>. Mira también en la carpeta de spam.</p>
     <?php else: ?>
       <p>Te escribiremos por correo en cuanto la revisemos.</p>
@@ -83,7 +84,7 @@ cabecera_publica('Reservar mesa', 'Reserva tu mesa en Pepe Payá, vinoteca y res
 <?php elseif (!$aj['activas']): ?>
   <p class="aviso">Ahora mismo no aceptamos reservas por la web.<?php if ($tel): ?> Llámanos al <a href="tel:+34<?= e(preg_replace('/\s/', '', $tel)) ?>"><?= e($tel) ?></a> y te buscamos mesa.<?php endif; ?></p>
 <?php else: ?>
-  <p class="intro">Elige día, hora y número de personas. Te confirmaremos la reserva por correo<?php if ($tel): ?>; si es para hoy o sois más de <?= (int) $aj['max_personas'] ?>, mejor llámanos al <a href="tel:+34<?= e(preg_replace('/\s/', '', $tel)) ?>"><?= e($tel) ?></a><?php endif; ?>.</p>
+  <p class="intro">Elige día, hora y número de personas. Te confirmaremos la reserva por correo o por teléfono<?php if ($tel): ?>; si es para hoy o sois más de <?= (int) $aj['max_personas'] ?>, mejor llámanos al <a href="tel:+34<?= e(preg_replace('/\s/', '', $tel)) ?>"><?= e($tel) ?></a><?php endif; ?>.</p>
   <?php if (trim((string) $aj['aviso']) !== ''): ?><p class="aviso"><?= nl2br(e($aj['aviso'])) ?></p><?php endif; ?>
   <?php if (!empty($errores['general'])): ?><p class="aviso error" role="alert"><?= e($errores['general']) ?></p><?php endif; ?>
   <?php if ($errores && empty($errores['general'])): ?><p class="aviso error" role="alert">Revisa los campos marcados, por favor.</p><?php endif; ?>
@@ -119,6 +120,15 @@ cabecera_publica('Reservar mesa', 'Reserva tu mesa en Pepe Payá, vinoteca y res
         <?php if (isset($errores['hora'])): ?><span class="error-campo"><?= e($errores['hora']) ?></span><?php endif; ?>
       </div>
     </div>
+    <?php if ($zonas_cliente): ?>
+    <fieldset class="campo zonas">
+      <legend>¿Dónde prefieres sentarte?</legend>
+      <div class="opciones-zona">
+        <label><input type="radio" name="zona" value=""<?= $d['zona'] === '' ? ' checked' : '' ?>> Me da igual</label>
+        <?php foreach ($zonas_cliente as $z): ?><label><input type="radio" name="zona" value="<?= $z ?>"<?= $d['zona'] === $z ? ' checked' : '' ?>> <?= e(ZONAS[$z]) ?></label><?php endforeach; ?>
+      </div>
+    </fieldset>
+    <?php endif; ?>
 
     <div class="fila2">
       <div class="campo<?= isset($errores['nombre']) ? ' con-error' : '' ?>">
@@ -127,8 +137,8 @@ cabecera_publica('Reservar mesa', 'Reserva tu mesa en Pepe Payá, vinoteca y res
         <?php if (isset($errores['nombre'])): ?><span class="error-campo"><?= e($errores['nombre']) ?></span><?php endif; ?>
       </div>
       <div class="campo<?= isset($errores['telefono']) ? ' con-error' : '' ?>">
-        <label for="telefono">Teléfono</label>
-        <input type="tel" id="telefono" name="telefono" required maxlength="25" autocomplete="tel" value="<?= e($d['telefono']) ?>">
+        <label for="telefono">Teléfono <span class="ayuda">(obligatorio: te llamaremos o escribiremos para confirmar)</span></label>
+        <input type="tel" id="telefono" name="telefono" required aria-required="true" minlength="9" maxlength="25" inputmode="tel" autocomplete="tel" placeholder="600 123 456" value="<?= e($d['telefono']) ?>">
         <?php if (isset($errores['telefono'])): ?><span class="error-campo"><?= e($errores['telefono']) ?></span><?php endif; ?>
       </div>
     </div>
@@ -158,4 +168,4 @@ cabecera_publica('Reservar mesa', 'Reserva tu mesa en Pepe Payá, vinoteca y res
   </form>
 <?php endif; ?>
 </main>
-<?php pie_publico('../', ['assets/js/reservas.js']);
+<?php pie_publico('../', ['assets/js/reservas.js?v=20261205b']);

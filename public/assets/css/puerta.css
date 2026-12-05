@@ -238,3 +238,17 @@ h3{font-size:1.6rem}
   .btn-menu{order:1}
 }
 @media print{.idiomas{display:none}}
+
+/* Reservas: zona preferida y página «Mi reserva» */
+.formulario fieldset.zonas{border:0;padding:0;margin:0 0 18px;min-width:0}
+.formulario fieldset.zonas legend{font-weight:600;font-size:.92rem;margin-bottom:8px;padding:0}
+.opciones-zona{display:flex;flex-wrap:wrap;gap:8px}
+.opciones-zona label{display:inline-flex!important;align-items:center;gap:8px;margin:0!important;padding:10px 14px;min-height:44px;border:1px solid #cdbda3;border-radius:999px;background:#fff;font-weight:500!important;cursor:pointer}
+.opciones-zona input{accent-color:var(--vino);width:18px;height:18px;margin:0}
+.opciones-zona label:has(input:checked){border-color:var(--vino);box-shadow:inset 0 0 0 1px var(--vino)}
+.mi-reserva .ficha-cliente{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:20px 24px;margin:18px 0}
+.mi-reserva .ficha-cliente p{margin:.3em 0}
+.mi-reserva .botones-cliente{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.mi-reserva details{margin-top:18px}
+.mi-reserva details>summary{cursor:pointer;font-weight:600;padding:12px 0}
+.btn-claro{background:#fff;color:var(--vino);border:1px solid var(--vino)}
