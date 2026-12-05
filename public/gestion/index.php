@@ -500,7 +500,7 @@ case 'idiomas':
         $accion = (string) ($_POST['accion'] ?? '');
         if ($accion === 'clave') {
             $c = trim((string) ($_POST['deepl_clave'] ?? ''));
-            if ($c !== '' && !preg_match('/^[A-Za-z0-9\-]{20,80}(:fx)?$/', $c)) { aviso_flash('Esa clave no parece de DeepL. Cópiala entera desde tu cuenta de DeepL.', 'error'); redirigir('./?p=idiomas'); }
+            if ($c !== '' && !preg_match('/^[A-Za-z0-9:\-]{20,120}$/', $c)) { aviso_flash('Esa clave no parece de DeepL. Cópiala entera desde tu cuenta de DeepL.', 'error'); redirigir('./?p=idiomas'); }
             guardar_ajuste('deepl_clave', $c);
             anotar($yo, $c === '' ? 'Quitó la clave de DeepL' : 'Guardó la clave de DeepL');
             if ($c !== '') {
@@ -543,14 +543,14 @@ case 'idiomas':
       <?php else: ?>
         <p><strong>Falta la clave de DeepL.</strong> Sin ella, los platos nuevos se ven en castellano en las otras versiones.</p>
         <ol class="ayuda">
-          <li>Entra en <a href="https://www.deepl.com/pro-api" target="_blank" rel="noopener noreferrer">deepl.com/pro-api</a> y crea una cuenta con el plan <strong>DeepL API Free</strong> (gratis, 500.000 caracteres al mes; la carta entera ocupa unos 11.000).</li>
-          <li>En tu cuenta de DeepL, ve a «Claves API» y copia la clave (termina en <code>:fx</code>).</li>
+          <li>Entra en <a href="https://www.deepl.com/es/developers" target="_blank" rel="noopener noreferrer">deepl.com/es/developers</a> y crea una cuenta con el plan gratuito <strong>Developer</strong> (no pide tarjeta; incluye 1.000.000 de caracteres. Un plato nuevo traducido a los tres idiomas gasta unos 200, así que da para años).</li>
+          <li>En tu cuenta de DeepL, ve a «Claves API» y copia la clave.</li>
           <li>Pégala aquí abajo y pulsa Guardar.</li>
         </ol>
       <?php endif; ?>
       <form method="post" action="./?p=idiomas" class="form">
         <?= csrf_campo() ?><input type="hidden" name="accion" value="clave">
-        <label><?= $clave ? 'Cambiar la clave' : 'Clave de DeepL' ?> <input type="password" name="deepl_clave" autocomplete="off" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx:fx"></label>
+        <label><?= $clave ? 'Cambiar la clave' : 'Clave de DeepL' ?> <input type="password" name="deepl_clave" autocomplete="off" spellcheck="false" placeholder="Pega aquí la clave de DeepL"></label>
         <button class="boton" type="submit">Guardar clave</button>
         <?php if ($clave): ?><span class="ayuda">Si la dejas vacía y guardas, se quita.</span><?php endif; ?>
       </form>

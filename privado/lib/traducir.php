@@ -56,8 +56,19 @@ function clave_deepl(): string { return trim((string) ajuste('deepl_clave', ''))
 
 /** Llama a DeepL con una lista de textos. Devuelve las traducciones en el mismo orden. */
 function deepl_traducir(array $textos, string $idioma, string $clave): array {
+    // Las claves gratuitas (terminan en :fx) van a api-free y las de pago a api. Si DeepL rechaza la clave en uno, se prueba el otro.
+    $libre = str_ends_with($clave, ':fx');
+    try { return deepl_llamar($textos, $idioma, $clave, $libre); }
+    catch (DeepLClaveRechazada $ex) {
+        if (cfg('deepl_url')) throw $ex;
+        return deepl_llamar($textos, $idioma, $clave, !$libre);
+    }
+}
+class DeepLClaveRechazada extends RuntimeException {}
+
+function deepl_llamar(array $textos, string $idioma, string $clave, bool $libre): array {
     if (!function_exists('curl_init')) throw new RuntimeException('El hosting no tiene cURL activado.');
-    $url = (string) (cfg('deepl_url') ?: ((str_ends_with($clave, ':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com') . '/v2/translate'));   // deepl_url: solo para pruebas
+    $url = (string) (cfg('deepl_url') ?: (($libre ? 'https://api-free.deepl.com' : 'https://api.deepl.com') . '/v2/translate'));   // deepl_url: solo para pruebas
     $cuerpo = json_encode([
         'text' => array_values($textos), 'source_lang' => 'ES', 'target_lang' => DEEPL_DESTINO[$idioma],
         'context' => 'Carta de un restaurante y vinoteca de Santiago de Compostela (Galicia): nombres de platos, vinos y avisos para clientes.',
@@ -73,7 +84,7 @@ function deepl_traducir(array $textos, string $idioma, string $clave): array {
     $err = curl_error($ch);
     curl_close($ch);
     if ($r === false) throw new RuntimeException('No se pudo conectar con DeepL (' . $err . ').');
-    if ($codigo === 403) throw new RuntimeException('DeepL no acepta la clave. Revísala en «Idiomas».');
+    if ($codigo === 403) throw new DeepLClaveRechazada('DeepL no acepta la clave. Revísala en «Idiomas».');
     if ($codigo === 456) throw new RuntimeException('Se ha agotado el cupo gratuito de DeepL de este mes.');
     if ($codigo === 429) throw new RuntimeException('DeepL está ocupado; se reintentará al guardar la próxima vez.');
     if ($codigo !== 200) throw new RuntimeException('DeepL respondió con un error (' . $codigo . ').');
