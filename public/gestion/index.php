@@ -140,6 +140,7 @@ if (!usuario_actual()) {
 // ======================= Dentro del panel =======================
 $U = usuario_actual();
 $yo = $U['usuario'];
+enviar_recordatorios();   // de reserva por si el cron del hosting no se ejecuta
 
 function campos_usuario(bool $con_usuario = true): string {
     return ($con_usuario ? '<label>Usuario <input type="text" name="usuario" required pattern="[A-Za-z0-9._\-]{3,40}" autocomplete="username" autocapitalize="none"></label>
@@ -197,6 +198,25 @@ function boton_wa(array $r, string $clase = 'boton wa peq'): string {
     $u = wa_enlace($r);
     if ($u === '') return '';
     return '<a class="' . e($clase) . '" href="' . e($u) . '" target="_blank" rel="noopener noreferrer" title="Abre WhatsApp con el mensaje ya escrito">WhatsApp</a>';
+}
+/** Ocupación del día por turno (comida / cena) y zona, según las mesas configuradas */
+function resumen_ocupacion(string $fecha): string {
+    $q = bd()->prepare("SELECT hora, personas, zona FROM reservas WHERE fecha = ? AND estado IN ('pendiente','confirmada')");
+    $q->execute([$fecha]);
+    $filas = $q->fetchAll();
+    $aj = ajustes_reservas();
+    $h = '<div class="ocupacion">';
+    foreach (['Comida' => [0, 17 * 60], 'Cena' => [17 * 60, 24 * 60]] as $turno => [$a, $b]) {
+        $partes = [];
+        foreach (zonas_local($aj) as $z) {
+            $mesas = mesas_de_zona($z, $aj);
+            $usadas = array_filter($filas, fn($r) => $r['zona'] === $z && minutos($r['hora']) >= $a && minutos($r['hora']) < $b);
+            $pers = array_sum(array_column($usadas, 'personas'));
+            $partes[] = '<span>' . e(ZONAS[$z]) . ': <strong>' . ($z === 'barra' ? $pers . '/' . array_sum($mesas) . '</strong> taburetes' : count($usadas) . '/' . count($mesas) . '</strong> mesas') . '</span>';
+        }
+        $h .= '<p><b>' . $turno . '</b> ' . implode(' ', $partes) . '</p>';
+    }
+    return $h . '<p class="nota">Cuenta las reservas pendientes y confirmadas del turno. Una mesa puede usarse dos veces si las horas no se solapan.</p></div>';
 }
 function texto_dia_mes(string $ymd): string { $t = strtotime($ymd); return (int) date('j', $t) . ' de ' . MESES[(int) date('n', $t) - 1]; }
 function contar_reservas(array $filas): string { $n = count($filas); return $n . ($n === 1 ? ' reserva' : ' reservas'); }
@@ -319,7 +339,7 @@ case 'reservas':
         <ul>
           <?php foreach ($lista as $r): ?>
           <li class="mini-reserva <?= e($r['estado']) ?>"><a href="./?p=reserva&amp;id=<?= (int) $r['id'] ?>">
-            <strong><?= e($r['hora']) ?></strong> <?= e($r['nombre']) ?> · <?= (int) $r['personas'] ?>p<?= $r['estado'] === 'pendiente' ? ' <span class="chip pendiente">Pendiente</span>' : '' ?><?= in_array($r['estado'], ['rechazada', 'cancelada', 'no_vino'], true) ? ' <span class="chip ' . e($r['estado']) . '">' . e(ESTADOS[$r['estado']]) . '</span>' : '' ?>
+            <strong><?= e($r['hora']) ?></strong> <?= e($r['nombre']) ?> · <?= (int) $r['personas'] ?>p<?= isset(ZONAS[$r['zona']]) ? ' · ' . e(mb_strtolower(ZONAS[$r['zona']])) : '' ?><?= $r['asistencia'] !== '' ? ' ✓' : '' ?><?= $r['estado'] === 'pendiente' ? ' <span class="chip pendiente">Pendiente</span>' : '' ?><?= in_array($r['estado'], ['rechazada', 'cancelada', 'no_vino'], true) ? ' <span class="chip ' . e($r['estado']) . '">' . e(ESTADOS[$r['estado']]) . '</span>' : '' ?>
           </a></li>
           <?php endforeach; ?>
         </ul>
@@ -341,6 +361,7 @@ case 'reservas':
     </div>
     <?php endif; ?>
     <h1 id="lista"><?= e($titulo) ?></h1>
+    <?php if ($vista === 'dia' && hay_mesas()): echo resumen_ocupacion($fecha); endif; ?>
     <p class="resumen"><?= contar_reservas($filas) ?> · <strong><?= $conf ?></strong> personas confirmadas<?= $pend ? " · <strong>$pend</strong> pendientes" : '' ?></p>
     <?php if (!$filas): ?><p class="vacio">No hay reservas aquí.</p><?php endif; ?>
     <ul class="lista-reservas">
@@ -348,7 +369,7 @@ case 'reservas':
       <li class="reserva <?= e($r['estado']) ?>">
         <a class="ver" href="./?p=reserva&amp;id=<?= (int) $r['id'] ?>">
           <span class="hora"><?= $vista !== 'dia' ? e(date('d/m', strtotime($r['fecha']))) . ' · ' : '' ?><?= e($r['hora']) ?></span>
-          <span class="quien"><strong><?= e($r['nombre']) ?></strong> · <?= (int) $r['personas'] ?> pers.<?= $r['comentarios'] !== '' ? ' · 💬' : '' ?><?= $r['origen'] === 'panel' ? ' · 📞' : '' ?></span>
+          <span class="quien"><strong><?= e($r['nombre']) ?></strong> · <?= (int) $r['personas'] ?> pers.<?= isset(ZONAS[$r['zona']]) ? ' · ' . e(ZONAS[$r['zona']]) : '' ?><?= $r['comentarios'] !== '' ? ' · 💬' : '' ?><?= $r['origen'] === 'panel' ? ' · 📞' : '' ?><?= $r['asistencia'] !== '' ? ' · <span class="viene" title="Ha confirmado que viene">✓ viene</span>' : '' ?></span>
           <?= chip_estado($r['estado']) ?>
         </a>
         <?php if ($r['estado'] === 'confirmada'): ?><?= boton_wa($r, 'boton wa peq solo-wa') ?><?php endif; ?>
@@ -373,11 +394,11 @@ case 'reserva':
     $r = reserva((int) ($_GET['id'] ?? 0));
     if (!$r) { aviso_flash('Esa reserva no existe (puede que se haya borrado).', 'error'); redirigir('./'); }
     if ($post) {
-        [$d, $err] = validar_reserva($_POST, true);
+        [$d, $err] = validar_reserva($_POST, true, (int) $r['id']);
         if ($err) { aviso_flash(implode(' ', $err), 'error'); }
         else {
-            bd()->prepare('UPDATE reservas SET fecha=?, hora=?, personas=?, nombre=?, telefono=?, email=?, comentarios=?, notas_internas=?, actualizada=?, gestionada_por=? WHERE id=?')
-                ->execute([$d['fecha'], $d['hora'], $d['personas'], $d['nombre'], $d['telefono'], $d['email'], $d['comentarios'], texto($_POST['notas_internas'] ?? '', 1000), date('Y-m-d H:i:s'), $yo, $r['id']]);
+            bd()->prepare('UPDATE reservas SET fecha=?, hora=?, personas=?, nombre=?, telefono=?, email=?, comentarios=?, notas_internas=?, zona=?, actualizada=?, gestionada_por=? WHERE id=?')
+                ->execute([$d['fecha'], $d['hora'], $d['personas'], $d['nombre'], $d['telefono'], $d['email'], $d['comentarios'], texto($_POST['notas_internas'] ?? '', 1000), $d['zona'], date('Y-m-d H:i:s'), $yo, $r['id']]);
             anotar($yo, 'Modificó la reserva #' . $r['id']);
             $r2 = reserva((int) $r['id']);
             if (!empty($_POST['avisar']) && $r2['estado'] === 'confirmada' && ($r2['fecha'] !== $r['fecha'] || $r2['hora'] !== $r['hora'] || $r2['personas'] !== $r['personas'])) {
@@ -392,7 +413,9 @@ case 'reserva':
     <div class="ficha">
       <section class="tarjeta">
         <h1><?= e($r['nombre']) ?> <?= chip_estado($r['estado']) ?></h1>
-        <p class="grande"><?= e(ucfirst(fecha_larga($r['fecha']))) ?> · <strong><?= e($r['hora']) ?></strong> · <strong><?= (int) $r['personas'] ?></strong> personas</p>
+        <p class="grande"><?= e(ucfirst(fecha_larga($r['fecha']))) ?> · <strong><?= e($r['hora']) ?></strong> · <strong><?= (int) $r['personas'] ?></strong> personas<?= isset(ZONAS[$r['zona']]) ? ' · ' . e(ZONAS[$r['zona']]) : '' ?></p>
+        <?php if ($r['asistencia'] !== ''): ?><p class="flash ok">✓ El cliente ha confirmado que viene (<?= e(date('d/m H:i', strtotime($r['asistencia']))) ?>).</p>
+        <?php elseif ($r['recordatorio'] !== ''): ?><p class="nota">Recordatorio enviado el <?= e(date('d/m H:i', strtotime($r['recordatorio']))) ?>; aún no ha confirmado.</p><?php endif; ?>
         <p>📞 <?= tel_enlace($r['telefono']) ?> <?= boton_wa($r) ?><?php if ($r['email']): ?> · ✉️ <a href="mailto:<?= e($r['email']) ?>"><?= e($r['email']) ?></a><?php endif; ?></p>
         <?php if ($r['comentarios'] !== ''): ?><p class="comentario">💬 <?= nl2br(e($r['comentarios'])) ?></p><?php endif; ?>
         <?php if ($r['motivo'] !== ''): ?><p class="nota">Mensaje enviado: <?= e($r['motivo']) ?></p><?php endif; ?>
@@ -459,7 +482,7 @@ case 'borrar':
 
 // ----------------------- Nueva reserva (por teléfono o en persona) -----------------------
 case 'nueva':
-    $d = ['fecha' => date('Y-m-d'), 'hora' => '', 'personas' => 2, 'nombre' => '', 'telefono' => '', 'email' => '', 'comentarios' => ''];
+    $d = ['fecha' => date('Y-m-d'), 'hora' => '', 'personas' => 2, 'nombre' => '', 'telefono' => '', 'email' => '', 'comentarios' => '', 'zona' => ''];
     $errores = [];
     if ($post) {
         [$d, $errores] = validar_reserva($_POST, true);
@@ -468,6 +491,7 @@ case 'nueva':
             if ($n = texto($_POST['notas_internas'] ?? '', 1000)) bd()->prepare('UPDATE reservas SET notas_internas = ? WHERE id = ?')->execute([$n, $r['id']]);
             anotar($yo, 'Creó la reserva #' . $r['id']);
             $msg = 'Reserva guardada y confirmada.';
+            if (hay_mesas() && zona_para($r['fecha'], $r['hora'], (int) $r['personas'], (string) $r['zona'], null, (int) $r['id']) === null) $msg .= ' Ojo: según las mesas configuradas, a esa hora ya estabais completos.';
             if (!empty($_POST['avisar']) && $r['email'] !== '') $msg .= correo_cliente($r, 'confirmada') ? ' Correo de confirmación enviado.' : ' ⚠️ El correo no se pudo enviar.';
             aviso_flash($msg);
             redirigir('./?p=reservas&fecha=' . $r['fecha']);
@@ -504,10 +528,29 @@ case 'ajustes':
             'dias_max' => max(1, min(365, (int) ($_POST['dias_max'] ?? 60))),
             'cerrado' => linea($_POST['cerrado'] ?? '', 2000),
             'aviso' => texto($_POST['aviso'] ?? '', 500),
+            'mesas' => [],
+            'duracion' => max(30, min(360, (int) ($_POST['duracion'] ?? 120))),
+            'zona_cliente' => !empty($_POST['zona_cliente']),
+            'recordatorio' => !empty($_POST['recordatorio']),
+            'hora_recordatorio' => max(6, min(22, (int) ($_POST['hora_recordatorio'] ?? 11))),
+            'cambios_horas' => max(0, min(72, (int) ($_POST['cambios_horas'] ?? 3))),
         ];
+        foreach ((array) ($_POST['mesas'] ?? []) as $m) {
+            $z = (string) ($m['zona'] ?? ''); $n = (int) ($m['mesas'] ?? 0); $pl = (int) ($m['plazas'] ?? 0);
+            if (isset(ZONAS[$z]) && $n > 0 && $pl > 0) $nuevo['mesas'][] = ['zona' => $z, 'mesas' => min($n, 200), 'plazas' => min($pl, 100)];
+        }
         for ($i = 1; $i <= 7; $i++) $nuevo['horas'][(string) $i] = implode(', ', lista_horas((string) ($_POST['horas'][$i] ?? '')));
         guardar_ajuste('reservas', $nuevo);
         anotar($yo, 'Cambió los ajustes de reservas');
+        // Las reservas futuras que aún no tienen zona se colocan ahora, para que cuenten en el aforo
+        if (hay_mesas($nuevo)) {
+            $q = bd()->prepare("SELECT * FROM reservas WHERE fecha >= ? AND zona = '' AND estado IN ('pendiente','confirmada') ORDER BY creada");
+            $q->execute([date('Y-m-d')]);
+            foreach ($q->fetchAll() as $r) {
+                $z = zona_para($r['fecha'], $r['hora'], (int) $r['personas'], '', $nuevo, (int) $r['id']) ?? zonas_local($nuevo)[0];
+                bd()->prepare('UPDATE reservas SET zona = ? WHERE id = ?')->execute([$z, $r['id']]);
+            }
+        }
         aviso_flash('Ajustes guardados.');
         redirigir('./?p=ajustes');
     }
@@ -524,9 +567,34 @@ case 'ajustes':
             <label class="fila-dia"><span><?= e(ucfirst($dia)) ?></span><input type="text" name="horas[<?= $i + 1 ?>]" value="<?= e($aj['horas'][(string) ($i + 1)] ?? '') ?>" placeholder="Cerrado"></label>
           <?php endforeach; ?>
         </fieldset>
+        <fieldset id="mesas"><legend>Mesas del local</legend>
+          <p class="ayuda">Pon cuántas mesas tienes de cada tipo y para cuántas personas es cada una. La web asigna sola una mesa a cada reserva y deja de aceptar reservas cuando no queda sitio. Para la barra central pon 1 y el número de taburetes. Deja todo vacío si no quieres control por mesas.</p>
+          <div class="tabla-mesas">
+            <span class="cab">Tipo</span><span class="cab">Nº de mesas</span><span class="cab">Personas por mesa</span>
+            <?php $filas_m = mesas_local($aj); for ($i = 0; $i < max(6, count($filas_m) + 2); $i++): $m = $filas_m[$i] ?? ['zona' => '', 'mesas' => '', 'plazas' => '']; ?>
+              <select name="mesas[<?= $i ?>][zona]" aria-label="Tipo de mesa, fila <?= $i + 1 ?>"><option value="">—</option>
+                <?php foreach (ZONAS as $k => $t): ?><option value="<?= $k ?>"<?= $m['zona'] === $k ? ' selected' : '' ?>><?= e($t) ?></option><?php endforeach; ?>
+              </select>
+              <input type="number" name="mesas[<?= $i ?>][mesas]" min="0" max="200" value="<?= e((string) $m['mesas']) ?>" aria-label="Número de mesas, fila <?= $i + 1 ?>">
+              <input type="number" name="mesas[<?= $i ?>][plazas]" min="0" max="100" value="<?= e((string) $m['plazas']) ?>" aria-label="Personas por mesa, fila <?= $i + 1 ?>">
+            <?php endfor; ?>
+          </div>
+          <?php if (hay_mesas($aj)): ?><p class="nota"><strong>Ahora mismo:</strong> <?= e(resumen_mesas($aj)) ?>.</p><?php endif; ?>
+          <div class="rejilla-form">
+            <label>Tiempo que se ocupa una mesa <span class="ayuda">(minutos)</span><input type="number" name="duracion" min="30" max="360" step="15" value="<?= (int) $aj['duracion'] ?>"></label>
+          </div>
+          <label class="casilla"><input type="checkbox" name="zona_cliente" value="1"<?= $aj['zona_cliente'] ? ' checked' : '' ?>> Dejar que el cliente elija dónde sentarse (mesa baja, alta o barra)</label>
+        </fieldset>
+        <fieldset><legend>Recordatorio y cambios del cliente</legend>
+          <label class="casilla"><input type="checkbox" name="recordatorio" value="1"<?= $aj['recordatorio'] ? ' checked' : '' ?>> Enviar un correo de recordatorio el día antes, con botón para confirmar que viene</label>
+          <div class="rejilla-form">
+            <label>Hora de envío del recordatorio <input type="number" name="hora_recordatorio" min="6" max="22" value="<?= (int) $aj['hora_recordatorio'] ?>"></label>
+            <label>El cliente puede cambiar o anular hasta <span class="ayuda">(horas antes)</span><input type="number" name="cambios_horas" min="0" max="72" value="<?= (int) $aj['cambios_horas'] ?>"></label>
+          </div>
+        </fieldset>
         <div class="rejilla-form">
           <label>Máximo de personas por reserva web <input type="number" name="max_personas" min="1" max="50" value="<?= (int) $aj['max_personas'] ?>"></label>
-          <label>Aforo por hora de llegada <span class="ayuda">(personas; 0 = sin límite)</span><input type="number" name="aforo_hora" min="0" max="500" value="<?= (int) $aj['aforo_hora'] ?>"></label>
+          <label>Aforo por hora de llegada <span class="ayuda">(personas; 0 = sin límite. No se usa si has puesto mesas)</span><input type="number" name="aforo_hora" min="0" max="500" value="<?= (int) $aj['aforo_hora'] ?>"></label>
           <label>Antelación mínima <span class="ayuda">(horas)</span><input type="number" name="antelacion_horas" min="0" max="168" value="<?= (int) $aj['antelacion_horas'] ?>"></label>
           <label>Reservar hasta <span class="ayuda">(días vista)</span><input type="number" name="dias_max" min="1" max="365" value="<?= (int) $aj['dias_max'] ?>"></label>
         </div>
@@ -859,6 +927,11 @@ function campos_reserva(array $r): string {
       <label>Día <input type="date" name="fecha" required value="<?= e($r['fecha']) ?>"></label>
       <label>Hora <input type="time" name="hora" required step="300" value="<?= e($r['hora']) ?>"></label>
       <label>Personas <input type="number" name="personas" min="1" max="200" required value="<?= (int) $r['personas'] ?>"></label>
+      <?php if (hay_mesas()): ?>
+      <label>Zona <select name="zona"><option value="">Automática</option>
+        <?php foreach (zonas_local() as $z): ?><option value="<?= $z ?>"<?= ($r['zona'] ?? '') === $z ? ' selected' : '' ?>><?= e(ZONAS[$z]) ?></option><?php endforeach; ?>
+      </select></label>
+      <?php endif; ?>
     </div>
     <label>Nombre <input type="text" name="nombre" required maxlength="80" value="<?= e($r['nombre']) ?>"></label>
     <div class="rejilla-form">

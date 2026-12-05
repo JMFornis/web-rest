@@ -122,7 +122,8 @@ function cabecera_panel(string $titulo, string $activa = ''): void {
 <meta name="referrer" content="no-referrer">
 <title><?= e($titulo) ?> · Gestión Pepe Payá</title>
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="panel.css?v=20261205d">
+<script src="panel-tema.js?v=20261205e"></script>
+<link rel="stylesheet" href="panel.css?v=20261205e">
 </head>
 <body data-pendientes="<?= $pend ?>">
 <header class="barra">
@@ -132,6 +133,7 @@ function cabecera_panel(string $titulo, string $activa = ''): void {
     <?php foreach ($menu as $k => $t): ?>
       <a href="./?p=<?= $k ?>"<?= $activa === $k ? ' aria-current="page"' : '' ?>><?= e($t) ?><?php if ($k === 'reservas' && $pend): ?> <span class="globo" title="Pendientes de confirmar"><?= $pend ?></span><?php endif; ?></a>
     <?php endforeach; ?>
+    <button type="button" class="tema" id="cambiar-tema" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro"><span class="ico-luna" aria-hidden="true">☾</span><span class="ico-sol" aria-hidden="true">☀</span></button>
     <form method="post" action="./?p=salir" class="salir"><?= csrf_campo() ?><button type="submit">Salir</button></form>
   </nav>
   <?php endif; ?>

@@ -5,12 +5,15 @@
       hora = document.getElementById("hora"), ayuda = document.getElementById("ayuda-hora");
   if (!fecha || !hora) return;
   var RAIZ = document.documentElement.getAttribute("data-raiz") || "";
+  var form = fecha.form;
+  function zona() { var z = form && form.querySelector('input[name="zona"]:checked, select[name="zona"]'); return z ? z.value : ""; }
+  var ficha = form && form.querySelector('input[name="r"]');
 
   function actualizar() {
     var elegida = hora.value || hora.getAttribute("data-elegida") || "";
     if (!fecha.value) { hora.disabled = true; ayuda.textContent = "Elige primero el día."; return; }
     ayuda.textContent = "Buscando horas libres…";
-    fetch(RAIZ + "api/horas.php?fecha=" + encodeURIComponent(fecha.value) + "&personas=" + encodeURIComponent(personas.value), { cache: "no-store" })
+    fetch(RAIZ + "api/horas.php?fecha=" + encodeURIComponent(fecha.value) + "&personas=" + encodeURIComponent(personas.value) + "&zona=" + encodeURIComponent(zona()) + (ficha ? "&r=" + encodeURIComponent(ficha.value) : ""), { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         hora.innerHTML = "";
@@ -28,5 +31,6 @@
   }
   fecha.addEventListener("change", actualizar);
   personas.addEventListener("change", actualizar);
+  if (form) form.querySelectorAll('[name="zona"]').forEach(function (z) { z.addEventListener("change", actualizar); });
   actualizar();
 })();

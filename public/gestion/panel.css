@@ -174,3 +174,57 @@ legend{font-weight:700;padding:0 6px}
 .boton.wa:hover{background:#18743f}
 .boton.wa::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z'/%3E%3C/svg%3E") center/contain no-repeat}
 .solo-wa{margin-left:auto}
+/* Aforo y asistencia */
+.tabla-mesas{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px 10px;align-items:center;margin:0 0 12px}
+.tabla-mesas .cab{font-size:.8rem;font-weight:700;color:var(--suave)}
+.tabla-mesas select,.tabla-mesas input{font:inherit;padding:8px 10px;border:1px solid #c9bba4;border-radius:8px;background:#fff;min-height:42px;width:100%;color:inherit}
+.ocupacion{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:.9rem}
+.ocupacion p{margin:.25em 0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.ocupacion b{min-width:62px}
+.viene{color:var(--ok);font-weight:700}
+/* Botón de modo claro / oscuro */
+.tema{background:none;border:1px solid rgba(255,255,255,.3);color:#f3e9d8;border-radius:6px;min-width:40px;min-height:36px;font-size:1.05rem;cursor:pointer;line-height:1}
+.tema:hover{background:rgba(255,255,255,.12)}
+.ico-sol{display:none}
+[data-tema="oscuro"] .ico-sol{display:inline}
+[data-tema="oscuro"] .ico-luna{display:none}
+/* Modo oscuro */
+[data-tema="oscuro"]{color-scheme:dark;--vino:#e7a3ae;--vino-2:#f0b9c2;--papel:#151112;--blanco:#201a1b;--tinta:#efe7e1;--suave:#b5a79f;--linea:#3d3133;
+  --ok:#7fd39b;--ok-f:#173323;--mal:#ff9d9d;--mal-f:#3a1b1b;--pend:#f2c45c;--pend-f:#352a10;--gris-f:#2a2324}
+[data-tema="oscuro"] body{background:var(--papel);color:var(--tinta)}
+[data-tema="oscuro"] .barra{background:#0b0809;border-bottom:1px solid var(--linea)}
+[data-tema="oscuro"] .form input[type=text],[data-tema="oscuro"] .form input[type=password],[data-tema="oscuro"] .form input[type=email],[data-tema="oscuro"] .form input[type=tel],
+[data-tema="oscuro"] .form input[type=date],[data-tema="oscuro"] .form input[type=time],[data-tema="oscuro"] .form input[type=number],[data-tema="oscuro"] .form input[type=url],
+[data-tema="oscuro"] .form input[type=search],[data-tema="oscuro"] .form select,[data-tema="oscuro"] .form textarea,[data-tema="oscuro"] .navdia input,[data-tema="oscuro"] .buscador input,
+[data-tema="oscuro"] .en-linea input,[data-tema="oscuro"] .tabla-mesas select,[data-tema="oscuro"] .tabla-mesas input,[data-tema="oscuro"] .campo-imagen input[type=text]{background:#181314;border-color:#4a3c3e;color:var(--tinta)}
+[data-tema="oscuro"] .boton{background:#8f2a3c;border-color:#8f2a3c;color:#fff}
+[data-tema="oscuro"] .boton:hover{background:#a6364a}
+[data-tema="oscuro"] .boton.sec{background:transparent;color:var(--vino);border-color:#6e4a50}
+[data-tema="oscuro"] .boton.ok{background:#1f7a45;border-color:#1f7a45}
+[data-tema="oscuro"] .boton.peligro{background:#a12a2a;border-color:#a12a2a}
+[data-tema="oscuro"] .boton.enlace-peligro{background:none;border-color:transparent;color:var(--mal)}
+[data-tema="oscuro"] .boton.wa{background:#1f8f4e;border-color:#1f8f4e}
+[data-tema="oscuro"] .pestanas>a,[data-tema="oscuro"] .reserva,[data-tema="oscuro"] .vacio,[data-tema="oscuro"] .tabla,[data-tema="oscuro"] .dia-semana,
+[data-tema="oscuro"] .cal-dia,[data-tema="oscuro"] .mini,[data-tema="oscuro"] .chipcheck,[data-tema="oscuro"] .editor details.item,[data-tema="oscuro"] .traduccion,
+[data-tema="oscuro"] .campo-color input[type=color],[data-tema="oscuro"] .qr-2fa{background:var(--blanco);color:var(--tinta);border-color:var(--linea)}
+[data-tema="oscuro"] .pestanas>a[aria-current="page"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+[data-tema="oscuro"] .reserva{border-left-color:var(--linea)}
+[data-tema="oscuro"] .reserva.pendiente{background:#2a2212;border-left-color:#e0a800}
+[data-tema="oscuro"] .reserva.confirmada{border-left-color:#2f9e5a}
+[data-tema="oscuro"] .mini-reserva a{background:#1a1516}
+[data-tema="oscuro"] .mini-reserva.pendiente a{background:#2a2212}
+[data-tema="oscuro"] .cab-dia{background:#1a1516;color:var(--tinta)}
+[data-tema="oscuro"] .dia-semana.cerrado,[data-tema="oscuro"] .cal-dia.cerrado{background:#1a1617;color:#6f6462}
+[data-tema="oscuro"] .cal-dia.pasado{color:#7c706c}
+[data-tema="oscuro"] .cal-dia.hay{background:var(--ok-f);color:var(--ok)}
+[data-tema="oscuro"] .cal-dia.con-pend{background:var(--pend-f);color:var(--pend)}
+[data-tema="oscuro"] .cal-dia.sel,[data-tema="oscuro"] .dia-semana.hoy .cab-dia{background:#8f2a3c;color:#fff;border-color:#8f2a3c}
+[data-tema="oscuro"] .cal-dia.hoy{border-color:var(--vino);box-shadow:inset 0 0 0 1px var(--vino)}
+[data-tema="oscuro"] .dia-semana.hoy{border-color:#8f2a3c;box-shadow:0 0 0 1px #8f2a3c}
+[data-tema="oscuro"] .editor fieldset.lista{background:#1a1516}
+[data-tema="oscuro"] .barra-guardar{background:rgba(21,17,18,.96)}
+[data-tema="oscuro"] .flash.ok{border-color:#2d5a3b}
+[data-tema="oscuro"] .flash.error{border-color:#6a2c2c}
+[data-tema="oscuro"] .flash.info{border-color:#5c4a1c}
+[data-tema="oscuro"] code{background:#2a2324}
+[data-tema="oscuro"] .muestra{border-color:#4a3c3e}

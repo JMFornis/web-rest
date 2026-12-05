@@ -7,7 +7,8 @@ require PRIVADA . '/lib/plantilla.php';
 
 $aj = ajustes_reservas();
 $errores = [];
-$d = ['fecha' => '', 'hora' => '', 'personas' => 2, 'nombre' => '', 'telefono' => '', 'email' => '', 'comentarios' => ''];
+$d = ['fecha' => '', 'hora' => '', 'personas' => 2, 'nombre' => '', 'telefono' => '', 'email' => '', 'comentarios' => '', 'zona' => ''];
+$zonas_cliente = $aj['zona_cliente'] && count(zonas_local($aj)) > 1 ? zonas_local($aj) : [];
 $hecha = null;
 
 function origen_valido(): bool {
@@ -72,7 +73,7 @@ cabecera_publica('Reservar mesa', 'Reserva tu mesa en Pepe Payá, vinoteca y res
   <div class="caja-ok" role="status">
     <h2>¡Solicitud enviada!</h2>
     <?php if ($hecha): ?>
-      <p>Hemos recibido tu solicitud para el <strong><?= e(fecha_larga($hecha['fecha'])) ?></strong> a las <strong><?= e($hecha['hora']) ?></strong>, <?= (int) $hecha['personas'] ?> <?= $hecha['personas'] == 1 ? 'persona' : 'personas' ?>.</p>
+      <p>Hemos recibido tu solicitud para el <strong><?= e(fecha_larga($hecha['fecha'])) ?></strong> a las <strong><?= e($hecha['hora']) ?></strong>, <?= (int) $hecha['personas'] ?> <?= $hecha['personas'] == 1 ? 'persona' : 'personas' ?><?= isset(ZONAS[$hecha['zona']]) ? ' (' . e(mb_strtolower(ZONAS[$hecha['zona']])) . ')' : '' ?>.</p>
       <p><strong>Aún no está confirmada.</strong> La revisamos enseguida y te escribimos a <strong><?= e($hecha['email']) ?></strong>. Mira también en la carpeta de spam.</p>
     <?php else: ?>
       <p>Te escribiremos por correo en cuanto la revisemos.</p>
@@ -119,6 +120,15 @@ cabecera_publica('Reservar mesa', 'Reserva tu mesa en Pepe Payá, vinoteca y res
         <?php if (isset($errores['hora'])): ?><span class="error-campo"><?= e($errores['hora']) ?></span><?php endif; ?>
       </div>
     </div>
+    <?php if ($zonas_cliente): ?>
+    <fieldset class="campo zonas">
+      <legend>¿Dónde prefieres sentarte?</legend>
+      <div class="opciones-zona">
+        <label><input type="radio" name="zona" value=""<?= $d['zona'] === '' ? ' checked' : '' ?>> Me da igual</label>
+        <?php foreach ($zonas_cliente as $z): ?><label><input type="radio" name="zona" value="<?= $z ?>"<?= $d['zona'] === $z ? ' checked' : '' ?>> <?= e(ZONAS[$z]) ?></label><?php endforeach; ?>
+      </div>
+    </fieldset>
+    <?php endif; ?>
 
     <div class="fila2">
       <div class="campo<?= isset($errores['nombre']) ? ' con-error' : '' ?>">
@@ -158,4 +168,4 @@ cabecera_publica('Reservar mesa', 'Reserva tu mesa en Pepe Payá, vinoteca y res
   </form>
 <?php endif; ?>
 </main>
-<?php pie_publico('../', ['assets/js/reservas.js']);
+<?php pie_publico('../', ['assets/js/reservas.js?v=20261205b']);
