@@ -23,8 +23,6 @@
 <link rel="preload" href="assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/estilos.css?v=20261201b">
 <link rel="stylesheet" href="assets/css/puerta.css?v=20261203a">
-<link rel="stylesheet" href="assets/css/copa.css?v=20261203a">
-<link rel="stylesheet" href="assets/css/casa.css?v=20261203a">
 <link rel="stylesheet" href="data/diseno.css?v=20261201b">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Pepe Payá","description":"Vinoteca y restaurante: jamón ibérico, embutidos, quesos, tostas, carnes y pescados.",
@@ -34,7 +32,7 @@
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"19:00","closes":"23:59"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:30","closes":"23:59"}]}
 </script>
 </head>
-<body data-pagina="inicio" class="v-casa">
+<body data-pagina="inicio" class="v-puerta">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
   <nav class="contenedor" aria-label="Principal">
@@ -51,83 +49,68 @@
 </header>
 
 <main id="contenido">
-<section class="casa-hero" aria-labelledby="t-nombre">
-  <div class="casa-hero-texto">
-    <h1 id="t-nombre" class="entra e1" data-local="nombre">Pepe Payá</h1>
-    <p class="rotulo entra e2">Vinoteca <i aria-hidden="true"></i> Restaurante</p>
-    <p class="eslogan entra e3" data-local="eslogan">Jamón, embutidos, quesos, tostas, carnes y pescados, con una buena copa de vino en el corazón de Santiago.</p>
-    <div class="acciones-copa entra e4">
-      <a class="btn btn-mencia" href="reservas/" id="btn-reservar">Reservar mesa</a>
-      <a class="enlace-flecha" href="carta/">Ver la carta <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<section class="puerta hero" aria-labelledby="t-nombre">
+  <div class="contenedor puerta-rejilla">
+    <div class="puerta-nombre">
+      <h1 id="t-nombre" data-local="nombre">Pepe Payá</h1>
+      <p class="rotulo">Vinoteca <i aria-hidden="true"></i> Restaurante</p>
     </div>
-    <dl class="ficha entra e4">
-      <div><dt>Hoy</dt><dd><span class="estado oculto" id="estado"></span></dd></div>
-      <div><dt>Dónde</dt><dd><a href="contacto/"><span data-local="direccion"></span></a></dd></div>
-      <div><dt>Teléfono</dt><dd><a href="contacto/" data-tel><span data-local="telefono"></span></a></dd></div>
-    </dl>
+    <div class="puerta-texto">
+      <p class="eslogan" data-local="eslogan">Jamón, embutidos, quesos, tostas, carnes y pescados, con una buena copa de vino en el corazón de Santiago.</p>
+      <div class="acciones-puerta">
+        <a class="btn btn-paja" href="reservas/" id="btn-reservar">Reservar mesa</a>
+        <a class="enlace-puerta" href="carta/">Ver la carta <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="enlace-puerta" href="vinos/">Carta de vinos <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="cartel" aria-label="Estado del local">
+      <svg class="cordel" viewBox="0 0 200 70" aria-hidden="true"><path d="M100 4 L22 66 M100 4 L178 66" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="5" r="4.5" fill="currentColor"/></svg>
+      <div class="placa">
+        <span class="placa-hoy">Hoy en Cardeal Payá, 8</span>
+        <span class="estado oculto" id="estado"></span>
+        <a class="placa-tel" href="contacto/" data-tel><span data-local="telefono"></span></a>
+      </div>
+    </div>
   </div>
-  <div class="casa-hero-copa">
-    <figure class="copa" aria-hidden="true">
-      <svg viewBox="0 0 240 400">
-        <defs>
-          <clipPath id="interior"><path d="M62 48 C57 128 74 202 120 221 C166 202 183 128 178 48 Z"/></clipPath>
-        </defs>
-        <rect class="chorro" x="116.5" y="0" width="7" height="214" rx="3.5"/>
-        <g clip-path="url(#interior)">
-          <g class="vino">
-            <path class="ola" d="M-120 110 q30 -6 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V260 H-120 Z"/>
-          </g>
-        </g>
-        <g class="cristal">
-          <path d="M58 46 C52 128 70 206 120 226 C170 206 188 128 182 46"/>
-          <path d="M120 226 V338"/>
-          <path d="M74 352 C92 340 148 340 166 352"/>
-        </g>
-        <g class="cristal-luz">
-          <path d="M58 46 C52 128 70 206 120 226 C170 206 188 128 182 46"/>
-          <path d="M120 226 V338"/>
-          <path d="M74 352 C92 340 148 340 166 352"/>
-        </g>
-        <path class="brillo" d="M76 70 C74 112 80 150 94 176"/>
-      </svg>
-    </figure>
-    <p class="copa-pie">Albariño, godello, mencía y una bodega pensada para cada plato.</p>
+  <div class="tira">
+    <div class="contenedor">
+      <a id="franja-dir" href="contacto/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-local="direccion"></span></a>
+      <span class="tira-ciudad">Ensanche · Santiago de Compostela</span>
+    </div>
   </div>
 </section>
 
 <div class="contenedor"><p id="aviso" class="aviso oculto" role="status"></p></div>
 
-<section class="seccion piedra" aria-labelledby="t-maneras">
-  <div class="contenedor">
-    <h2 id="t-maneras" class="titulo-linea">Dos maneras de venir</h2>
-    <div class="maneras">
-      <a class="manera barra" href="vinos/">
-        <span class="manera-nombre">A la barra</span>
-        <span class="manera-texto">Una copa de vino gallego, una tabla de ibéricos o de quesos y una tosta. Para tomar algo sin prisa.</span>
-        <span class="manera-lista">Vinos por copa · Tablas · Tostas · Raciones</span>
-        <span class="manera-ir">Carta de vinos <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-      <a class="manera mesa" href="carta/">
-        <span class="manera-nombre">A la mesa</span>
-        <span class="manera-texto">Comida o cena con calma: pulpo a feira, carnes a la parrilla, pescado según mercado y platos para compartir.</span>
-        <span class="manera-lista">Carnes · Pescados · Para compartir · Postres</span>
-        <span class="manera-ir">Carta de comida <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
+<section class="seccion piedra" aria-labelledby="t-casa">
+  <div class="contenedor casa">
+    <div class="casa-texto">
+      <h2 id="t-casa">Producto, vino <em>y buena mesa</em></h2>
+      <p class="intro-texto" data-local="sobre_nosotros"></p>
+      <p><a class="enlace-flecha" href="local/">Conoce el local <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     </div>
+    <div id="sugerencias" class="oculto"></div>
   </div>
 </section>
 
-<section class="seccion mencia hoy" aria-labelledby="t-hoy">
-  <div class="contenedor hoy-rejilla">
-    <div>
-      <h2 id="t-hoy">Hoy fuera de carta</h2>
-      <p class="hoy-texto">Platos según mercado que no están en la carta. Pregunta en la barra: cambian según el día.</p>
-      <p><a class="enlace-flecha" href="carta/">Ver toda la carta <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-    </div>
-    <div class="hoy-tablas">
-      <div id="sugerencias" class="oculto"></div>
-      <div class="oculto" data-si-hay><div id="promos"></div></div>
-    </div>
+<section class="seccion piedra oculto" data-si-hay aria-labelledby="t-promos">
+  <div class="contenedor">
+    <h2 id="t-promos" class="titulo-linea">Ahora en Pepe Payá</h2>
+    <div id="promos"></div>
+  </div>
+</section>
+
+<section class="seccion escaparate-sec" aria-labelledby="t-esp">
+  <div class="contenedor">
+    <h2 id="t-esp" class="titulo-linea">Lo que nos define</h2>
+    <ul class="escaparate">
+      <li><h3>Ibéricos</h3><p>Jamón ibérico Dehesa de Extremadura, cecina de buey y tablas de embutidos.</p></li>
+      <li><h3>Quesos</h3><p>Nuestra tabla de quesos selección Pepe Payá, del país y de toda España.</p></li>
+      <li><h3>Tostas</h3><p>De jamón con huevos fritos, de lomo ibérico, de salmón con burrata y más.</p></li>
+      <li><h3>Pescados</h3><p>Pulpo a feira, calamar de potera, merluza y arroz negro, según mercado.</p></li>
+      <li><h3>Carnes</h3><p>Picaña de Angus, abanico ibérico y nuestra parrillada de carnes.</p></li>
+      <li><h3>Vinos</h3><p>Albariño, godello, mencía y una bodega pensada para maridar cada plato.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -135,47 +118,31 @@
   <div class="contenedor">
     <h2 id="t-dest" class="titulo-linea">Los imprescindibles</h2>
     <div class="destacados" id="destacados"></div>
-    <div class="acciones-linea"><a class="btn btn-mencia" href="carta/">Ver la carta completa</a></div>
+    <div class="acciones-linea"><a class="btn btn-mencia" href="carta/">Ver la carta completa</a><a class="enlace-flecha" href="vinos/">Carta de vinos <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
-<section class="seccion botella bodega" aria-labelledby="t-bodega">
-  <div class="contenedor bodega-rejilla">
-    <div>
-      <h2 id="t-bodega">La bodega</h2>
-      <p class="bodega-texto">Vinos gallegos y de toda España, elegidos para acompañar lo que sale de la cocina. Pregunta por los vinos por copa del día.</p>
-      <p><a class="enlace-flecha" href="vinos/">Carta de vinos completa <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-    </div>
-    <ul class="zonas" id="zonas" aria-label="Zonas de nuestros vinos"></ul>
-  </div>
-</section>
-
-<section class="seccion piedra casa-casa" aria-labelledby="t-casa">
-  <div class="contenedor casa">
-    <div class="casa-texto">
-      <h2 id="t-casa">La casa</h2>
-      <p class="intro-texto" data-local="sobre_nosotros"></p>
-      <p><a class="enlace-flecha" href="local/">Ver el local <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-    </div>
-    <div class="galeria galeria-corta" id="galeria"></div>
+<section class="seccion piedra-osc" aria-labelledby="t-gal">
+  <div class="contenedor">
+    <h2 id="t-gal" class="titulo-linea">Un vistazo al local</h2>
+    <div class="galeria" id="galeria"></div>
+    <p class="acciones-linea"><a class="enlace-flecha" href="local/">Ver todas las fotos <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </div>
 </section>
 
 <section class="seccion mencia" aria-labelledby="t-op">
-  <div class="contenedor opiniones">
-    <div>
-      <h2 id="t-op">Lo que dicen de la casa</h2>
-      <p class="valoracion" id="valoracion"></p>
-    </div>
+  <div class="contenedor">
+    <h2 id="t-op" class="titulo-linea">Lo que dicen de la casa</h2>
+    <p class="valoracion" id="valoracion"></p>
     <div class="resenas" id="resenas"></div>
+    <p class="aviso-opiniones">Extractos de reseñas públicas de Google y Tripadvisor seleccionados por el establecimiento. Pepe Payá no puede verificar que cada reseña proceda de un cliente que haya consumido en el local; puedes consultar todas las opiniones en esas plataformas.</p>
   </div>
-  <div class="contenedor"><p class="aviso-opiniones">Extractos de reseñas públicas de Google y Tripadvisor seleccionados por el establecimiento. Pepe Payá no puede verificar que cada reseña proceda de un cliente que haya consumido en el local; puedes consultar todas las opiniones en esas plataformas.</p></div>
 </section>
 
 <section class="seccion botella" aria-labelledby="t-vis">
   <div class="contenedor visita">
     <div>
-      <h2 id="t-vis">Horario y cómo llegar</h2>
+      <h2 id="t-vis">Ven a vernos</h2>
       <p class="direccion"><span data-local="direccion"></span><br><span data-local="cp_ciudad"></span></p>
       <table class="horario"><caption class="sr">Horario de apertura</caption><tbody id="tabla-horario"></tbody></table>
       <div class="acciones-linea izq">
@@ -191,11 +158,6 @@
   </div>
 </section>
 </main>
-<nav class="barra-movil" aria-label="Acciones rápidas">
-  <a href="contacto/" data-tel><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar</a>
-  <a class="principal" href="reservas/">Reservar mesa</a>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=Pepe%20Pay%C3%A1%2C%20R%C3%BAa%20do%20Cardeal%20Pay%C3%A1%208%2C%20Santiago%20de%20Compostela" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar</a>
-</nav>
 <footer class="pie">
   <div class="contenedor">
     <div class="marca-pie"><span>Pepe Payá</span></div>
@@ -208,6 +170,5 @@
   </div>
 </footer>
 <script src="assets/js/app.js?v=20261201b"></script>
-<script src="assets/js/casa.js?v=20261203a"></script>
 </body>
 </html>
