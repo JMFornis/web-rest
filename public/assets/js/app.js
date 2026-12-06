@@ -335,13 +335,16 @@
     nav.insertBefore(pastilla, nav.firstChild);
     barra.classList.add("con-pastilla");
     var actual = null, bloqueo = 0;
-    var suave = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var mq = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
     function colocar() {
       if (!actual) return;
-      pastilla.style.width = actual.offsetWidth + "px";
-      pastilla.style.transform = "translateX(" + actual.offsetLeft + "px)";
+      var w = actual.offsetWidth, x = actual.offsetLeft;   // leer antes de escribir: sin reflujos de más
+      pastilla.style.width = w + "px";
+      pastilla.style.transform = "translateX(" + x + "px)";
       pastilla.style.opacity = "1";
     }
+    var pendiente = 0;
+    function recolocar() { if (!pendiente) pendiente = requestAnimationFrame(function () { pendiente = 0; colocar(); }); }
     function marcar(a, animar) {
       if (!a || a === actual) return;
       actual = a;
@@ -349,13 +352,14 @@
       colocar();
       var rb = barra.getBoundingClientRect(), ra = a.getBoundingClientRect();
       var dx = ra.left - rb.left - (rb.width - ra.width) / 2;
-      if (Math.abs(dx) > 2) barra.scrollBy({ left: dx, behavior: animar && suave ? "smooth" : "auto" });
+      if (Math.abs(dx) > 2) barra.scrollBy({ left: dx, behavior: animar && !(mq && mq.matches) ? "smooth" : "auto" });
     }
     enlaces.forEach(function (a) {
       a.addEventListener("click", function () { bloqueo = Date.now() + 1200; marcar(a, true); });
     });
     window.addEventListener("scrollend", function () { bloqueo = 0; });
-    window.addEventListener("resize", colocar);
+    window.addEventListener("resize", recolocar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(recolocar);
     marcar(enlaces[0], false);
     requestAnimationFrame(function () { requestAnimationFrame(function () { barra.classList.add("lista"); }); });
     if (!("IntersectionObserver" in window)) return;
@@ -425,6 +429,7 @@
       }).join("");
       var nota = $("#nota-carta"); if (nota && V.nota) nota.textContent = V.nota;
       navSecciones(secciones);
+      if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
     }).catch(function () { $("#carta").innerHTML = '<p class="nota">' + u("errorVinos") + '</p>'; });
   }
 
