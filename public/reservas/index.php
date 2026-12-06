@@ -158,11 +158,11 @@ cabecera_publica('Reservar mesa', 'Reserva tu mesa en Pepe Payá, vinoteca y res
       <?php if (isset($errores['acepto'])): ?><span class="error-campo"><?= e($errores['acepto']) ?></span><?php endif; ?>
     </div>
     <p class="rgpd">
-      <strong>Protección de datos.</strong> Responsable: el titular de Pepe Payá (ver <a href="../aviso-legal/">aviso legal</a>).
-      Finalidad: gestionar tu reserva y avisarte por correo o teléfono. Base jurídica: tu solicitud (art. 6.1.b RGPD).
-      No se ceden a terceros; el proveedor de alojamiento y correo actúa como encargado del tratamiento.
+      <strong>Protección de datos.</strong> Responsable: <?= e(datos_local()['titular'] ?? '') ?: 'el titular de Pepe Payá' ?> (ver <a href="../aviso-legal/">aviso legal</a>).
+      Finalidad: gestionar tu reserva y avisarte por correo, teléfono o WhatsApp (incluido un recordatorio el día antes). Base jurídica: tu solicitud (art. 6.1.b RGPD).
+      No se ceden a terceros; Hostinger, nuestro proveedor de alojamiento y correo, actúa como encargado del tratamiento.
       Se borran automáticamente <?= (int) cfg('meses_conservacion', 6) ?> meses después de la fecha de la reserva.
-      Puedes ejercer tus derechos de acceso, rectificación, supresión y demás como se explica en la <a href="../privacidad/">política de privacidad</a>.
+      Puedes ejercer tus derechos de acceso, rectificación, supresión y demás escribiendo a <?= e(datos_local()['email_legal'] ?? '') ?: 'nuestro correo' ?>, como se explica en la <a href="../privacidad/">política de privacidad</a>.
     </p>
     <button class="btn btn-vino" type="submit">Solicitar reserva</button>
   </form>

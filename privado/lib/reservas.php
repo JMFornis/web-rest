@@ -364,7 +364,7 @@ function correo_cliente(array $r, string $tipo): bool {
             return false;
     }
     $txt .= "\nEste correo se ha enviado porque se hizo una reserva con esta dirección en nuestra web. Tus datos solo se usan para gestionar la reserva "
-          . "y se borran automáticamente unos meses después. Más información: " . rtrim((string) cfg('url'), '/') . "/privacidad/\n";
+          . "y se borran automáticamente " . (int) cfg('meses_conservacion', 6) . " meses después de la fecha de la reserva. Más información: " . rtrim((string) cfg('url'), '/') . "/privacidad/\n";
     return enviar_correo($r['email'], $asunto, $txt . pie_correo());
 }
 
