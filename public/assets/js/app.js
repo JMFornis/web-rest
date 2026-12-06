@@ -327,15 +327,41 @@
       return '<a href="#' + slug(s.nombre) + '">' + esc(s.nombre) + "</a>";
     }).join("");
     var enlaces = nav.querySelectorAll("a");
+    var barra = nav.parentElement;              // la franja que se desliza en horizontal
+    var pastilla = document.createElement("span");
+    pastilla.className = "pastilla"; pastilla.setAttribute("aria-hidden", "true");
+    nav.insertBefore(pastilla, nav.firstChild);
+    barra.classList.add("con-pastilla");
+    var actual = null, bloqueo = 0;
+    var suave = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    function colocar() {
+      if (!actual) return;
+      pastilla.style.width = actual.offsetWidth + "px";
+      pastilla.style.transform = "translateX(" + actual.offsetLeft + "px)";
+      pastilla.style.opacity = "1";
+    }
+    function marcar(a, animar) {
+      if (!a || a === actual) return;
+      actual = a;
+      enlaces.forEach(function (x) { x.classList.toggle("activo", x === a); if (x === a) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
+      colocar();
+      var rb = barra.getBoundingClientRect(), ra = a.getBoundingClientRect();
+      var dx = ra.left - rb.left - (rb.width - ra.width) / 2;
+      if (Math.abs(dx) > 2) barra.scrollBy({ left: dx, behavior: animar && suave ? "smooth" : "auto" });
+    }
+    enlaces.forEach(function (a) {
+      a.addEventListener("click", function () { bloqueo = Date.now() + 1200; marcar(a, true); });
+    });
+    window.addEventListener("scrollend", function () { bloqueo = 0; });
+    window.addEventListener("resize", colocar);
+    marcar(enlaces[0], false);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { barra.classList.add("lista"); }); });
     if (!("IntersectionObserver" in window)) return;
     var obs = new IntersectionObserver(function (entradas) {
+      if (Date.now() < bloqueo) return;         // mientras baja tras pulsar una etiqueta, no saltar por las intermedias
       entradas.forEach(function (en) {
         if (!en.isIntersecting) return;
-        enlaces.forEach(function (a) {
-          var activo = a.getAttribute("href") === "#" + en.target.id;
-          a.classList.toggle("activo", activo);
-          if (activo) a.scrollIntoView({ block: "nearest", inline: "center" });
-        });
+        enlaces.forEach(function (a) { if (a.getAttribute("href") === "#" + en.target.id) marcar(a, true); });
       });
     }, { rootMargin: "-140px 0px -65% 0px" });
     document.querySelectorAll(".carta-seccion").forEach(function (s) { obs.observe(s); });

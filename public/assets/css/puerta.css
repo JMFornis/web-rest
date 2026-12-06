@@ -203,8 +203,13 @@ h3{font-size:1.6rem}
 .cabecera-carta h1{color:var(--paja);font-size:clamp(3.4rem,14vw,5.5rem);line-height:.9}
 .cabecera-carta h1 em{color:var(--paja)}
 .nav-secciones{background:rgba(246,240,230,.97);border-bottom:2px solid var(--tinta)}
-.nav-secciones a{border-radius:0;color:var(--tinta);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem}
+.nav-secciones .contenedor{position:relative;gap:6px;padding-top:8px;padding-bottom:8px}
+.nav-secciones a{position:relative;z-index:1;border-radius:999px;padding:10px 16px;color:var(--tinta);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.82rem;transition:color .35s var(--ease),background-color .25s var(--ease)}
+.nav-secciones a:not(.activo):hover{background:rgba(107,21,40,.08)}
 .nav-secciones a.activo{background:var(--mencia-2);color:#fff}
+.nav-secciones.con-pastilla a.activo{background:transparent}
+.pastilla{position:absolute;left:0;top:8px;bottom:8px;width:0;border-radius:999px;background:var(--mencia-2);opacity:0;z-index:0;pointer-events:none;box-shadow:0 4px 12px -6px rgba(77,13,29,.55)}
+.nav-secciones.lista .pastilla{transition:transform .5s cubic-bezier(.16,1,.3,1),width .5s cubic-bezier(.16,1,.3,1),opacity .2s}
 .carta-seccion h2{text-align:left;font-size:clamp(2.6rem,10vw,3.4rem);border-bottom:2px solid var(--tinta);padding-bottom:8px;margin-bottom:4px}
 .carta-seccion h2::after{display:none}
 .filtro{border-radius:0;background:var(--blanco)}
