@@ -197,7 +197,11 @@
   cargar("local").then(function (L) {
     var tel = L.telefono ? '<a href="tel:+34' + esc(L.telefono.replace(/\s/g, "")) + '">' + esc(L.telefono) + "</a>" : "";
     var redes = [];
-    if (enlaceSeguro(L.instagram)) redes.push('<a href="' + esc(enlaceSeguro(L.instagram)) + '" target="_blank" rel="noopener noreferrer">Instagram</a>');
+    var icoInsta = '<svg class="ico-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>';
+    if (enlaceSeguro(L.instagram)) redes.push('<a class="red" href="' + esc(enlaceSeguro(L.instagram)) + '" target="_blank" rel="noopener noreferrer">' + icoInsta + 'Instagram</a>');
+    document.querySelectorAll("[data-instagram]").forEach(function (el) {
+      if (enlaceSeguro(L.instagram)) { el.href = enlaceSeguro(L.instagram); el.insertAdjacentHTML("afterbegin", icoInsta); el.classList.remove("oculto"); }
+    });
     if (enlaceSeguro(L.facebook)) redes.push('<a href="' + esc(enlaceSeguro(L.facebook)) + '" target="_blank" rel="noopener noreferrer">Facebook</a>');
     var horario = (L.horario || []).map(function (h) { return esc(h.dias) + ": " + esc(h.horas); }).join("<br>");
     var pie = $("#pie-datos");
