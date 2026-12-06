@@ -252,3 +252,24 @@ h3{font-size:1.6rem}
 .mi-reserva details{margin-top:18px}
 .mi-reserva details>summary{cursor:pointer;font-weight:600;padding:12px 0}
 .btn-claro{background:#fff;color:var(--vino);border:1px solid var(--vino)}
+
+/* Paso entre páginas: la cabecera se queda quieta y solo el contenido funde (Chrome, Edge y Safari 18+; el resto entra sin efecto) */
+@view-transition{navigation:auto}
+.cabecera{view-transition-name:cabecera}
+::view-transition-old(root){animation:.16s ease-in both salir}
+::view-transition-new(root){animation:.24s cubic-bezier(.23,1,.32,1) both entrar}
+@keyframes salir{to{opacity:0}}
+@keyframes entrar{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* Carta y vinos mientras cargan: el pie no asoma, la barra de secciones guarda su alto y se ven renglones de espera */
+main.carta{min-height:calc(100svh - var(--cab))}
+.nav-secciones .contenedor{min-height:52px}
+.carta .cargando{color:transparent;text-align:left;margin:22px 0 0;height:420px;border-radius:var(--radio);
+  background:repeating-linear-gradient(transparent 0 24px,var(--linea) 24px 38px,transparent 38px 70px) 0 0/58% 100% no-repeat,
+    repeating-linear-gradient(transparent 0 24px,var(--linea) 24px 38px,transparent 38px 70px) 100% 0/14% 100% no-repeat;
+  -webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent);
+  animation:esperar 1.4s ease-in-out infinite alternate}
+@keyframes esperar{from{opacity:.45}to{opacity:1}}
+.carta-seccion,.nav-secciones a{animation:aparecer .32s cubic-bezier(.23,1,.32,1) both}
+@keyframes aparecer{from{opacity:0;transform:translateY(8px)}}
