@@ -262,21 +262,23 @@ function modificar_por_cliente(array $r, array $d): array {
     return reserva((int) $r['id']);
 }
 
-/** Recordatorios del día siguiente (los lanza el cron de Hostinger y, de reserva, cualquier visita al panel o al formulario) */
+/** Recordatorios del día siguiente (los lanza el cron de Hostinger cada hora y, de reserva, cualquier visita al panel).
+    Cada pasada mira todas las confirmadas de mañana aún sin aviso: así también llegan las que se confirman por la tarde. */
 function enviar_recordatorios(bool $forzar = false): int {
     $aj = ajustes_reservas();
     if (!$aj['recordatorio']) return 0;
-    $hoy = date('Y-m-d');
-    if (!$forzar && ((int) date('G') < (int) $aj['hora_recordatorio'] || ajuste('recordatorios_dia', '') === $hoy)) return 0;
-    guardar_ajuste('recordatorios_dia', $hoy);
+    $hora = (int) date('G');
+    if (!$forzar && ($hora < (int) $aj['hora_recordatorio'] || $hora >= 22)) return 0;   // no escribir de madrugada
     $q = bd()->prepare("SELECT * FROM reservas WHERE fecha = ? AND estado = 'confirmada' AND email <> '' AND recordatorio = ''");
     $q->execute([date('Y-m-d', strtotime('+1 day'))]);
+    $marcar = bd()->prepare("UPDATE reservas SET recordatorio = ? WHERE id = ? AND recordatorio = ''");
     $n = 0;
     foreach ($q->fetchAll() as $r) {
-        if (correo_cliente($r, 'recordatorio')) {
-            bd()->prepare('UPDATE reservas SET recordatorio = ? WHERE id = ?')->execute([date('Y-m-d H:i:s'), $r['id']]);
-            $n++;
-        }
+        // Se marca antes de enviar: si el cron y el panel coinciden, solo uno de los dos lo envía
+        $marcar->execute([date('Y-m-d H:i:s'), $r['id']]);
+        if ($marcar->rowCount() !== 1) continue;
+        if (correo_cliente($r, 'recordatorio')) $n++;
+        else bd()->prepare('UPDATE reservas SET recordatorio = \'\' WHERE id = ?')->execute([$r['id']]);   // falló: se reintenta en la próxima pasada
     }
     return $n;
 }
@@ -315,7 +317,6 @@ function pie_correo(): string {
          . rtrim((string) cfg('url'), '/') . "\n";
 }
 
-function enlace_cancelar(array $r): string { return enlace_mi_reserva($r); }
 function enlace_mi_reserva(array $r): string { return rtrim((string) cfg('url'), '/') . '/reservas/mi-reserva.php?r=' . rawurlencode($r['ficha']); }
 
 function correo_cliente(array $r, string $tipo): bool {

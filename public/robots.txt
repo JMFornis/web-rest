@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
 Disallow: /qr/
 Disallow: /gestion/
 Disallow: /api/

@@ -397,7 +397,10 @@ case 'reserva':
         [$d, $err] = validar_reserva($_POST, true, (int) $r['id']);
         if ($err) { aviso_flash(implode(' ', $err), 'error'); }
         else {
-            bd()->prepare('UPDATE reservas SET fecha=?, hora=?, personas=?, nombre=?, telefono=?, email=?, comentarios=?, notas_internas=?, zona=?, actualizada=?, gestionada_por=? WHERE id=?')
+            // Otro día u hora: el recordatorio y la confirmación del cliente eran de la fecha anterior
+            $otra_fecha = $d['fecha'] !== $r['fecha'] || $d['hora'] !== $r['hora'];
+            bd()->prepare('UPDATE reservas SET fecha=?, hora=?, personas=?, nombre=?, telefono=?, email=?, comentarios=?, notas_internas=?, zona=?, actualizada=?, gestionada_por=?'
+                        . ($otra_fecha ? ", recordatorio='', asistencia=''" : '') . ' WHERE id=?')
                 ->execute([$d['fecha'], $d['hora'], $d['personas'], $d['nombre'], $d['telefono'], $d['email'], $d['comentarios'], texto($_POST['notas_internas'] ?? '', 1000), $d['zona'], date('Y-m-d H:i:s'), $yo, $r['id']]);
             anotar($yo, 'Modificó la reserva #' . $r['id']);
             $r2 = reserva((int) $r['id']);

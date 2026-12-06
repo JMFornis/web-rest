@@ -14,7 +14,6 @@ AddDefaultCharset utf-8
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
   # 3) Bloquear archivos ocultos (.git, .env…), copias y configuraciones
   RewriteRule (^|/)\.(?!well-known/) - [F]
-  RewriteRule (^|/)_headers$ - [F]
   RewriteRule \.(bak|old|orig|save|swp|sql|sqlite|db|log|ini|sh|md|yml|yaml|tmp)$ - [F,NC]
 </IfModule>
 

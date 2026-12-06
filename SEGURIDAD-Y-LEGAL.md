@@ -5,14 +5,13 @@ Fecha: 30/11/2026 · actualizado 01/12/2026 con reservas online y área privada
 | Punto | Estado |
 |---|---|
 | Superficie de ataque | Web estática: sin base de datos, sin formularios, sin servidor propio ni plugins. No hay nada que "hackear" en el servidor. |
-| Acceso al panel | Pages CMS entra con la cuenta de GitHub del propietario. **Activar verificación en dos pasos (2FA)** en GitHub y no compartir la cuenta. Solo quien tenga permiso en el repositorio puede editar. |
 | Inyección de código (XSS) | Todo el texto que viene del panel se escapa antes de mostrarse. Los enlaces solo admiten `https://`, `http://`, `tel:` y `mailto:` (bloquea `javascript:`). Las imágenes solo pueden ser de la propia web (`/img/…`) o `https://`. |
-| Política de seguridad de contenidos (CSP) | Estricta: solo scripts, estilos y fuentes de la propia web; sin código en línea; marcos solo de OpenStreetMap; formularios y plugins desactivados. Incluida en cada página y en `_headers`. Verificado: con la CSP activa no aparece ningún error. |
-| Cabeceras de seguridad (`public/_headers`) | HSTS, `X-Content-Type-Options`, `X-Frame-Options: DENY` / `frame-ancestors 'none'` (anti-clickjacking), `Referrer-Policy`, `Permissions-Policy` (cámara, micro, ubicación… desactivados), `Cross-Origin-Opener-Policy`. Las aplica Cloudflare Pages o Netlify; GitHub Pages no. |
+| Política de seguridad de contenidos (CSP) | Estricta: solo scripts, estilos y fuentes de la propia web; sin código en línea; marcos solo de OpenStreetMap; formularios y plugins desactivados. Incluida en cada página y en `public/.htaccess`. Verificado: con la CSP activa no aparece ningún error. |
+| Cabeceras de seguridad (`public/.htaccess`) | HSTS, `X-Content-Type-Options`, `X-Frame-Options: DENY` / `frame-ancestors 'none'` (anti-clickjacking), `Referrer-Policy`, `Permissions-Policy` (cámara, micro, ubicación… desactivados), `Cross-Origin-Opener-Policy`. Las aplica el servidor (Apache/LiteSpeed de Hostinger); las páginas PHP mandan las suyas. |
 | Recursos de terceros | Ninguno al cargar la página. Tipografías alojadas en la propia web (sin Google Fonts) y librería QR local. El mapa solo se carga si el usuario pulsa «Mostrar mapa». Verificado: 0 peticiones externas al navegar. |
 | HTTPS | Obligatorio (HSTS + `upgrade-insecure-requests`). Cloudflare/GitHub dan certificado gratis. |
 | Enlaces externos | `rel="noopener noreferrer"` en todos los que abren pestaña nueva. |
-| Páginas internas | `/admin/` y `/qr/` con `noindex` y excluidas en `robots.txt`. No contienen datos sensibles. |
+| Páginas internas | `/qr/` y `/gestion/` con `noindex` y excluidas en `robots.txt`. No contienen datos sensibles. |
 | Secretos | El repositorio no contiene contraseñas, claves ni datos personales. `privado/config.php` y `privado/datos/` están en `.gitignore`. |
 | Área privada `/gestion/` | Contraseñas con `password_hash` (bcrypt/argon), mínimo 12 caracteres; verificación en dos pasos (TOTP) opcional por usuario; bloqueo tras 5 fallos por usuario / 10 por IP en 15 min; sesión con cookie `__Host-`, `Secure`, `HttpOnly`, `SameSite=Strict`, caduca a las 2 h sin uso y a las 12 h; ID de sesión regenerado al entrar; registro de actividad. |
 | CSRF | Todos los formularios y peticiones del panel llevan ficha CSRF y se comprueba el origen. El formulario público va firmado (HMAC) con caducidad. |

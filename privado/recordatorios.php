@@ -1,9 +1,9 @@
 <?php
 /*
  * Pepe Payá · envía los correos de recordatorio de las reservas de mañana.
- * Lo ejecuta una tarea programada (cron) de Hostinger una vez al día, por ejemplo:
+ * Lo ejecuta una tarea programada (cron) de Hostinger cada hora (0 * * * *), por ejemplo:
  *   /usr/bin/php /home/USUARIO/domains/pepepaya.com/privado/recordatorios.php
- * Si el cron fallara, el panel y el formulario de reservas lo lanzan igualmente a partir de la hora fijada.
+ * Si el cron fallara, el panel lo lanza igualmente a partir de la hora fijada.
  */
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }

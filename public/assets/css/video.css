@@ -1,6 +1,0 @@
-/* Portada con vídeo de fondo (vídeo real del local cuando llegue) */
-.video-fondo{background:radial-gradient(120% 90% at 75% 70%,#4a2a18 0%,#2a1410 45%,#1c0b0f 100%)}
-.video-fondo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s cubic-bezier(0.23,1,0.32,1)}
-.video-fondo video.listo{opacity:1}
-@media (prefers-reduced-motion:reduce){.video-fondo video{display:none}}
-@media (max-width:860px){.video-fondo video{position:absolute}}

@@ -1,5 +1,6 @@
-# Publica la carpeta public/ en GitHub Pages cada vez que se guarda un cambio
-name: Publicar web
+# La web vive en pepepaya.com. La antigua copia de GitHub Pages solo redirige allí
+# (para que Google no muestre una carta vieja). Para quitarla del todo: Settings › Pages › Unpublish.
+name: Redirigir GitHub Pages a pepepaya.com
 on:
   push:
     branches: [main]
@@ -18,10 +19,17 @@ jobs:
       name: github-pages
       url: ${{ steps.despliegue.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Página de redirección
+        run: |
+          mkdir sitio
+          printf '%s\n' '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Pepe Payá</title>' \
+            '<link rel="canonical" href="https://pepepaya.com/"><meta name="robots" content="noindex">' \
+            '<meta http-equiv="refresh" content="0; url=https://pepepaya.com/"></head>' \
+            '<body><p>La web de Pepe Payá está en <a href="https://pepepaya.com/">pepepaya.com</a>.</p></body></html>' > sitio/index.html
+          cp sitio/index.html sitio/404.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: sitio
       - id: despliegue
         uses: actions/deploy-pages@v4

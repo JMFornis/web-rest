@@ -1,7 +1,7 @@
 <?php
 /* Edición de la carta, vinos, sugerencias, promociones, fotos y datos del local desde /gestion/.
    Cada apartado es un archivo public/data/*.json. Los formularios se generan a partir de estos esquemas
-   (los mismos campos que .pages.yml). Al guardar se valida todo y se guarda una copia de la versión anterior. */
+   (los mismos campos que lee app.js). Al guardar se valida todo y se guarda una copia de la versión anterior. */
 declare(strict_types=1);
 
 require_once __DIR__ . '/diseno.php';
