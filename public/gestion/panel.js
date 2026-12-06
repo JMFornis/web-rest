@@ -28,11 +28,20 @@
   if (aviso && document.querySelector(".barra nav")) {
     setInterval(function () {
       fetch("./?p=contador", { cache: "no-store", credentials: "same-origin" })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) {
-          if (!d) return;
+        .then(function (r) { return r.ok ? r.text() : null; })
+        .then(function (t) {
+          if (t === null) return;
+          var d;
+          try { d = JSON.parse(t); } catch (e) {
+            // La sesión caducó (como mucho dura 12 h): llega la página de entrada en vez de la cifra
+            var enlace = aviso.querySelector("a");
+            enlace.textContent = "La sesión ha caducado: pulsa aquí para volver a entrar y seguir recibiendo avisos.";
+            enlace.href = "./";
+            aviso.classList.remove("oculto"); document.title = "(!) " + tituloBase;
+            return;
+          }
           if (d.pendientes > inicial) { aviso.classList.remove("oculto"); document.title = "(" + d.pendientes + ") " + tituloBase; }
-        }).catch(function () {});
+        }).catch(function () {});   // sin conexión: se vuelve a probar al minuto
     }, 60000);
   }
 })();

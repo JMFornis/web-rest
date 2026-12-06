@@ -2,8 +2,6 @@
 /* Cabecera y pie de las páginas públicas hechas en PHP (reservas), iguales que el resto de la web. */
 declare(strict_types=1);
 
-const SELLO_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="32" cy="32" r="30" stroke-width="1.2"/><circle cx="32" cy="32" r="25.5" stroke-width=".8" stroke-dasharray="1.5 2.5"/><text x="32" y="40.5" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cormorant Garamond, Georgia, serif" font-size="24" font-weight="700" letter-spacing="1">PP</text></svg>';
-
 function cabecera_publica(string $titulo, string $descripcion, string $raiz = '../', string $h1 = '', bool $indexar = true): void {
     cabeceras_seguridad(false);
     header('Content-Type: text/html; charset=utf-8');
