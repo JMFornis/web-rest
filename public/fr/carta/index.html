@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr" class="no-js" data-raiz="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Carte · Pepe Payá</title>
+<meta name="description" content="Carte de Pepe Payá : entrées, charcuterie et fromages, salades, œufs, tostas, poissons, viandes et desserts, avec informations sur les allergènes.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Pepe Payá">
+<meta property="og:title" content="Carte · Pepe Payá">
+<meta property="og:description" content="Carte de Pepe Payá : entrées, charcuterie et fromages, salades, œufs, tostas, poissons, viandes et desserts, avec informations sur les allergènes.">
+<meta property="og:image" content="../../img/og-pepepaya.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4a121c">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/estilos.css?v=20261201b">
+<link rel="stylesheet" href="../../assets/css/puerta.css?v=20261205a">
+<link rel="stylesheet" href="../../data/diseno.css?v=20261201b">
+<!--idiomas--><link rel="alternate" hreflang="es" href="https://pepepaya.com/carta/">
+<link rel="alternate" hreflang="gl" href="https://pepepaya.com/gl/carta/">
+<link rel="alternate" hreflang="en" href="https://pepepaya.com/en/carta/">
+<link rel="alternate" hreflang="fr" href="https://pepepaya.com/fr/carta/">
+<link rel="alternate" hreflang="x-default" href="https://pepepaya.com/carta/"><!--/idiomas-->
+</head>
+<body data-pagina="carta">
+<a class="saltar" href="#contenido">Aller au contenu</a>
+<header class="cabecera">
+  <nav class="contenedor" aria-label="Principal">
+    <a class="logo" href="../" aria-label="Pepe Payá, accueil"><span>Pepe Payá<small>Bar à vins · Restaurant</small></span></a>
+            <!--idiomas--><div class="idiomas" role="group" aria-label="Langue"><a href="../../carta/" hreflang="es" lang="es" data-idioma="es" title="Castellano">ES</a><a href="../../gl/carta/" hreflang="gl" lang="gl" data-idioma="gl" title="Galego">GL</a><a href="../../en/carta/" hreflang="en" lang="en" data-idioma="en" title="English">EN</a><a href="../../fr/carta/" hreflang="fr" lang="fr" data-idioma="fr" aria-current="true" title="Français">FR</a></div><!--/idiomas-->
+    <button class="btn-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <ul class="menu" id="menu-principal">
+      <li><a href="../carta/" aria-current="page">Carte</a></li>
+      <li><a href="../vinos/">Vins</a></li>
+      <li><a href="../local/">Le lieu</a></li>
+      <li><a href="../contacto/">Contact</a></li>
+      <li class="cta"><a href="../../reservas/">Réserver</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="cabecera-carta"><p>Pepe Payá · Bar à vins et restaurant</p><h1>Notre <em>carte</em></h1></div>
+<nav class="nav-secciones" aria-label="Rubriques de la carte"><div class="contenedor" id="nav-secciones"></div></nav>
+<main class="carta" id="contenido">
+  <div id="sugerencias" class="oculto"></div>
+  <div class="oculto mt-s" data-si-hay><div id="promos"></div></div>
+  <details class="filtro oculto" id="filtro"><summary>Filtrer par allergènes</summary><div class="opciones" id="filtro-opciones"></div></details>
+  <div id="carta" aria-live="polite"><p class="nota">Chargement de la carte…</p></div>
+  <p class="nota" id="nota-carta"></p>
+  <p class="nota">Les informations sur les allergènes de cette carte sont indicatives. Si vous avez une allergie ou une intolérance, signalez-le à notre personnel avant de commander : nous vous informerons en détail (Règlement (UE) 1169/2011 et Décret royal 126/2015).</p>
+  <p class="cambio-carta"><a class="btn btn-vino" href="../vinos/">Voir la carte des vins</a></p>
+</main>
+<footer class="pie">
+  <div class="contenedor">
+    <div class="marca-pie"><span>Pepe Payá</span></div>
+    <div class="rejilla" id="pie-datos"></div>
+    <div class="legal">
+      <div class="enlaces-legales"><a href="../../aviso-legal/">Mentions légales (ES)</a><a href="../../privacidad/">Confidentialité (ES)</a><a href="../../cookies/">Cookies (ES)</a></div>
+      <p>Prix TVA comprise · Informations sur les allergènes disponibles sur place · Feuilles de réclamation à disposition des clients</p>
+      © <span id="anio"></span> Pepe Payá · Bar à vins et restaurant · Saint-Jacques-de-Compostelle
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=20261205a"></script>
+</body>
+</html>

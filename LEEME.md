@@ -1,14 +1,16 @@
 # Web de Pepe Payá · Vinoteca Restaurante
 
-Web estática (HTML + CSS + un poco de JavaScript), sin base de datos ni servidor propio.
-La web está en la carpeta `public/`. Todo el contenido editable vive en `public/data/` en archivos `.json`, que el propietario
-cambia desde un **panel con formularios** (Pages CMS). No hace falta saber programar.
+Web en HTML + CSS + un poco de JavaScript, con una pequeña parte en PHP para las **reservas online** y el **área privada `/gestion/`**.
+La web está en la carpeta `public/`; la configuración y la base de datos de reservas, en `privado/` (fuera de la zona pública).
+
+> **Para ponerla en pepepaya.com con reservas y correos, sigue [GUIA-HOSTING.md](GUIA-HOSTING.md).**
+ Todo el contenido editable vive en `public/data/` en archivos `.json`, que el propietario
+cambia desde el **panel `/gestion/`** con formularios. No hace falta saber programar.
 
 ## Por qué esta forma de hacerla
-- **Coste: 0 €/mes.** Se aloja gratis (GitHub Pages, Cloudflare Pages o Netlify). Solo se paga el dominio (≈10-15 €/año).
-- **Sin mantenimiento.** No hay WordPress, plugins ni actualizaciones de seguridad. No se "cae".
+- **Sin WordPress ni plugins**: casi todo es HTML estático; el PHP es poco y sin librerías externas.
 - **Muy rápida en el móvil**, que es donde se abre la carta desde el QR.
-- **Edición fácil**: el panel muestra formularios (plato, precio, alérgenos, "agotado", "recomendado"…). Al guardar, la web se actualiza sola en 1-2 minutos.
+- **Edición fácil**: el panel muestra formularios (plato, precio, alérgenos, "agotado", "recomendado"…). Al guardar, la web cambia al momento.
 
 ## Páginas
 | Dirección | Qué es |
@@ -19,7 +21,8 @@ cambia desde un **panel con formularios** (Pages CMS). No hace falta saber progr
 | `/local/` | Fotos del local |
 | `/contacto/` | Dirección, horario, teléfono, mapa |
 | `/qr/` | Genera e imprime los dos QR (PNG/SVG y tarjetas para las mesas) |
-| `/admin/` | Acceso directo al panel de edición |
+| `/reservas/` | Formulario de reservas online (necesita el hosting con PHP) |
+| `/gestion/` | Área privada: reservas, carta, vinos, sugerencias, promociones, fotos, ajustes y usuarios |
 | `/aviso-legal/`, `/privacidad/`, `/cookies/` | Textos legales (LSSI-CE, RGPD, cookies) |
 
 Las direcciones `/carta/` y `/vinos/` **no cambian nunca**: los QR se imprimen una vez y siempre muestran la carta actualizada.
@@ -29,15 +32,14 @@ Doble clic en `ver-en-local.bat` (necesita Python). Se abre en http://localhost:
 (Abrir `index.html` directamente con doble clic no carga la carta, porque el navegador bloquea la lectura de los `.json`.)
 
 ## Publicarla
-- **Vista previa (GitHub Pages):** el repositorio incluye `.github/workflows/pages.yml`, que publica `public/` automáticamente en cada cambio.
-- **Versión definitiva (recomendado): Cloudflare Pages**, gratis. *Workers & Pages → Create → Pages → Connect to Git* → elegir el repositorio → *Build output directory*: `public` (sin comando de build). Cloudflare aplica las cabeceras de seguridad de `public/_headers` (GitHub Pages no las admite; allí solo actúa la política CSP incluida en cada página).
-- Comprar el dominio (DonDominio, Arsys, Cloudflare…) y añadirlo en Cloudflare Pages → *Custom domains*.
-- Entrar en `https://tudominio/qr/` y descargar o imprimir los dos QR.
+La web está en Hostinger (pepepaya.com): ver [GUIA-HOSTING.md](GUIA-HOSTING.md). La antigua vista previa de GitHub Pages (`jmfornis.github.io/web-rest`) solo redirige a pepepaya.com (`.github/workflows/pages.yml`).
+Para imprimir los QR: `https://pepepaya.com/qr/`.
+
+## Prueba automática
+`php herramientas/prueba-reservas.php` comprueba el reparto de mesas y los recordatorios con una base de datos temporal (no toca la real ni envía correos). Ejecútala antes de subir cambios de `privado/lib/reservas.php`.
 
 ## Editar la carta, vinos, sugerencias y promociones
-1. Ir a **https://app.pagescms.org** (o a `tudominio/admin/`) y entrar con la cuenta de GitHub.
-2. Elegir el proyecto. En el menú aparecen: ⭐ Sugerencias del día · 🎉 Promociones · 🍽️ Carta · 🍷 Vinos · 📷 Fotos · ℹ️ Datos del local.
-3. Cambiar lo que se quiera y pulsar **Guardar**. En 1-2 minutos está en la web y en los QR.
+Entrar en `https://pepepaya.com/gestion/` → *Carta y web*. Lo que se guarda aparece al momento en la web y en los QR.
 
 Trucos:
 - Plato agotado → desmarcar "Disponible" (sale tachado).
@@ -56,11 +58,19 @@ Trucos:
 
 ## Estructura
 ```
-public/      ← la web (index.html, carta/, vinos/, local/, contacto/, qr/, admin/, aviso-legal/, privacidad/, cookies/, 404.html, _headers, robots.txt)
+public/      ← la web (index.html, carta/, vinos/, local/, contacto/, qr/, aviso-legal/, privacidad/, cookies/, 404.html, robots.txt)
 public/data/ ← contenido editable (carta.json, vinos.json, sugerencias.json, promociones.json, galeria.json, local.json)
 public/img/  ← fotos (las que se suben desde el panel van aquí)
 public/assets/ ← estilos y JavaScript
-.pages.yml   ← configuración del panel de edición
+public/reservas/, public/gestion/, public/api/ ← reservas y área privada (PHP)
+privado/     ← configuración (config.php), código PHP común y base de datos SQLite. Va FUERA de public_html
+herramientas/ ← generador de idiomas y prueba de reservas (no se suben al servidor)
 ```
 
 Ver también `SEGURIDAD-Y-LEGAL.md` (revisión de seguridad y normativa).
+
+## Idiomas (castellano, gallego, inglés y francés)
+
+- Las páginas en `public/gl/`, `public/en/` y `public/fr/` se generan con `python3 herramientas/idiomas.py` a partir de las de castellano. Si cambias un texto fijo de una página en castellano, añade su traducción en `herramientas/idiomas.json` y vuelve a ejecutar el script.
+- La carta, los vinos, las sugerencias, las promociones y los datos del local se traducen solos al guardar en el panel (DeepL, `privado/lib/traducir.php`). La clave de DeepL se pone en el panel › Idiomas y se guarda en la base de datos privada.
+- Las traducciones están en `public/data/traducciones.json`. Igual que el resto de `data/*.json`, **no se sobrescribe al actualizar la web**: el del servidor tiene las correcciones del propietario.

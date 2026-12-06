@@ -1,0 +1,13 @@
+# Los datos son públicos (los lee la web), pero no se ejecuta nada aquí
+Options -Indexes
+<FilesMatch "\.(tmp|php\d?|phtml)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(json|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
