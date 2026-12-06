@@ -111,3 +111,5 @@
 .sm-opiniones .aviso-opiniones{color:var(--suave)}
 
 @media print{.sm-arco,.sm-tabs{display:none}.sm-marca span{animation:none}}
+.sm-zona li{margin-bottom:10px}
+.sm-zona li small{display:block;font-family:var(--sans);font-weight:500;text-transform:none;font-size:.85rem;letter-spacing:.02em;line-height:1.4;color:var(--paja-2)}
