@@ -257,6 +257,8 @@
     if (reservar && enlaceSeguro(L.reservas_url)) { reservar.href = enlaceSeguro(L.reservas_url); reservar.rel = "noopener noreferrer"; reservar.target = "_blank"; reservar.textContent = u("reservar"); }
 
     if (ruta(L.foto_portada)) {
+      var arco = $(".sm-arco img");
+      if (arco) { arco.src = ruta(L.foto_portada); arco.alt = ""; }
       var hero = $(".hero");
       if (hero) { hero.classList.add("con-foto"); hero.style.backgroundImage = 'url("' + encodeURI(ruta(L.foto_portada)) + '")'; }
     }
@@ -333,13 +335,16 @@
     nav.insertBefore(pastilla, nav.firstChild);
     barra.classList.add("con-pastilla");
     var actual = null, bloqueo = 0;
-    var suave = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var mq = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
     function colocar() {
       if (!actual) return;
-      pastilla.style.width = actual.offsetWidth + "px";
-      pastilla.style.transform = "translateX(" + actual.offsetLeft + "px)";
+      var w = actual.offsetWidth, x = actual.offsetLeft;   // leer antes de escribir: sin reflujos de más
+      pastilla.style.width = w + "px";
+      pastilla.style.transform = "translateX(" + x + "px)";
       pastilla.style.opacity = "1";
     }
+    var pendiente = 0;
+    function recolocar() { if (!pendiente) pendiente = requestAnimationFrame(function () { pendiente = 0; colocar(); }); }
     function marcar(a, animar) {
       if (!a || a === actual) return;
       actual = a;
@@ -347,13 +352,14 @@
       colocar();
       var rb = barra.getBoundingClientRect(), ra = a.getBoundingClientRect();
       var dx = ra.left - rb.left - (rb.width - ra.width) / 2;
-      if (Math.abs(dx) > 2) barra.scrollBy({ left: dx, behavior: animar && suave ? "smooth" : "auto" });
+      if (Math.abs(dx) > 2) barra.scrollBy({ left: dx, behavior: animar && !(mq && mq.matches) ? "smooth" : "auto" });
     }
     enlaces.forEach(function (a) {
       a.addEventListener("click", function () { bloqueo = Date.now() + 1200; marcar(a, true); });
     });
     window.addEventListener("scrollend", function () { bloqueo = 0; });
-    window.addEventListener("resize", colocar);
+    window.addEventListener("resize", recolocar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(recolocar);
     marcar(enlaces[0], false);
     requestAnimationFrame(function () { requestAnimationFrame(function () { barra.classList.add("lista"); }); });
     if (!("IntersectionObserver" in window)) return;
@@ -423,12 +429,95 @@
       }).join("");
       var nota = $("#nota-carta"); if (nota && V.nota) nota.textContent = V.nota;
       navSecciones(secciones);
+      if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
     }).catch(function () { $("#carta").innerHTML = '<p class="nota">' + u("errorVinos") + '</p>'; });
   }
 
   document.querySelectorAll("[data-imprimir]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
 
   /* ---------- Destacados de la carta (portada) ---------- */
+  /* ---------- Portada: la carta en pestañas (fundido + pastilla que se desliza) ---------- */
+  function pintarPestanasCarta() {
+    var caja = $("#carta-pestanas"); if (!caja) return;
+    var tabs = caja.querySelector(".sm-tabs"), panel = caja.querySelector(".sm-panel");
+    var mq = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
+    cargar("carta").then(function (C) {
+      var secs = (C._es || C).secciones || [];
+      var grupos = (C.secciones || []).map(function (s, i) {
+        return { nombre: s.nombre, id: slug(secs[i] ? secs[i].nombre : s.nombre), ancla: slug(s.nombre), platos: (s.platos || []).filter(function (p) { return p.disponible !== false; }) };
+      }).filter(function (g) { return g.platos.length && !/llevar/.test(g.id); });
+      if (!grupos.length) { caja.classList.add("oculto"); return; }
+      tabs.innerHTML = '<span class="sm-pastilla" aria-hidden="true"></span>' + grupos.map(function (g, i) {
+        return '<button type="button" role="tab" id="pt-' + g.id + '" aria-controls="carta-panel" aria-selected="' + (i ? "false" : "true") + '" tabindex="' + (i ? "-1" : "0") + '">' + esc(g.nombre) + "</button>";
+      }).join("");
+      var botones = tabs.querySelectorAll("button"), pastilla = tabs.querySelector(".sm-pastilla"), actual = -1, turno = 0;
+      function contenido(g) {
+        return g.platos.slice(0, 5).map(function (p) { return filaPlato({ nombre: p.nombre, precio: p.precio, descripcion: p.descripcion }); }).join("") +
+          (g.platos.length > 5 ? '<a class="sm-mas" href="carta/#' + g.ancla + '">' + esc(caja.getAttribute("data-ver-mas")) + " · " + esc(g.nombre) + " (" + g.platos.length + ")</a>" : "");
+      }
+      function colocar() {
+        var b = botones[actual]; if (!b) return;
+        var w = b.offsetWidth, h = b.offsetHeight, x = b.offsetLeft, y = b.offsetTop; // leer todo antes de escribir
+        pastilla.style.width = w + "px"; pastilla.style.height = h + "px";
+        pastilla.style.transform = "translate(" + x + "px," + y + "px)";
+      }
+      var pendiente = 0;
+      function recolocar() { if (!pendiente) pendiente = requestAnimationFrame(function () { pendiente = 0; colocar(); }); }
+      function elegir(i, foco) {
+        if (i === actual) return;
+        var primera = actual < 0; actual = i;
+        botones.forEach(function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1; });
+        if (foco) botones[i].focus();
+        colocar();
+        var html = contenido(grupos[i]), mio = ++turno;
+        function poner() { panel.innerHTML = html; panel.setAttribute("aria-labelledby", botones[i].id); panel.inert = false; }
+        if (primera || (mq && mq.matches)) { panel.classList.remove("saliendo"); panel.style.height = ""; poner(); return; }
+        var antes = panel.offsetHeight + "px";
+        panel.style.height = antes;                          // fija la altura para animarla
+        panel.classList.add("saliendo");
+        panel.inert = true;                                   // el contenido que se va no recibe foco
+        setTimeout(function () {
+          if (mio !== turno) return;                          // se pulsó otra pestaña mientras tanto
+          poner();
+          panel.style.height = "auto"; var alto = panel.offsetHeight;
+          panel.style.height = antes;
+          panel.offsetHeight;                                 // fuerza el cálculo antes de animar
+          panel.style.height = alto + "px";
+          panel.classList.remove("saliendo");
+          setTimeout(function () { if (mio === turno) panel.style.height = ""; }, 420);
+        }, 170);
+      }
+      botones.forEach(function (b, i) {
+        b.addEventListener("click", function () { elegir(i); });
+        b.addEventListener("keydown", function (e) {
+          var n = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+          if (e.key === "Home") n = -actual; if (e.key === "End") n = botones.length - 1 - actual;
+          if (n === undefined) return;
+          e.preventDefault(); elegir((actual + n + botones.length) % botones.length, true);
+        });
+      });
+      panel.tabIndex = 0;
+      elegir(0);
+      window.addEventListener("resize", recolocar);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(recolocar);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { tabs.classList.add("lista"); }); });
+    }).catch(function () { caja.classList.add("oculto"); });
+  }
+
+  /* ---------- Portada: la bodega por zonas ---------- */
+  function pintarBodega() {
+    var cont = $("#bodega"); if (!cont) return;
+    cargar("vinos").then(function (V) {
+      cont.innerHTML = (V.secciones || []).map(function (s, i) {
+        var vistos = {}, nombres = (s.vinos || []).filter(function (v) { var k = v.nombre + "|" + (v.zona || ""); if (v.disponible === false || vistos[k]) return false; return (vistos[k] = true); });
+        if (!nombres.length) return "";
+        return '<div class="sm-zona"><h3>' + esc(s.nombre) + "</h3><ul>" +
+          nombres.map(function (v) { return "<li>" + esc(v.nombre) + (v.zona ? "<small>" + esc(v.zona) + "</small>" : "") + "</li>"; }).join("") + "</ul></div>";
+      }).join("");
+      if (!cont.innerHTML) cont.closest("section").classList.add("oculto");
+    }).catch(function () { cont.closest("section").classList.add("oculto"); });
+  }
+
   function pintarDestacados() {
     var cont = $("#destacados"); if (!cont) return;
     cargar("carta").then(function (C) {
@@ -442,10 +531,14 @@
 
   /* ---------- Arranque por página ---------- */
   if (pagina === "inicio") {
-    pintarSugerencias($("#sugerencias"));
-    pintarPromos($("#promos"));
-    pintarGaleria($("#galeria"), 6);
+    Promise.all([pintarSugerencias($("#sugerencias")), pintarPromos($("#promos"))]).then(function () {
+      var hoyB = $("#bloque-hoy");
+      if (hoyB && hoyB.querySelector("#sugerencias:not(.oculto), [data-si-hay]:not(.oculto)")) hoyB.classList.remove("oculto");
+    });
+    if ($("#galeria")) pintarGaleria($("#galeria"), 6);
     pintarDestacados();
+    pintarPestanasCarta();
+    pintarBodega();
   } else if (pagina === "carta") {
     pintarSugerencias($("#sugerencias"));
     pintarPromos($("#promos"), true);
