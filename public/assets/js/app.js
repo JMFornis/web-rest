@@ -429,6 +429,84 @@
   document.querySelectorAll("[data-imprimir]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
 
   /* ---------- Destacados de la carta (portada) ---------- */
+  /* ---------- Portada: la carta en pestañas (fundido + pastilla que se desliza) ---------- */
+  function pintarPestanasCarta() {
+    var caja = $("#carta-pestanas"); if (!caja) return;
+    var tabs = caja.querySelector(".sm-tabs"), panel = caja.querySelector(".sm-panel");
+    var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    cargar("carta").then(function (C) {
+      var secs = (C._es || C).secciones || [];
+      var grupos = (C.secciones || []).map(function (s, i) {
+        return { nombre: s.nombre, id: slug(secs[i] ? secs[i].nombre : s.nombre), platos: (s.platos || []).filter(function (p) { return p.disponible !== false; }) };
+      }).filter(function (g) { return g.platos.length && !/llevar/.test(g.id); });
+      if (!grupos.length) { caja.classList.add("oculto"); return; }
+      tabs.innerHTML = '<span class="sm-pastilla" aria-hidden="true"></span>' + grupos.map(function (g, i) {
+        return '<button type="button" role="tab" id="pt-' + g.id + '" aria-selected="' + (i ? "false" : "true") + '" tabindex="' + (i ? "-1" : "0") + '">' + esc(g.nombre) + "</button>";
+      }).join("");
+      var botones = tabs.querySelectorAll("button"), pastilla = tabs.querySelector(".sm-pastilla"), actual = -1, turno = 0;
+      function contenido(g) {
+        return g.platos.slice(0, 5).map(function (p) { return filaPlato({ nombre: p.nombre, precio: p.precio, descripcion: p.descripcion }); }).join("") +
+          (g.platos.length > 5 ? '<a class="sm-mas" href="carta/#' + g.id + '">' + esc(caja.getAttribute("data-ver-mas")) + " · " + esc(g.nombre) + " (" + g.platos.length + ")</a>" : "");
+      }
+      function colocar() {
+        var b = botones[actual]; if (!b) return;
+        pastilla.style.width = b.offsetWidth + "px";
+        pastilla.style.transform = "translate(" + b.offsetLeft + "px," + b.offsetTop + "px)";
+        pastilla.style.height = b.offsetHeight + "px";
+      }
+      function elegir(i, foco) {
+        if (i === actual) return;
+        var primera = actual < 0; actual = i;
+        botones.forEach(function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1; });
+        panel.setAttribute("aria-labelledby", botones[i].id);
+        if (foco) botones[i].focus();
+        colocar();
+        var html = contenido(grupos[i]), mio = ++turno;
+        if (primera || quieto) { panel.innerHTML = html; return; }
+        var antes = panel.offsetHeight + "px";
+        panel.style.height = antes;                          // fija la altura para animarla
+        panel.classList.add("saliendo");
+        setTimeout(function () {
+          if (mio !== turno) return;                          // se pulsó otra pestaña mientras tanto
+          panel.innerHTML = html;
+          panel.style.height = "auto"; var alto = panel.offsetHeight;
+          panel.style.height = antes;
+          panel.offsetHeight;                                 // fuerza el cálculo antes de animar
+          panel.style.height = alto + "px";
+          panel.classList.remove("saliendo");
+          setTimeout(function () { if (mio === turno) panel.style.height = ""; }, 420);
+        }, 170);
+      }
+      botones.forEach(function (b, i) {
+        b.addEventListener("click", function () { elegir(i); });
+        b.addEventListener("keydown", function (e) {
+          var n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (e.key === "Home") n = -actual; if (e.key === "End") n = botones.length - 1 - actual;
+          if (n === undefined) return;
+          e.preventDefault(); elegir((actual + n + botones.length) % botones.length, true);
+        });
+      });
+      elegir(0);
+      window.addEventListener("resize", colocar);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(colocar);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { tabs.classList.add("lista"); }); });
+    }).catch(function () { caja.classList.add("oculto"); });
+  }
+
+  /* ---------- Portada: la bodega por zonas ---------- */
+  function pintarBodega() {
+    var cont = $("#bodega"); if (!cont) return;
+    cargar("vinos").then(function (V) {
+      cont.innerHTML = (V.secciones || []).map(function (s, i) {
+        var vistos = {}, nombres = (s.vinos || []).filter(function (v) { if (v.disponible === false || vistos[v.nombre]) return false; return (vistos[v.nombre] = true); });
+        if (!nombres.length) return "";
+        return '<div class="sm-zona"><h3>' + esc(s.nombre) + "</h3><ul>" +
+          nombres.map(function (v) { return "<li>" + esc(v.nombre) + "</li>"; }).join("") + "</ul></div>";
+      }).join("");
+      if (!cont.innerHTML) cont.closest("section").classList.add("oculto");
+    }).catch(function () { cont.closest("section").classList.add("oculto"); });
+  }
+
   function pintarDestacados() {
     var cont = $("#destacados"); if (!cont) return;
     cargar("carta").then(function (C) {
@@ -442,10 +520,14 @@
 
   /* ---------- Arranque por página ---------- */
   if (pagina === "inicio") {
-    pintarSugerencias($("#sugerencias"));
-    pintarPromos($("#promos"));
-    pintarGaleria($("#galeria"), 6);
+    Promise.all([pintarSugerencias($("#sugerencias")), pintarPromos($("#promos"))]).then(function () {
+      var hoyB = $("#bloque-hoy");
+      if (hoyB && hoyB.querySelector("#sugerencias:not(.oculto), [data-si-hay]:not(.oculto)")) hoyB.classList.remove("oculto");
+    });
+    if ($("#galeria")) pintarGaleria($("#galeria"), 6);
     pintarDestacados();
+    pintarPestanasCarta();
+    pintarBodega();
   } else if (pagina === "carta") {
     pintarSugerencias($("#sugerencias"));
     pintarPromos($("#promos"), true);

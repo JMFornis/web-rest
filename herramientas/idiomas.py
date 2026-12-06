@@ -45,7 +45,7 @@ def poner_bloques(s, lang, pag):
     s = s.replace('<button class="btn-menu"', selector(lang, pag) + '\n    <button class="btn-menu"', 1)
     return s
 
-ATR = re.compile(r'\b(aria-label|content|alt|title|placeholder)="([^"]*)"')
+ATR = re.compile(r'\b(aria-label|content|alt|title|placeholder|data-ver-mas)="([^"]*)"')
 RUTA = re.compile(r'\b(href|src)="([^"]*)"')
 
 def traducir_html(s, lang, pag):

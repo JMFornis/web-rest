@@ -1,0 +1,113 @@
+/* Pepe Payá · portada «Sobremesa» (capa sobre estilos.css + puerta.css; solo la portada)
+   La fachada de granito con sus arcos, el rótulo de la puerta y la carta a mano.
+   Movimiento: una entrada al cargar (rótulo que sube, arco que se abre) y fundidos suaves; nada se mueve si el sistema pide reducir movimiento. */
+.v-sobremesa{--sm-ease:cubic-bezier(.16,1,.3,1);--sm-ease-in:cubic-bezier(.4,0,1,1)}
+.v-sobremesa ::selection{background:var(--mencia-2);color:#fff}
+
+/* Botones redondeados, como las etiquetas de la carta */
+.sm-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border-radius:999px;background:var(--mencia-2);color:#fff;font:600 1rem/1 var(--sans);text-decoration:none;box-shadow:0 10px 24px -14px rgba(77,13,29,.7);transition:background-color .3s var(--sm-ease),transform .3s var(--sm-ease),box-shadow .3s var(--sm-ease)}
+.sm-btn:hover{background:var(--mencia);transform:translateY(-1px);box-shadow:0 14px 28px -14px rgba(77,13,29,.75)}
+.sm-btn:active{transform:translateY(0) scale(.98)}
+.sm-enlace{display:inline-flex;align-items:center;gap:8px;color:var(--mencia-2);font:600 1rem/1.2 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;transition:color .3s var(--sm-ease)}
+.sm-enlace svg{transition:transform .35s var(--sm-ease)}
+.sm-enlace:hover{color:var(--mencia)}
+.sm-enlace:hover svg{transform:translateX(4px)}
+
+/* ── Portada ── */
+.sm-hero{background:var(--piedra);padding:clamp(40px,7vw,96px) 0 clamp(48px,7vw,96px);overflow:hidden}
+.sm-hero-rejilla{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.sm-marca{margin:0 0 clamp(20px,3vw,32px);font-family:var(--marca);font-weight:700;text-transform:lowercase;color:var(--mencia-2);font-size:clamp(4.2rem,9.6vw,9.4rem);line-height:.82;letter-spacing:0;white-space:nowrap;overflow:hidden;padding-bottom:.08em}
+.sm-marca span{display:inline-block}
+.sm-eslogan{max-width:34ch;margin:0 0 30px;font-size:clamp(1.12rem,1.6vw,1.32rem);line-height:1.55;color:var(--tinta)}
+.sm-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-bottom:28px}
+.sm-estado{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0;font-size:.95rem;color:var(--suave)}
+.sm-estado .estado{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--linea);color:var(--tinta);font-weight:600}
+.sm-estado a{color:var(--suave);text-decoration:none;font-variant-numeric:tabular-nums}
+.sm-estado a:hover{color:var(--mencia-2);text-decoration:underline;text-underline-offset:4px}
+.sm-arco{margin:0;justify-self:end;width:min(100%,400px)}
+.sm-arco img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:56% 50%;border-radius:999px 999px 6px 6px;filter:saturate(.9) contrast(1.03);box-shadow:0 30px 60px -36px rgba(44,20,20,.55)}
+.sm-arco figcaption{margin-top:14px;text-align:center;font-size:.85rem;letter-spacing:.04em;color:var(--suave)}
+
+/* Entrada al cargar: el rótulo sube desde su línea, el texto aparece después y el arco se abre de abajo arriba */
+@media (prefers-reduced-motion:no-preference){
+  .sm-marca span{animation:sm-sube 1s var(--sm-ease) both}
+  .sm-eslogan,.sm-acciones,.sm-estado{animation:sm-aparece .8s var(--sm-ease) both}
+  .sm-eslogan{animation-delay:.18s}.sm-acciones{animation-delay:.28s}.sm-estado{animation-delay:.38s}
+  .sm-arco img{animation:sm-abre 1.2s var(--sm-ease) .1s both}
+  .sm-arco figcaption{animation:sm-aparece .8s var(--sm-ease) .6s both}
+}
+@keyframes sm-sube{from{transform:translateY(105%)}}
+@keyframes sm-aparece{from{opacity:0;transform:translateY(12px)}}
+@keyframes sm-abre{from{clip-path:inset(100% 0 0 0 round 999px 999px 6px 6px);transform:scale(1.04)}to{clip-path:inset(0 0 0 0 round 999px 999px 6px 6px)}}
+
+@media (max-width:860px){
+  .sm-hero-rejilla{grid-template-columns:minmax(0,1fr);align-items:start}
+  .sm-arco{justify-self:stretch;width:100%}
+  .sm-arco img{aspect-ratio:3/2;object-position:56% 40%}
+}
+
+/* Aparición al bajar: más suave que la de serie */
+.js .v-sobremesa .aparece{transform:translateY(14px);transition:opacity .7s var(--sm-ease),transform .7s var(--sm-ease)}
+.js .v-sobremesa .aparece.visible{transform:none}
+
+/* ── La carta en pestañas ── */
+.sm-carta{background:var(--piedra-2);padding:clamp(64px,9vw,120px) 0}
+.sm-carta-rejilla{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,96px);align-items:start}
+.sm-carta-intro h2{font-size:clamp(2.8rem,6vw,5rem);line-height:.9;margin:0 0 22px;color:var(--tinta)}
+.sm-carta-intro h2 em{font-style:normal;color:var(--mencia-2)}
+.sm-carta-intro p{max-width:46ch;font-size:1.05rem;line-height:1.7;color:var(--suave);margin:0 0 28px}
+.sm-tabs{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;padding:6px;border-radius:28px;background:rgba(255,255,255,.55);border:1px solid var(--linea)}
+.sm-tabs button{position:relative;z-index:1;appearance:none;border:0;background:transparent;cursor:pointer;min-height:42px;padding:10px 16px;border-radius:999px;font:600 .82rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta);transition:color .35s var(--sm-ease),background-color .25s var(--sm-ease)}
+.sm-tabs button:hover:not([aria-selected="true"]){background:rgba(107,21,40,.08)}
+.sm-tabs button[aria-selected="true"]{color:#fff}
+.sm-tabs button:focus-visible{outline:2px solid var(--mencia-2);outline-offset:2px}
+.sm-pastilla{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--mencia-2);box-shadow:0 6px 14px -8px rgba(77,13,29,.7);pointer-events:none;z-index:0}
+.sm-tabs.lista .sm-pastilla{transition:transform .5s var(--sm-ease),width .5s var(--sm-ease),height .5s var(--sm-ease)}
+.sm-panel{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:10px 26px 18px;overflow:hidden;transition:height .4s var(--sm-ease),opacity .28s var(--sm-ease),filter .28s var(--sm-ease),transform .28s var(--sm-ease)}
+.sm-panel.saliendo{opacity:0;filter:blur(3px);transform:translateY(6px);transition:height .4s var(--sm-ease),opacity .17s var(--sm-ease-in),filter .17s var(--sm-ease-in),transform .17s var(--sm-ease-in)}
+.sm-panel:focus-visible{outline:2px solid var(--mencia-2);outline-offset:3px}
+.sm-panel .plato{padding:16px 0;border-bottom:1px solid var(--linea)}
+.sm-panel .plato:last-of-type{border-bottom:0}
+.sm-panel .plato .precio{font-variant-numeric:tabular-nums}
+.sm-mas{display:block;margin-top:6px;padding-top:14px;border-top:1px solid var(--linea);color:var(--mencia-2);font-weight:600;font-size:.92rem;text-decoration:none}
+.sm-mas:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:860px){
+  .sm-carta-rejilla{grid-template-columns:minmax(0,1fr)}
+  .sm-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-radius:999px}
+  .sm-tabs::-webkit-scrollbar{display:none}
+  .sm-tabs button{flex:none}
+  .sm-panel{padding:6px 18px 14px}
+}
+
+/* ── Fuera de carta ── */
+.sm-hoy{background:var(--piedra);padding:clamp(56px,8vw,104px) 0}
+.sm-hoy-rejilla{display:grid;gap:28px;max-width:860px}
+.v-sobremesa .sm-hoy .pizarra{border-radius:20px}
+.v-sobremesa .sm-hoy .pizarra::before{border-radius:14px}
+.v-sobremesa .sm-hoy .promo{border-radius:20px;overflow:hidden}
+
+/* ── La bodega ── */
+.sm-bodega{background:var(--mencia);color:var(--paja-2);padding:clamp(64px,9vw,120px) 0}
+.sm-bodega-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,56px)}
+.sm-bodega h2{font-size:clamp(3rem,8vw,6.4rem);line-height:.88;margin:0;color:var(--paja)}
+.sm-bodega .sm-enlace{color:var(--paja)}
+.sm-bodega .sm-enlace:hover{color:#fff}
+.sm-bodega-zonas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.sm-zona{border-top:1px solid rgba(236,217,138,.35);padding-top:18px}
+.sm-zona h3{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--paja);margin:0 0 14px}
+.sm-zona ul{list-style:none;margin:0;padding:0}
+.sm-zona li{font-family:var(--rotulo);font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15;color:#fff}
+@media (max-width:860px){.sm-bodega-zonas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.sm-bodega-zonas{grid-template-columns:1fr}}
+
+/* ── Opiniones sobre piedra ── */
+.sm-opiniones{background:var(--piedra-2);color:var(--tinta)}
+.sm-opiniones h2{color:var(--tinta)}
+.sm-opiniones .titulo-linea::after,.sm-opiniones .titulo-linea::before{background:var(--linea)}
+.sm-opiniones .valoracion{color:var(--mencia-2)}
+.v-sobremesa .sm-opiniones .resena{color:var(--tinta);border-top-color:var(--mencia-2)}
+.v-sobremesa .sm-opiniones .resena::before{color:var(--mencia-2)}
+.v-sobremesa .sm-opiniones .resena footer{color:var(--suave)}
+.sm-opiniones .aviso-opiniones{color:var(--suave)}
+
+@media print{.sm-arco,.sm-tabs{display:none}.sm-marca span{animation:none}}

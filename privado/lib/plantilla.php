@@ -63,7 +63,7 @@ function pie_publico(string $raiz = '../', array $scripts = []): void {
     </div>
   </div>
 </footer>
-<script src="<?= $r ?>assets/js/app.js?v=20261206a"></script>
+<script src="<?= $r ?>assets/js/app.js?v=20261206b"></script>
 <?php foreach ($scripts as $s): ?><script src="<?= $r . e($s) ?>"></script>
 <?php endforeach; ?>
 </body>
