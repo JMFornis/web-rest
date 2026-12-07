@@ -224,7 +224,7 @@ h3{font-size:1.6rem}
 @media (max-width:860px){.resenas{scroll-padding-inline:20px}}
 .plato .meta span{border-radius:0}
 
-/* ---------- Selector de idioma (ES · GL · EN · FR) ---------- */
+/* ---------- Selector de idioma (ES · GL · EN · FR · DE · IT) ---------- */
 .idiomas{display:flex;align-items:center;margin-left:18px;order:3;font-size:.78rem;font-weight:700;letter-spacing:.08em}
 .idiomas a{color:var(--paja-2);opacity:.72;text-decoration:none;padding:10px 6px;min-width:30px;text-align:center;line-height:1;border-bottom:2px solid transparent}
 .idiomas a:hover{opacity:1}
@@ -236,6 +236,17 @@ h3{font-size:1.6rem}
   .idiomas{order:0;margin-left:auto;margin-right:2px}
   .idiomas a{padding:14px 6px;min-width:32px}
   .btn-menu{order:1}
+}
+@media (max-width:520px){   /* seis idiomas + logo + menú en un móvil: el logo en una línea y el selector más justo */
+  .logo>span{font-size:1.75rem;white-space:nowrap}
+  .logo small{letter-spacing:.18em}
+  .idiomas{font-size:.72rem;letter-spacing:.04em;margin-right:0}
+  .idiomas a{padding:14px 3px;min-width:26px}
+}
+@media (max-width:350px){
+  .logo>span{font-size:1.45rem}
+  .logo small{font-size:.5rem;letter-spacing:.1em}
+  .idiomas a{padding:14px 2px;min-width:23px}
 }
 @media print{.idiomas{display:none}}
 

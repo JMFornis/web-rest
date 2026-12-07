@@ -1,4 +1,4 @@
-"""Genera las versiones en gallego, inglés y francés de las páginas públicas a partir de las de castellano.
+"""Genera las versiones en gallego, inglés, francés, alemán e italiano de las páginas públicas a partir de las de castellano.
 Uso (desde la carpeta del proyecto):  python3 herramientas/idiomas.py
 Vuelve a ejecutarlo cada vez que cambies el texto fijo de una página en castellano. Los textos fijos traducidos
 están en herramientas/idiomas.json; la carta, los vinos y el resto del contenido del panel se traducen solos
@@ -8,7 +8,7 @@ import json, os, posixpath, re
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
 PAGINAS = ['index.html', 'carta/index.html', 'vinos/index.html', 'local/index.html', 'contacto/index.html']
 TRADUCIDAS = {'carta', 'vinos', 'local', 'contacto'}
-IDIOMAS = [('es', 'ES', 'Castellano', 'es_ES'), ('gl', 'GL', 'Galego', 'gl_ES'), ('en', 'EN', 'English', 'en_GB'), ('fr', 'FR', 'Français', 'fr_FR')]
+IDIOMAS = [('es', 'ES', 'Castellano', 'es_ES'), ('gl', 'GL', 'Galego', 'gl_ES'), ('en', 'EN', 'English', 'en_GB'), ('fr', 'FR', 'Français', 'fr_FR'), ('de', 'DE', 'Deutsch', 'de_DE'), ('it', 'IT', 'Italiano', 'it_IT')]
 DOMINIO = 'https://pepepaya.com/'
 DIC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'idiomas.json'), encoding='utf-8'))
 
@@ -33,11 +33,11 @@ def selector(lang, pag):
     for c, corto, nombre, _ in IDIOMAS:
         actual = ' aria-current="true"' if c == lang else ''
         items.append('<a href="%s" hreflang="%s" lang="%s" data-idioma="%s"%s title="%s">%s</a>' % (enlace(lang, pag, c, pag), c, c, c, actual, nombre, corto))
-    etiqueta = {'es': 'Idioma', 'gl': 'Idioma', 'en': 'Language', 'fr': 'Langue'}[lang]
+    etiqueta = {'es': 'Idioma', 'gl': 'Idioma', 'en': 'Language', 'fr': 'Langue', 'de': 'Sprache', 'it': 'Lingua'}[lang]
     return '<!--idiomas--><div class="idiomas" role="group" aria-label="%s">%s</div><!--/idiomas-->' % (etiqueta, ''.join(items))
 
 def limpiar(s):
-    return re.sub(r'<!--idiomas-->.*?<!--/idiomas-->\n?', '', s, flags=re.S)
+    return re.sub(r'<!--idiomas-->.*?<!--/idiomas-->\n?[ \t]*', '', s, flags=re.S)
 
 def poner_bloques(s, lang, pag):
     s = limpiar(s)

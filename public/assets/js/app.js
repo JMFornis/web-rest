@@ -8,11 +8,11 @@
   var RAIZ = document.documentElement.getAttribute("data-raiz") || "";
   var pagina = document.body.getAttribute("data-pagina");
 
-  /* ---------- Idiomas: castellano (principal), gallego, inglés y francés ----------
+  /* ---------- Idiomas: castellano (principal), gallego, inglés, francés, alemán e italiano ----------
      Los textos del panel se traducen solos al guardarlos (data/traducciones.json).
      Si falta una traducción, se muestra el texto en castellano. */
   var IDIOMA = (document.documentElement.lang || "es").slice(0, 2);
-  var LOCALE = { es: "es-ES", gl: "gl-ES", en: "en-GB", fr: "fr-FR" }[IDIOMA] || "es-ES";
+  var LOCALE = { es: "es-ES", gl: "gl-ES", en: "en-GB", fr: "fr-FR", de: "de-DE", it: "it-IT" }[IDIOMA] || "es-ES";
   var UI = {
     es: { recomendado: "Recomendado", abiertoHasta: "Abierto ahora · hasta las {h}", abreHoy: "Cerrado · abre hoy a las {h}", abreManana: "Cerrado · abre mañana a las {h}", abreDia: "Cerrado · abre el {d} a las {h}", cerrado: "Cerrado",
       dias: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], direccion: "Dirección", contacto: "Contacto", horario: "Horario", fueraCarta: "Fuera de carta", sugerencias: "Sugerencias",
@@ -29,12 +29,22 @@
     fr: { recomendado: "Recommandé", abiertoHasta: "Ouvert · jusqu'à {h}", abreHoy: "Fermé · ouvre aujourd'hui à {h}", abreManana: "Fermé · ouvre demain à {h}", abreDia: "Fermé · ouvre {d} à {h}", cerrado: "Fermé",
       dias: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], direccion: "Adresse", contacto: "Contact", horario: "Horaires", fueraCarta: "Hors carte", sugerencias: "Suggestions du jour",
       hasta: "Jusqu'au {f}", desde: "À partir du {f}", promocion: "Offre", proximamente: "Bientôt", huecos: ["Le lieu", "Jambon ibérique", "Plateaux de fromages", "Notre cave", "Tostas", "Poulpe à la galicienne"],
-      fotoAmpliada: "Photo agrandie (touchez pour fermer)", mapa: "Plan d'accès : {n}", sin: "Sans {a}", errorCarta: "Impossible de charger la carte. Demandez à notre personnel.", errorVinos: "Impossible de charger la carte des vins. Demandez à notre personnel.", copa: "Verre", botella: "Bouteille", reservar: "Réserver une table" }
+      fotoAmpliada: "Photo agrandie (touchez pour fermer)", mapa: "Plan d'accès : {n}", sin: "Sans {a}", errorCarta: "Impossible de charger la carte. Demandez à notre personnel.", errorVinos: "Impossible de charger la carte des vins. Demandez à notre personnel.", copa: "Verre", botella: "Bouteille", reservar: "Réserver une table" },
+    de: { recomendado: "Empfehlung", abiertoHasta: "Jetzt geöffnet · bis {h} Uhr", abreHoy: "Geschlossen · öffnet heute um {h} Uhr", abreManana: "Geschlossen · öffnet morgen um {h} Uhr", abreDia: "Geschlossen · öffnet am {d} um {h} Uhr", cerrado: "Geschlossen",
+      dias: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"], direccion: "Adresse", contacto: "Kontakt", horario: "Öffnungszeiten", fueraCarta: "Außer der Karte", sugerencias: "Tagesempfehlungen",
+      hasta: "Bis {f}", desde: "Ab {f}", promocion: "Angebot", proximamente: "Demnächst", huecos: ["Das Lokal", "Iberico-Schinken", "Käseplatten", "Unser Weinkeller", "Tostas", "Oktopus nach galicischer Art"],
+      fotoAmpliada: "Vergrößertes Foto (zum Schließen tippen)", mapa: "Lageplan von {n}", sin: "Ohne {a}", errorCarta: "Die Speisekarte konnte nicht geladen werden. Bitte fragen Sie unser Personal.", errorVinos: "Die Weinkarte konnte nicht geladen werden. Bitte fragen Sie unser Personal.", copa: "Glas", botella: "Flasche", reservar: "Tisch reservieren" },
+    it: { recomendado: "Consigliato", abiertoHasta: "Aperto ora · fino alle {h}", abreHoy: "Chiuso · apre oggi alle {h}", abreManana: "Chiuso · apre domani alle {h}", abreDia: "Chiuso · apre {d} alle {h}", cerrado: "Chiuso",
+      dias: ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"], direccion: "Indirizzo", contacto: "Contatti", horario: "Orari", fueraCarta: "Fuori menù", sugerencias: "Suggerimenti del giorno",
+      hasta: "Fino al {f}", desde: "Dal {f}", promocion: "Offerta", proximamente: "Prossimamente", huecos: ["Il locale", "Prosciutto iberico", "Taglieri di formaggi", "La nostra cantina", "Tostas", "Polpo alla galiziana"],
+      fotoAmpliada: "Foto ingrandita (tocca per chiudere)", mapa: "Mappa di {n}", sin: "Senza {a}", errorCarta: "Impossibile caricare il menù. Chiedi al nostro personale.", errorVinos: "Impossibile caricare la carta dei vini. Chiedi al nostro personale.", copa: "Calice", botella: "Bottiglia", reservar: "Prenota un tavolo" }
   };
   var ALERGENOS = {
     gl: { "Gluten": "Glute", "Crustáceos": "Crustáceos", "Huevo": "Ovo", "Pescado": "Peixe", "Cacahuetes": "Cacahuetes", "Soja": "Soia", "Lácteos": "Lácteos", "Frutos secos": "Froitos secos", "Apio": "Apio", "Mostaza": "Mostaza", "Sésamo": "Sésamo", "Sulfitos": "Sulfitos", "Altramuces": "Chochos", "Moluscos": "Moluscos" },
     en: { "Gluten": "Gluten", "Crustáceos": "Crustaceans", "Huevo": "Egg", "Pescado": "Fish", "Cacahuetes": "Peanuts", "Soja": "Soy", "Lácteos": "Milk", "Frutos secos": "Nuts", "Apio": "Celery", "Mostaza": "Mustard", "Sésamo": "Sesame", "Sulfitos": "Sulphites", "Altramuces": "Lupin", "Moluscos": "Molluscs" },
-    fr: { "Gluten": "Gluten", "Crustáceos": "Crustacés", "Huevo": "Œuf", "Pescado": "Poisson", "Cacahuetes": "Arachides", "Soja": "Soja", "Lácteos": "Lait", "Frutos secos": "Fruits à coque", "Apio": "Céleri", "Mostaza": "Moutarde", "Sésamo": "Sésame", "Sulfitos": "Sulfites", "Altramuces": "Lupin", "Moluscos": "Mollusques" }
+    fr: { "Gluten": "Gluten", "Crustáceos": "Crustacés", "Huevo": "Œuf", "Pescado": "Poisson", "Cacahuetes": "Arachides", "Soja": "Soja", "Lácteos": "Lait", "Frutos secos": "Fruits à coque", "Apio": "Céleri", "Mostaza": "Moutarde", "Sésamo": "Sésame", "Sulfitos": "Sulfites", "Altramuces": "Lupin", "Moluscos": "Mollusques" },
+    de: { "Gluten": "Gluten", "Crustáceos": "Krebstiere", "Huevo": "Ei", "Pescado": "Fisch", "Cacahuetes": "Erdnüsse", "Soja": "Soja", "Lácteos": "Milch", "Frutos secos": "Schalenfrüchte", "Apio": "Sellerie", "Mostaza": "Senf", "Sésamo": "Sesam", "Sulfitos": "Sulfite", "Altramuces": "Lupinen", "Moluscos": "Weichtiere" },
+    it: { "Gluten": "Glutine", "Crustáceos": "Crostacei", "Huevo": "Uova", "Pescado": "Pesce", "Cacahuetes": "Arachidi", "Soja": "Soia", "Lácteos": "Latte", "Frutos secos": "Frutta a guscio", "Apio": "Sedano", "Mostaza": "Senape", "Sésamo": "Sesamo", "Sulfitos": "Solfiti", "Altramuces": "Lupini", "Moluscos": "Molluschi" }
   };
   function u(clave, datos) {
     var t = (UI[IDIOMA] || UI.es)[clave]; if (t == null) t = UI.es[clave];
@@ -65,7 +75,7 @@
     });
   }
 
-  /* Primera visita: si el navegador está en gallego, inglés o francés, se abre esa versión.
+  /* Primera visita: si el navegador está en gallego, inglés, francés, alemán o italiano, se abre esa versión.
      Si el visitante elige un idioma en el selector, se respeta siempre. */
   (function () {
     var guardado = null;
@@ -76,9 +86,9 @@
     var preferido = guardado;
     if (!preferido) {
       var nav = navigator.languages || [navigator.language || "es"];
-      for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (/^(es|gl|en|fr|ca|eu|pt)$/.test(c)) { preferido = c; break; } }
+      for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).slice(0, 2).toLowerCase(); if (/^(es|gl|en|fr|de|it|ca|eu|pt)$/.test(c)) { preferido = c; break; } }
       if (preferido === "ca" || preferido === "eu" || preferido === "pt") preferido = "es";
-      if (!preferido) preferido = "en";   // alemán, italiano…: la versión en inglés
+      if (!preferido) preferido = "en";   // otros idiomas: la versión en inglés
     }
     if (preferido && preferido !== IDIOMA && (guardado || IDIOMA === "es")) {
       var destino = document.querySelector('a[data-idioma="' + preferido + '"]');

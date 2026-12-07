@@ -2,7 +2,7 @@
 
 **Qué es:** vinoteca-restaurante en Rúa do Cardeal Payá 8, Ensanche de Santiago de Compostela. Producto sin complicaciones (ibéricos, quesos, tostas, pulpo, carnes a la parrilla) para compartir con vino gallego y de toda España. 4,4 ★ en Google, más de 950 opiniones.
 
-**Quién visita la web:** vecinos y turistas (por eso castellano + gallego, inglés y francés) que miran desde el móvil, a menudo en la calle o ya sentados (QR de la carta). Quieren saber si está abierto, ver la carta y los vinos, reservar o llamar.
+**Quién visita la web:** vecinos y turistas (por eso castellano + gallego, inglés, francés, alemán e italiano) que miran desde el móvil, a menudo en la calle o ya sentados (QR de la carta). Quieren saber si está abierto, ver la carta y los vinos, reservar o llamar.
 
 **Qué tiene que hacer la portada:** dar ganas de entrar y llevar a Reservar, Carta, Vinos y Cómo llegar en segundos.
 

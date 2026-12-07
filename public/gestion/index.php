@@ -730,7 +730,7 @@ case 'idiomas':
     cabecera_panel('Idiomas', 'idiomas');
     ?>
     <h1>Idiomas de la web</h1>
-    <p class="nota">La web está en castellano y también en <strong>galego</strong>, <strong>English</strong> y <strong>français</strong>. Tú escribes la carta en castellano: al guardar, lo nuevo se traduce solo. Aquí puedes revisar y corregir cualquier traducción.</p>
+    <p class="nota">La web está en castellano y también en <strong>galego</strong>, <strong>English</strong>, <strong>français</strong>, <strong>Deutsch</strong> e <strong>italiano</strong>. Tú escribes la carta en castellano: al guardar, lo nuevo se traduce solo. Aquí puedes revisar y corregir cualquier traducción.</p>
 
     <section class="tarjeta">
       <h2>Traducción automática (DeepL)</h2>
@@ -739,7 +739,7 @@ case 'idiomas':
       <?php else: ?>
         <p><strong>Falta la clave de DeepL.</strong> Sin ella, los platos nuevos se ven en castellano en las otras versiones.</p>
         <ol class="ayuda">
-          <li>Entra en <a href="https://www.deepl.com/es/developers" target="_blank" rel="noopener noreferrer">deepl.com/es/developers</a> y crea una cuenta con el plan gratuito <strong>Developer</strong> (no pide tarjeta; incluye 1.000.000 de caracteres. Un plato nuevo traducido a los tres idiomas gasta unos 200, así que da para años).</li>
+          <li>Entra en <a href="https://www.deepl.com/es/developers" target="_blank" rel="noopener noreferrer">deepl.com/es/developers</a> y crea una cuenta con el plan gratuito <strong>Developer</strong> (no pide tarjeta; incluye 1.000.000 de caracteres. Un plato nuevo traducido a los cinco idiomas gasta unos 350, así que da para años).</li>
           <li>En tu cuenta de DeepL, ve a «Claves API» y copia la clave.</li>
           <li>Pégala aquí abajo y pulsa Guardar.</li>
         </ol>
