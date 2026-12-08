@@ -60,6 +60,7 @@ function pie_publico(string $raiz = '../', array $scripts = []): void {
       <div class="enlaces-legales"><a href="<?= $r ?>aviso-legal/">Aviso legal</a><a href="<?= $r ?>privacidad/">Política de privacidad</a><a href="<?= $r ?>cookies/">Política de cookies</a></div>
       <p>Precios con IVA incluido · Información sobre alérgenos disponible en el establecimiento · Hojas de reclamaciones a disposición de los clientes</p>
       © <span id="anio"></span> Pepe Payá · Vinoteca Restaurante · Santiago de Compostela
+      <p class="krecea"><span>Un proyecto de</span> <img src="<?= $r ?>img/krecea-gourmet.svg" alt="Krecea Gourmet" width="120" height="30" loading="lazy"></p>
     </div>
   </div>
 </footer>

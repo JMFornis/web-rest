@@ -288,3 +288,6 @@ main.carta{min-height:calc(100svh - var(--cab))}
 /* Enlace a Instagram (pie y contacto) */
 .ico-red{width:18px;height:18px;flex:none}
 .pie a.red{display:inline-flex;align-items:center;gap:6px;padding:6px 0}
+/* Firma Krecea Gourmet en el pie */
+.pie .krecea{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 0;font-size:.74rem;color:#a8a49c}
+.pie .krecea img{height:26px;width:auto;display:block}
