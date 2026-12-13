@@ -154,6 +154,27 @@ function resumen_mesas(?array $aj = null): string {
     return implode(' · ', $t);
 }
 
+// ---------------- Turnos y «Completo» a mano ----------------
+
+const TURNOS = ['comida' => 'Comida', 'cena' => 'Cena'];
+/** Antes de las 17:00 es comida; después, cena (igual que en Hoy y en los informes) */
+function turno_de(string $hora): string { return minutos($hora) < 17 * 60 ? 'comida' : 'cena'; }
+
+/** Turnos cerrados a mano en el panel aunque quede sitio: ['2026-12-24' => ['cena'], …] (solo de hoy en adelante) */
+function turnos_cerrados(): array {
+    $hoy = date('Y-m-d');
+    return array_filter((array) ajuste('turnos_cerrados', []), fn($t, $f) => is_string($f) && $f >= $hoy && is_array($t), ARRAY_FILTER_USE_BOTH);
+}
+function turno_cerrado(string $fecha, string $turno): bool { return in_array($turno, turnos_cerrados()[$fecha] ?? [], true); }
+function cerrar_turno(string $fecha, string $turno, bool $cerrar): void {
+    $c = turnos_cerrados();
+    $t = array_values(array_diff($c[$fecha] ?? [], [$turno]));
+    if ($cerrar) $t[] = $turno;
+    if ($t) $c[$fecha] = $t; else unset($c[$fecha]);
+    ksort($c);
+    guardar_ajuste('turnos_cerrados', $c);
+}
+
 /** Horas que se pueden pedir para una fecha y nº de personas. Devuelve [['hora'=>'13:30','libre'=>true], …] */
 function horas_disponibles(string $fecha, int $personas = 1, ?array $aj = null, string $zona = '', int $excluir = 0): array {
     $aj = $aj ?? ajustes_reservas();
@@ -164,8 +185,10 @@ function horas_disponibles(string $fecha, int $personas = 1, ?array $aj = null, 
     if (isset(fechas_cerradas((string) $aj['cerrado'])[$fecha])) return [];
     $limite = new DateTimeImmutable('+' . (int) $aj['antelacion_horas'] . ' hours');
     $res = [];
+    $cerrados = turnos_cerrados()[$fecha] ?? [];
     foreach (lista_horas((string) ($aj['horas'][(string) $d->format('N')] ?? '')) as $h) {
         if (new DateTimeImmutable("$fecha $h") < $limite) continue;
+        if (in_array(turno_de($h), $cerrados, true)) { $res[] = ['hora' => $h, 'libre' => false, 'cerrado' => true]; continue; }
         $libre = true;
         if (hay_mesas($aj)) $libre = zona_para($fecha, $h, $personas, $zona, $aj, $excluir) !== null;
         elseif ((int) $aj['aforo_hora'] > 0) $libre = ocupacion($fecha, $h) + $personas <= (int) $aj['aforo_hora'];
@@ -283,11 +306,26 @@ function enviar_recordatorios(bool $forzar = false): int {
     return $n;
 }
 
+/** Tabla de reservas antiguas sin datos personales (solo cifras para los informes) */
+function asegurar_historico(): void {
+    static $hecho = false;
+    if ($hecho) return;
+    $hecho = true;
+    bd()->exec("CREATE TABLE IF NOT EXISTS reservas_historico (id INTEGER PRIMARY KEY, fecha TEXT NOT NULL, hora TEXT NOT NULL, personas INTEGER NOT NULL,
+        estado TEXT NOT NULL, origen TEXT NOT NULL, zona TEXT NOT NULL DEFAULT '', llego INTEGER NOT NULL DEFAULT 0, creada TEXT NOT NULL);
+        CREATE INDEX IF NOT EXISTS reservas_historico_fecha ON reservas_historico (fecha)");
+}
+
 /** Borra reservas antiguas (RGPD: no guardar datos más tiempo del necesario) */
 function purgar_antiguas(): void {
     $meses = max(1, (int) cfg('meses_conservacion', 6));
     $limite = (new DateTimeImmutable('today'))->modify("-$meses months")->format('Y-m-d');
+    // Antes de borrar se guarda una copia sin nombre, teléfono, correo ni comentarios para que los informes de meses y años sigan saliendo
+    asegurar_historico();
+    bd()->beginTransaction();
+    bd()->prepare("INSERT OR IGNORE INTO reservas_historico SELECT id, fecha, hora, personas, estado, origen, zona, llegada <> '', creada FROM reservas WHERE fecha < ?")->execute([$limite]);
     bd()->prepare('DELETE FROM reservas WHERE fecha < ?')->execute([$limite]);
+    bd()->commit();
     bd()->prepare('DELETE FROM registro WHERE momento < ?')->execute([(new DateTimeImmutable('-12 months'))->format('Y-m-d H:i:s')]);
 }
 
@@ -364,7 +402,7 @@ function correo_cliente(array $r, string $tipo): bool {
             return false;
     }
     $txt .= "\nEste correo se ha enviado porque se hizo una reserva con esta dirección en nuestra web. Tus datos solo se usan para gestionar la reserva "
-          . "y se borran automáticamente unos meses después. Más información: " . rtrim((string) cfg('url'), '/') . "/privacidad/\n";
+          . "y se borran automáticamente " . (int) cfg('meses_conservacion', 6) . " meses después de la fecha de la reserva. Más información: " . rtrim((string) cfg('url'), '/') . "/privacidad/\n";
     return enviar_correo($r['email'], $asunto, $txt . pie_correo());
 }
 

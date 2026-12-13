@@ -18,8 +18,17 @@ code{background:var(--gris-f);padding:2px 6px;border-radius:4px;word-break:break
 .salir{margin:0}
 .salir button{background:none;border:1px solid rgba(255,255,255,.3);color:#f3e9d8;border-radius:6px;padding:7px 10px;font:inherit;cursor:pointer}
 .globo{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:#d9534f;color:#fff;font-size:.8rem;font-weight:700;text-align:center}
-.cuerpo{max-width:1000px;margin:0 auto;padding:16px}
-.pie-panel{text-align:center;color:var(--suave);font-size:.85rem;padding:24px 16px}
+.cuerpo{max-width:1000px;margin:0 auto;padding:16px;container:cuerpo/inline-size}
+.pie-panel{text-align:center;color:var(--suave);font-size:.85rem;padding:24px 16px 28px}
+.pie-panel p{margin:0}
+/* Firma: discreta, en dos líneas, separada por un filete dorado */
+.firma,.firma-menu{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--suave);text-decoration:none;font-size:.78rem;letter-spacing:.02em;line-height:1.35}
+.firma{width:max-content;max-width:100%;margin:18px auto 0;padding:14px 18px 0;border-top:1px solid var(--oro)}
+.firma strong,.firma-menu strong{color:var(--tinta);font-weight:600;letter-spacing:.04em}
+.firma small,.firma-menu small{font-size:.7rem;opacity:.85}
+.firma:hover strong,.firma-menu:hover strong{color:var(--vino)}
+.mas-menu>div a.firma-menu{margin-top:6px;padding:12px 14px 8px;border-top:1px solid var(--linea);border-radius:0;font-weight:400;font-size:.72rem;letter-spacing:0;text-align:center}
+.firma-menu strong{display:block;font-size:.8rem}
 .flash{padding:12px 14px;border-radius:8px;margin:0 0 14px;border:1px solid}
 .flash.ok{background:var(--ok-f);color:var(--ok);border-color:#b6dcc1}
 .flash.error{background:var(--mal-f);color:var(--mal);border-color:#f0b9b9}
@@ -27,7 +36,7 @@ code{background:var(--gris-f);padding:2px 6px;border-radius:4px;word-break:break
 .tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:18px;margin:0 0 16px}
 .estrecha{max-width:520px;margin-left:auto;margin-right:auto}
 .ficha{display:grid;gap:16px;grid-template-columns:1fr}
-@media(min-width:860px){.ficha{grid-template-columns:1fr 1fr}}
+@container cuerpo (min-width:820px){.ficha{grid-template-columns:1fr 1fr}}
 .form label{display:block;margin:0 0 12px;font-weight:600;font-size:.92rem}
 .form input[type=text],.form input[type=password],.form input[type=email],.form input[type=tel],.form input[type=date],.form input[type=time],.form input[type=number],.form input[type=url],.form input[type=search],.form select,.form textarea,.navdia input,.buscador input,.en-linea input{
   display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;padding:10px 12px;border:1px solid #c9bba4;border-radius:8px;background:#fff;min-height:44px}
@@ -57,8 +66,10 @@ legend{font-weight:700;padding:0 6px}
 .buscador{flex:1;min-width:180px}
 .buscador input{margin:0}
 .navdia{display:flex;gap:8px;align-items:center;margin:0 0 6px}
-.navdia form{flex:1;max-width:220px}
-.navdia input{margin:0}
+.navdia form{flex:1;max-width:220px;min-width:0}
+.navdia>.boton{flex:none}
+/* Safari (iPhone/iPad) da al campo de fecha un ancho propio y lo montaba encima de la flecha › */
+.navdia input{margin:0;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}
 .resumen{color:var(--suave);margin:0 0 12px}
 .vacio{padding:24px;text-align:center;color:var(--suave);background:#fff;border:1px dashed var(--linea);border-radius:10px}
 .lista-reservas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -87,7 +98,8 @@ legend{font-weight:700;padding:0 6px}
 .mosaico{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .tarjeta.enlace{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;margin:0}
 .tarjeta.enlace:hover{border-color:var(--oro);box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.icono{font-size:1.8rem}
+.icono{display:block;line-height:0;color:var(--vino)}
+.icono .ico{width:30px;height:30px}
 .qr-2fa{width:200px;height:200px;background:#fff;border:1px solid var(--linea);padding:6px;margin:8px 0}
 .qr-2fa svg{width:100%;height:100%}
 /* Editor de contenidos */
@@ -131,28 +143,28 @@ legend{font-weight:700;padding:0 6px}
 .traduccion input,.traduccion textarea{margin-top:0!important}
 /* Calendario y semana de reservas */
 .agenda{display:grid;gap:16px;grid-template-columns:1fr;align-items:start}
-@media(min-width:860px){.agenda{grid-template-columns:340px 1fr}.calendario{position:sticky;top:76px}}
+@container cuerpo (min-width:820px){.agenda{grid-template-columns:minmax(290px,340px) 1fr}.calendario{position:sticky;top:76px}}
 .calendario{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:12px}
 .cal-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
 .cal-cab h2{margin:0;font-size:1.1rem}
 .cal-rejilla{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal-sem{text-align:center;font-size:.75rem;font-weight:700;color:var(--suave);padding:2px 0}
+.cal-sem{text-align:center;font-size:.8125rem;font-weight:700;color:var(--suave);padding:2px 0}
 .cal-dia{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;border-radius:8px;text-decoration:none;color:var(--tinta);background:#fff;border:1px solid transparent;line-height:1.1}
 .cal-dia:hover{border-color:var(--oro)}
 .cal-dia .num{font-weight:600}
-.cal-dia .cuenta{font-size:.72rem;font-weight:700;margin-top:2px}
-.cal-dia.pasado{color:#9a8c84}
-.cal-dia.cerrado{background:var(--gris-f);color:#a89c94}
+.cal-dia .cuenta{font-size:.75rem;font-weight:700;margin-top:2px}
+.cal-dia.pasado{color:#736860}
+.cal-dia.cerrado{background:repeating-linear-gradient(135deg,var(--gris-f) 0 6px,#e4ded5 6px 8px);color:#655c55}
 .cal-dia.hay{background:var(--ok-f);color:var(--ok)}
 .cal-dia.con-pend{background:var(--pend-f);color:var(--pend)}
 .cal-dia.con-pend::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#e0a800}
 .cal-dia.hoy{border-color:var(--vino);box-shadow:inset 0 0 0 1px var(--vino)}
 .cal-dia.sel{background:var(--vino);color:#fff;border-color:var(--vino)}
 .cal-dia.sel.con-pend::after{background:#ffd75e}
-.cal-leyenda{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.78rem;color:var(--suave);margin:10px 0 0}
+.cal-leyenda{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.8125rem;color:var(--suave);margin:10px 0 0}
 .muestra{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--linea)}
-.muestra.hay{background:var(--ok-f)}.muestra.con-pend{background:var(--pend-f)}.muestra.cerrado{background:var(--gris-f)}
-.cal-ayuda{font-size:.78rem;color:var(--suave);margin:4px 0 0}
+.muestra.hay{background:var(--ok-f)}.muestra.con-pend{background:var(--pend-f)}.muestra.cerrado{background:repeating-linear-gradient(135deg,var(--gris-f) 0 3px,#d8d0c4 3px 4px)}
+.cal-ayuda{font-size:.8125rem;color:var(--suave);margin:4px 0 0}
 .agenda-dia{min-width:0}
 .titulo-nav{flex:1;margin:0;font-size:1.25rem;text-align:center}
 .semana{display:grid;gap:8px;grid-template-columns:1fr}
@@ -163,12 +175,12 @@ legend{font-weight:700;padding:0 6px}
 .cab-dia{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;padding:8px 10px;background:var(--papel);border-bottom:1px solid var(--linea);text-decoration:none;color:var(--tinta)}
 .dia-semana.hoy .cab-dia{background:var(--vino);color:#fff}
 .nombre-dia{font-weight:700}
-.total-dia{font-size:.78rem;opacity:.85}
+.total-dia{font-size:.8125rem;opacity:.85}
 .dia-semana ul{list-style:none;margin:0;padding:6px;display:grid;gap:4px}
 .mini-reserva a{display:block;padding:6px 8px;border-radius:6px;border-left:4px solid var(--ok);background:#fbfaf7;text-decoration:none;color:inherit;font-size:.86rem;line-height:1.3;overflow-wrap:anywhere}
 .mini-reserva.pendiente a{border-left-color:#e0a800;background:#fffbef}
 .mini-reserva.rechazada a,.mini-reserva.cancelada a,.mini-reserva.no_vino a{border-left-color:var(--linea);opacity:.6;text-decoration:line-through}
-.mini-reserva .chip{font-size:.68rem;padding:1px 6px;text-decoration:none}
+.mini-reserva .chip{font-size:.75rem;padding:1px 6px;text-decoration:none}
 /* Botón de WhatsApp (abre wa.me con el mensaje escrito) */
 .boton.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
 .boton.wa:hover{background:#18743f}
@@ -214,8 +226,9 @@ legend{font-weight:700;padding:0 6px}
 [data-tema="oscuro"] .mini-reserva a{background:#1a1516}
 [data-tema="oscuro"] .mini-reserva.pendiente a{background:#2a2212}
 [data-tema="oscuro"] .cab-dia{background:#1a1516;color:var(--tinta)}
-[data-tema="oscuro"] .dia-semana.cerrado,[data-tema="oscuro"] .cal-dia.cerrado{background:#1a1617;color:#6f6462}
-[data-tema="oscuro"] .cal-dia.pasado{color:#7c706c}
+[data-tema="oscuro"] .dia-semana.cerrado{background:#1a1617;color:#968b88}
+[data-tema="oscuro"] .cal-dia.cerrado{background:repeating-linear-gradient(135deg,#1a1617 0 6px,#2a2324 6px 8px);color:#968b88}
+[data-tema="oscuro"] .cal-dia.pasado{color:#9a8f8b}
 [data-tema="oscuro"] .cal-dia.hay{background:var(--ok-f);color:var(--ok)}
 [data-tema="oscuro"] .cal-dia.con-pend{background:var(--pend-f);color:var(--pend)}
 [data-tema="oscuro"] .cal-dia.sel,[data-tema="oscuro"] .dia-semana.hoy .cab-dia{background:#8f2a3c;color:#fff;border-color:#8f2a3c}
@@ -228,3 +241,254 @@ legend{font-weight:700;padding:0 6px}
 [data-tema="oscuro"] .flash.info{border-color:#5c4a1c}
 [data-tema="oscuro"] code{background:#2a2324}
 [data-tema="oscuro"] .muestra{border-color:#4a3c3e}
+
+/* Iconos, foco y estado vacío */
+.ico{flex:none;vertical-align:-4px}
+.con-icono{display:flex;align-items:center;gap:10px}
+.con-icono .ico{width:28px;height:28px;color:var(--vino)}
+.contacto .ico,.comentario .ico{color:var(--suave);margin-right:2px}
+.ico-txt{display:inline-flex;color:var(--suave)}
+.ico-txt .ico{width:16px;height:16px;vertical-align:-3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.vacio p{margin:0 0 12px}
+.vacio p:last-child{margin:0}
+/* Menú inferior en el móvil: los accesos al alcance del pulgar; el resto, en «Más» */
+.barra-inf{display:none}
+@media(max-width:760px){
+  .barra{flex-wrap:nowrap}
+  .barra nav{flex:0 0 auto;margin-left:auto}
+  .barra nav>a{display:none}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .barra-guardar{bottom:calc(68px + env(safe-area-inset-bottom))}
+  .barra-inf{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--blanco);border-top:1px solid var(--linea);padding:4px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+  .barra-inf>a,.mas-menu>summary{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:.75rem;font-weight:500;color:var(--suave);text-decoration:none;cursor:pointer;list-style:none;border-radius:10px}
+  .mas-menu>summary::-webkit-details-marker{display:none}
+  .barra-inf .ico{width:24px;height:24px}
+  .barra-inf .en-tableta{display:none}
+  .barra-inf>a[aria-current="page"],.mas-menu>summary.activa,.mas-menu>summary.activa-movil{color:var(--vino);font-weight:700}
+  .barra-inf .globo{position:absolute;top:2px;left:calc(50% + 6px);font-size:.75rem}
+  .barra-inf .destacada .circulo{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--vino);color:#fff;margin-top:-14px;box-shadow:0 6px 14px -6px rgba(46,63,72,.8)}
+  .mas-menu{position:relative}
+  .mas-menu>div{position:absolute;right:4px;bottom:calc(100% + 8px);min-width:200px;background:var(--blanco);border:1px solid var(--linea);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:6px;display:grid}
+  .mas-menu>div a{padding:12px 14px;border-radius:8px;color:var(--tinta);text-decoration:none;font-weight:500}
+  .mas-menu>div a:hover,.mas-menu>div a[aria-current="page"]{background:var(--gris-f)}
+  .barra-inf~.pie-panel{display:none}
+}
+/* En el móvil, primero las reservas del día y debajo el calendario del mes */
+@container cuerpo (max-width:819.98px){.agenda-dia{order:-1}}
+[data-tema="oscuro"] .barra-inf .destacada .circulo{background:#8f2a3c}
+/* ---------- Portada «Hoy» ---------- */
+.cab-hoy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 12px}
+.cab-hoy h1{margin:0;display:flex;flex-direction:column}
+.cab-hoy h1 small{font-size:.95rem;font-weight:500;color:var(--suave)}
+#sonido[aria-pressed="true"]{background:var(--ok-f);color:var(--ok);border-color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.kpi{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:10px 8px;text-align:center;text-decoration:none;color:inherit}
+a.kpi:hover{border-color:var(--oro)}
+.kpi b{display:block;font-size:1.6rem;line-height:1.15}
+.kpi span{font-size:.85rem;color:var(--suave)}
+.kpi.aviso{background:var(--pend-f);border-color:#f0d58a;color:var(--pend)}
+.kpi.aviso span{color:var(--pend)}
+.tit-seccion{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:1.05rem;margin:18px 0 8px}
+.tit-seccion small{font-weight:500;color:var(--suave);font-size:.9rem}
+.lista-pend,.turno{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lista-pend{margin-bottom:12px}
+.tarjeta-pend{background:var(--blanco);border:1px solid #f0d58a;border-left:6px solid #e0a800;border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tarjeta-pend .ver{flex:1 1 260px;color:inherit;text-decoration:none}
+.cita{display:block;color:var(--suave);font-size:.92rem;margin-top:2px}
+.dos-botones{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 1 260px;margin:0}
+.fila-hoy{background:var(--blanco);border:1px solid var(--linea);border-left:6px solid var(--ok);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 12px}
+.fila-hoy.llego{border-left-color:var(--vino);opacity:.8}
+.fila-hoy.no_vino{border-left-color:var(--linea);opacity:.6}
+.fila-hoy .ver{display:flex;align-items:center;gap:12px;flex:1 1 220px;color:inherit;text-decoration:none;padding:6px 0}
+.fila-hoy .hora{font-weight:800;font-size:1.15rem;min-width:56px;white-space:nowrap}
+.fila-hoy .quien{flex:1}
+.detalle{display:block;color:var(--suave);font-size:.88rem}
+.llegada{margin:0}
+.boton.llego{background:var(--ok-f);color:var(--ok);border-color:var(--ok)}
+.chip.alergia{display:inline-flex;align-items:center;gap:3px;background:var(--mal-f);color:var(--mal);margin-left:6px}
+.chip.alergia .ico{width:13px;height:13px}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dos-botones{flex-basis:100%}}
+/* ---------- Ficha: historial y respuestas rápidas ---------- */
+.historial{background:var(--papel);border:1px solid var(--linea);border-radius:8px;padding:8px 12px;margin:0 0 12px}
+.historial summary{cursor:pointer;font-weight:600}
+.historial ul{margin:8px 0 0;padding-left:18px}
+.historial li{margin:0 0 4px}
+.respuestas{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+.respuestas .chipcheck{cursor:pointer;font:inherit;font-size:.88rem;min-height:36px;color:var(--tinta);text-align:left}
+.respuestas .chipcheck:hover{border-color:var(--oro)}
+/* ---------- Fichas de hora (Nueva reserva y Ajustes) ---------- */
+.horas-dia{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+.horas-dia .ayuda{width:100%;margin:0}
+.ficha-hora{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #c9bba4;background:#fff;color:var(--tinta);font:inherit;font-weight:600;cursor:pointer}
+.ficha-hora:hover{border-color:var(--oro)}
+.ficha-hora.sel{background:var(--vino);border-color:var(--vino);color:#fff}
+.ficha-hora.lleno{color:var(--mal);border-style:dashed;font-weight:500}
+.editor-horario{margin:0 0 14px}
+.etq-ed{font-weight:700;font-size:.92rem;margin:12px 0 6px}
+.dias-sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px;margin:0 0 10px}
+.dia-sem{min-height:44px;border-radius:10px;border:1px solid var(--linea);background:var(--gris-f);color:var(--suave);font:inherit;font-weight:700;cursor:pointer}
+.dia-sem[aria-pressed="true"]{background:var(--vino);border-color:var(--vino);color:#fff}
+.turnos-ed{display:grid;gap:10px}
+.turno-ed{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#fff;border:1px solid var(--linea);border-radius:10px;padding:10px}
+.etq-turno{width:100%;margin:0;font-weight:600;font-size:.9rem}
+.anadir-hora{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:10px 0 0}
+.anadir-hora label{margin:0;max-width:180px}
+/* ---------- Ajustes por apartados ---------- */
+.ajustes .tarjeta{scroll-margin-top:72px}
+.fila-mesa{display:contents}
+.fila-mesa[hidden]{display:none}
+.paso{display:flex;align-items:stretch;border:1px solid #c9bba4;border-radius:8px;overflow:hidden;background:#fff}
+.paso button{flex:none;width:40px;border:0;background:var(--gris-f);color:var(--vino);font:inherit;font-size:1.2rem;font-weight:700;cursor:pointer}
+.tabla-mesas .paso input{border:0;border-radius:0;text-align:center;min-width:3em;flex:1;padding:8px 4px}
+@media(max-width:600px){
+  .tabla-mesas{grid-template-columns:1fr 1fr}
+  .tabla-mesas .cab:first-child{display:none}
+  .tabla-mesas select{grid-column:1/-1;margin-top:6px}
+}
+.estado-cambios{color:var(--pend);font-weight:600}
+.filtro-idiomas{background:var(--papel);border-radius:8px;padding:8px 12px;font-size:.92rem}
+/* ---------- Hoja del día ---------- */
+.barra-hoja{margin:0 0 12px}
+.barra-hoja form{margin:0}
+.barra-hoja input{font:inherit;padding:8px 10px;border:1px solid #c9bba4;border-radius:8px;min-height:40px;background:#fff;color:inherit}
+.hoja-tit small{font-size:.9rem;font-weight:500;color:var(--suave);margin-left:8px}
+.hoja tr.pendiente td{background:var(--pend-f)}
+.hoja .casilla-papel{min-width:70px}
+.hoja-cab{display:flex;align-items:center;gap:16px;margin:0 0 12px}
+.hoja-cab img{width:72px;height:72px;object-fit:contain;flex:none}
+.hoja-cab .hoja-tit{margin:0}
+.hoja-local{margin:0 0 2px;font-weight:700;font-size:1.1rem}
+[data-tema="oscuro"] .hoja-cab img{filter:invert(1)}
+.hoja td:first-child,.hoja td:nth-child(5){white-space:nowrap}
+@media print{
+  .barra,.barra-inf,.pie-panel,.no-imprimir,#aviso-nuevas,.flash{display:none!important}
+  body{background:#fff;color:#000;padding:0}
+  .cuerpo{max-width:none;padding:0}
+  .hoja{font-size:11pt;border:0}
+  .hoja th,.hoja td{border:1px solid #999;padding:6px}
+  .hoja tr.pendiente td{background:none}
+  .hoja .casilla-papel{border:1px solid #000}
+  body{padding-left:0!important}
+  .hoja-cab img{filter:none!important}
+  @page{margin:12mm}
+}
+/* Modo oscuro de lo nuevo */
+[data-tema="oscuro"] .kpi.aviso{border-color:#5c4a1c}
+[data-tema="oscuro"] .tarjeta-pend{border-color:#5c4a1c;border-left-color:#e0a800}
+[data-tema="oscuro"] .fila-hoy{border-left-color:#2f9e5a}
+[data-tema="oscuro"] .ficha-hora,[data-tema="oscuro"] .turno-ed,[data-tema="oscuro"] .paso,[data-tema="oscuro"] .barra-hoja input{background:var(--blanco);border-color:#4a3c3e;color:var(--tinta)}
+[data-tema="oscuro"] .ficha-hora.sel,[data-tema="oscuro"] .dia-sem[aria-pressed="true"]{background:#8f2a3c;border-color:#8f2a3c;color:#fff}
+[data-tema="oscuro"] .ficha-hora.lleno{color:var(--mal)}
+[data-tema="oscuro"] .respuestas .chipcheck{background:var(--blanco);color:var(--tinta)}
+/* ---------- Tableta (también el terminal de cobro): menú lateral al alcance del pulgar ---------- */
+@media (min-width:761px) and (max-width:1279px),(min-width:761px) and (pointer:coarse){
+  body{padding-left:calc(96px + env(safe-area-inset-left))}
+  .barra{padding-left:20px}
+  .barra nav{flex:0 0 auto;margin-left:auto}
+  .barra nav>a{display:none}
+  .barra-inf{display:flex;flex-direction:column;gap:6px;position:fixed;left:0;top:0;bottom:0;width:calc(96px + env(safe-area-inset-left));z-index:20;background:var(--blanco);border-right:1px solid var(--linea);padding:12px 8px calc(12px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));overflow-y:auto}
+  .barra-inf>a,.mas-menu>summary{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;padding:6px 2px;border-radius:14px;font-size:.8125rem;font-weight:600;color:var(--suave);text-decoration:none;text-align:center;cursor:pointer;list-style:none}
+  .mas-menu>summary::-webkit-details-marker{display:none}
+  .barra-inf>a:hover,.mas-menu>summary:hover{background:var(--gris-f)}
+  .barra-inf .ico{width:26px;height:26px}
+  .barra-inf>a[aria-current="page"],.mas-menu>summary.activa{background:var(--gris-f);color:var(--vino);font-weight:700}
+  .barra-inf .globo{position:absolute;top:6px;left:calc(50% + 8px);font-size:.75rem}
+  .barra-inf .destacada{margin:2px 0}
+  .barra-inf .destacada .circulo{display:grid;place-items:center;width:52px;height:44px;border-radius:14px;background:var(--vino);color:#fff;box-shadow:0 6px 14px -6px rgba(46,63,72,.8)}
+  .barra-inf .destacada[aria-current="page"]{background:none}
+  .mas-menu{margin-top:auto;position:relative}
+  .mas-menu>div{position:fixed;left:calc(104px + env(safe-area-inset-left));bottom:12px;min-width:240px;background:var(--blanco);border:1px solid var(--linea);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:6px;display:grid}
+  .mas-menu>div a{padding:14px 16px;border-radius:10px;color:var(--tinta);text-decoration:none;font-weight:500}
+  .mas-menu>div a:hover,.mas-menu>div a[aria-current="page"]{background:var(--gris-f)}
+  .mas-menu .solo-movil{display:none}
+  .mas-menu>div .instalar{padding:14px 16px}
+  .cuerpo{max-width:1180px;padding:20px 24px}
+  .barra-inf~.pie-panel{display:none}
+}
+[data-tema="oscuro"] .barra-inf .destacada .circulo{background:#8f2a3c}
+/* Turnos de comida y cena uno al lado del otro cuando hay sitio (tableta en horizontal, ordenador) */
+@container cuerpo (min-width:900px){.turnos-hoy{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}}
+/* Lista del día estrecha (al lado del calendario): los botones bajan a su propia línea */
+.lista-reservas{container:lista/inline-size}
+@container lista (max-width:720px){
+  .reserva .ver{flex-basis:100%}
+  .reserva .llegada,.reserva .acciones-rapidas{margin-left:auto}
+  .reserva .llegada+.solo-wa{margin-left:0}
+}
+/* Pantallas táctiles: nada por debajo de 44 px */
+@media (pointer:coarse){
+  .boton.peq,.mini,.ficha-hora,.tema,.salir button,.pestanas>a,.respuestas .chipcheck{min-height:44px}
+  .mini,.cal-cab .boton{min-width:44px}
+  .cal-cab .boton{padding:0}
+  .tema{min-width:44px}
+  .pestanas>a{display:inline-flex;align-items:center}
+  .en-linea input,.barra-hoja input{min-height:44px}
+  .paso button{width:48px}
+  .chipcheck{min-height:40px}
+}
+/* Instalar el panel como app (menú «Más») */
+.mas-menu .instalar{display:block;width:100%;padding:12px 14px;border:0;border-radius:8px;background:var(--gris-f);color:var(--vino);font:inherit;font-weight:700;text-align:left;cursor:pointer;margin-top:4px}
+.mas-menu .instalar[hidden],.mas-menu .ayuda-instalar[hidden]{display:none}
+.mas-menu .ayuda-instalar{margin:6px 4px 4px;padding:10px 12px;border-radius:8px;background:var(--pend-f);color:var(--tinta);font-size:.9rem;max-width:260px}
+/* Rechazadas: lista de espera por orden de llegada */
+.en-espera .reserva.rechazada{opacity:1;border-left-color:var(--mal)}
+.reserva .orden{color:var(--suave);font-weight:600;margin-right:2px}
+.reserva .quien .detalle{display:block;color:var(--suave);font-size:.88rem}
+/* Enlace del calendario (Ajustes) */
+.copiar-enlace{display:flex;gap:8px;align-items:stretch}
+.copiar-enlace input{flex:1;min-width:0;margin:0;font-size:.9rem}
+#calendario .acciones{display:flex;flex-wrap:wrap;gap:8px}
+#calendario .acciones form{margin:0}
+/* Reservas por la web: abierto / completo por turno */
+.reservas-web{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.reservas-web>.nota{margin:0 0 4px}
+.turno-web{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:6px 0;flex-wrap:wrap}
+.turno-web+.turno-web{border-top:1px solid var(--linea)}
+.chip.completo{background:var(--mal);color:#fff}
+.chip.abierto{background:#e3f1e7;color:#1f6b3a}
+[data-tema="oscuro"] .chip.abierto{background:#1d3a27;color:#bfe5cb}
+/* ---------- Informes ---------- */
+.avisos-negocio{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.avisos-negocio li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid #f0b9b9;background:var(--mal-f);color:var(--mal)}
+.avisos-negocio li.ok{border-color:#b6dcc1;background:var(--ok-f);color:var(--ok)}
+.avisos-negocio .ico{flex:none;margin-top:2px}
+.avisos-negocio a{color:inherit;font-weight:700;white-space:nowrap}
+.pestanas .boton.peq{margin-left:auto}
+.kpis-informe .kpi{display:flex;flex-direction:column;align-items:center}
+.comp{display:inline-block;font-size:.8rem;font-weight:700;color:var(--suave);white-space:nowrap}
+.comp.sube{color:var(--ok)}
+.comp.baja{color:var(--mal)}
+.grafica{list-style:none;margin:0 0 8px;padding:0;display:flex;align-items:stretch;gap:4px;height:220px}
+.grafica li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.grafica svg{flex:1;width:100%;max-width:56px;display:block}
+.grafica rect{fill:var(--vino)}
+.grafica li:hover rect{fill:var(--oro)}
+.grafica .valor,.grafica .etq{font-size:.75rem;color:var(--suave);white-space:nowrap;line-height:1.2;min-height:1.2em}
+.grafica .valor{font-weight:700;color:var(--tinta)}
+.grafica.densa{gap:2px}
+.grafica.densa .valor{display:none}
+.grafica.densa .sin-etq .etq{visibility:hidden}
+.detalle-tabla summary{cursor:pointer;font-weight:600;color:var(--vino);min-height:44px;display:flex;align-items:center}
+.detalle-tabla .tabla{margin-top:6px}
+.dos-col{display:grid;gap:16px}
+.dos-col .tarjeta{margin:0}
+.dos-col .tabla td:not(:first-child),.dos-col .tabla th:not(:first-child),.detalle-tabla td:not(:first-child),.detalle-tabla th:not(:first-child){text-align:right}
+.dos-col+.nota{margin-top:12px}
+.solo-imprimir{display:none}
+@container cuerpo (min-width:820px){.dos-col{grid-template-columns:1fr 1fr;align-items:start}}
+@media(max-width:600px){.grafica{height:170px}.grafica .valor{display:none}.pestanas [data-imprimir]{display:none}}
+[data-tema="oscuro"] .avisos-negocio li{border-color:#5c2a2a}
+[data-tema="oscuro"] .avisos-negocio li.ok{border-color:#245c38}
+@media print{
+  .solo-imprimir{display:block}
+  .grafica rect{fill:#555}
+  .tarjeta{break-inside:avoid}
+}
+/* iPhone/iPad: fecha y hora no se salen de su casilla (Safari les da un ancho mínimo propio) */
+.rejilla-form>label{min-width:0}
+.form input[type=date],.form input[type=time]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;text-align:left}
+.form input::-webkit-date-and-time-value{text-align:left}
+/* Safari amplía la página al escribir en un campo con letra menor de 16 px y luego no vuelve: en pantallas táctiles, 16 px */
+@media (pointer:coarse){input,select,textarea{font-size:16px!important}}

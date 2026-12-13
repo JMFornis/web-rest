@@ -107,5 +107,6 @@ cabecera_publica('Mi reserva', 'Consulta, cambia o anula tu reserva en Pepe Pay�
   <p class="aviso">Queda poco para tu reserva, así que ya no se puede cambiar por la web.<?php if ($tel): ?> Llámanos al <a href="tel:+34<?= e(preg_replace('/\s/', '', $tel)) ?>"><?= e($tel) ?></a> y lo arreglamos.<?php endif; ?></p>
   <?php endif; ?>
 <?php endif; ?>
+  <p class="rgpd">Tus datos solo se usan para gestionar esta reserva y se borran automáticamente <?= (int) cfg('meses_conservacion', 6) ?> meses después de su fecha. Más información en la <a href="../privacidad/">política de privacidad</a>.</p>
 </main>
 <?php pie_publico('../', ['assets/js/reservas.js?v=20261205b']);

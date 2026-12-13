@@ -196,7 +196,7 @@
         if (x.ok) {
           cambios = false; estado.className = "ok";
           var tr = x.d && x.d.traduccion;
-          estado.textContent = "✓ Guardado. Ya está en la web." + (tr ? (tr.error ? " Traducción pendiente: " + tr.error : (tr.nuevas ? " Traducido a gallego, inglés y francés." : "")) : "");
+          estado.textContent = "✓ Guardado. Ya está en la web." + (tr ? (tr.error ? " Traducción pendiente: " + tr.error : (tr.nuevas ? " Traducido a gallego, inglés, francés, alemán e italiano." : "")) : "");
         }
         else { estado.textContent = "⚠️ " + (x.d.error || "No se pudo guardar."); estado.className = "error"; }
       })

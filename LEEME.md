@@ -69,8 +69,8 @@ herramientas/ ← generador de idiomas y prueba de reservas (no se suben al serv
 
 Ver también `SEGURIDAD-Y-LEGAL.md` (revisión de seguridad y normativa).
 
-## Idiomas (castellano, gallego, inglés y francés)
+## Idiomas (castellano, gallego, inglés, francés, alemán e italiano)
 
-- Las páginas en `public/gl/`, `public/en/` y `public/fr/` se generan con `python3 herramientas/idiomas.py` a partir de las de castellano. Si cambias un texto fijo de una página en castellano, añade su traducción en `herramientas/idiomas.json` y vuelve a ejecutar el script.
+- Las páginas en `public/gl/`, `public/en/`, `public/fr/`, `public/de/` y `public/it/` se generan con `python3 herramientas/idiomas.py` a partir de las de castellano. Si cambias un texto fijo de una página en castellano, añade su traducción en `herramientas/idiomas.json` y vuelve a ejecutar el script.
 - La carta, los vinos, las sugerencias, las promociones y los datos del local se traducen solos al guardar en el panel (DeepL, `privado/lib/traducir.php`). La clave de DeepL se pone en el panel › Idiomas y se guarda en la base de datos privada.
 - Las traducciones están en `public/data/traducciones.json`. Igual que el resto de `data/*.json`, **no se sobrescribe al actualizar la web**: el del servidor tiene las correcciones del propietario.

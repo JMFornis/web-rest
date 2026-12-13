@@ -39,7 +39,8 @@ return [
     // Zona horaria del restaurante
     'zona_horaria' => 'Europe/Madrid',
 
-    // Meses que se guardan las reservas pasadas antes de borrarse solas (RGPD: no guardar más de lo necesario)
+    // Meses que se guardan las reservas pasadas con los datos del cliente antes de borrarse solas (RGPD: no guardar más de lo necesario).
+    // Para los informes se queda solo la cifra (día, hora, personas, estado), sin nombre, teléfono ni correo.
     'meses_conservacion' => 6,
 
     // Solo para pruebas en tu ordenador: true permite usar http://localhost sin HTTPS. En el hosting, false.

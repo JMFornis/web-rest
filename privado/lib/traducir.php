@@ -1,5 +1,5 @@
 <?php
-/* Traducción automática del contenido del panel a gallego, inglés y francés (DeepL).
+/* Traducción automática del contenido del panel a gallego, inglés, francés, alemán e italiano (DeepL).
    - Al guardar la carta, los vinos, las sugerencias, las promociones, las fotos o los datos del local,
      se buscan los textos que aún no tienen traducción y se traducen de una vez.
    - Todo se guarda en public/data/traducciones.json:  { "textos": { "texto en castellano": { "gl": …, "en": …, "fr": …, "manual": ["en"] } } }
@@ -8,8 +8,8 @@
    - Si DeepL falla (sin clave, sin conexión, cupo agotado…) no pasa nada: lo guardado en castellano se guarda igual. */
 declare(strict_types=1);
 
-const IDIOMAS_WEB = ['gl' => 'Galego', 'en' => 'English', 'fr' => 'Français'];
-const DEEPL_DESTINO = ['gl' => 'GL', 'en' => 'EN-GB', 'fr' => 'FR'];
+const IDIOMAS_WEB = ['gl' => 'Galego', 'en' => 'English', 'fr' => 'Français', 'de' => 'Deutsch', 'it' => 'Italiano'];
+const DEEPL_DESTINO = ['gl' => 'GL', 'en' => 'EN-GB', 'fr' => 'FR', 'de' => 'DE', 'it' => 'IT'];
 const APARTADOS_TRADUCIBLES = ['carta', 'vinos', 'sugerencias', 'promociones', 'galeria', 'local'];
 
 function ruta_traducciones(): string { return PUBLICA . '/data/traducciones.json'; }
@@ -106,6 +106,11 @@ function traducir_pendientes(bool $forzar_todo = false): array {
         foreach ($mem as $t => $e) if (!isset($usados[$t]) && empty($e['manual'])) unset($mem[$t]);
         $clave = clave_deepl();
         $pend = [];
+        foreach (array_keys($usados) as $t) {   // «No traducir» marcado antes de añadir un idioma: el idioma nuevo también queda igual
+            $man = (array) ($mem[$t]['manual'] ?? []);
+            if (count($man) >= 3 && count(array_filter($man, fn($l) => ($mem[$t][$l] ?? null) === $t)) === count($man))
+                foreach (IDIOMAS_WEB as $l => $_) if (!in_array($l, $man, true) && trim((string) ($mem[$t][$l] ?? '')) === '') { $mem[$t][$l] = $t; $mem[$t]['manual'][] = $l; }
+        }
         foreach (array_keys($usados) as $t) foreach (IDIOMAS_WEB as $l => $_) {
             $manual = in_array($l, (array) ($mem[$t]['manual'] ?? []), true);
             if (!$manual && ($forzar_todo || trim((string) ($mem[$t][$l] ?? '')) === '')) $pend[$l][] = (string) $t;
