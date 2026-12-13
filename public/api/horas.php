@@ -17,5 +17,6 @@ if (!empty($_GET['r']) && ($yo = reserva_por_ficha((string) $_GET['r']))) $exclu
 $horas = horas_disponibles($fecha, $personas, $aj, $zona, $excluir);
 $mensaje = '';
 if (!$horas) $mensaje = 'Ese día no hay reservas online. Prueba otro día o llámanos.';
+elseif (!array_filter($horas, fn($h) => $h['libre']) && array_filter($horas, fn($h) => !empty($h['cerrado']))) $mensaje = 'Completo: ese día ya no quedan mesas libres. Prueba otro día o llámanos.';
 elseif (!array_filter($horas, fn($h) => $h['libre'])) $mensaje = 'Ese día está completo para ' . $personas . ' personas' . ($zona !== '' ? ' en ' . mb_strtolower(ZONAS[$zona]) . '. Prueba otra zona, otro día' : '. Prueba otro día') . ' o llámanos.';
 json_salida(['horas' => $horas, 'mensaje' => $mensaje]);

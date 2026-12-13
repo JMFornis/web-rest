@@ -209,6 +209,7 @@ button.btn{cursor:pointer;font-family:inherit}
 .carta-seccion{margin:46px 0 10px;scroll-margin-top:calc(var(--cab) + 64px)}
 .carta-seccion h2{font-size:clamp(2rem,6vw,2.5rem);text-align:center;margin-bottom:6px}
 .carta-seccion h2::after{content:"";display:block;width:44px;height:1px;background:var(--oro);margin:14px auto 8px}
+.carta-sub{font-size:1.25rem;margin:28px 0 2px;padding-bottom:6px;border-bottom:1px solid var(--oro);color:var(--vino)}
 .plato{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:2px 10px;padding:14px 0;border-bottom:1px solid rgba(220,207,185,.6)}
 .plato .nombre{font-weight:600;font-size:1rem;grid-column:1/2;max-width:100%}
 .plato .lider{border-bottom:1px dotted var(--linea);transform:translateY(-4px);min-width:16px}
@@ -307,11 +308,14 @@ button.btn{cursor:pointer;font-family:inherit}
 .reservas .intro{font-size:1.05rem;color:var(--suave)}
 .formulario{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:24px;margin-top:18px}
 .formulario .fila2,.formulario .fila3{display:grid;gap:0 16px;grid-template-columns:1fr}
-@media (min-width:620px){.formulario .fila2{grid-template-columns:1fr 1fr}.formulario .fila3{grid-template-columns:1.3fr .7fr 1fr}}
+@media (min-width:620px){.formulario .fila2{grid-template-columns:1fr 1fr}.formulario .fila3{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1fr)}}
 .formulario .campo{margin:0 0 18px}
 .formulario label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
 .formulario input[type=text],.formulario input[type=tel],.formulario input[type=email],.formulario input[type=date],.formulario select,.formulario textarea{
-  width:100%;font:inherit;padding:12px 14px;min-height:48px;border:1px solid #cdbda3;border-radius:var(--radio);background:#fff;color:var(--tinta)}
+  display:block;width:100%;min-width:0;font:inherit;padding:12px 14px;min-height:48px;border:1px solid #cdbda3;border-radius:var(--radio);background:#fff;color:var(--tinta)}
+/* iOS Safari: el campo de fecha nativo trae su propio ancho, alto y línea base y se descoloca respecto a los select de al lado */
+.formulario input[type=date]{-webkit-appearance:none;appearance:none;height:48px;line-height:1.4}
+.formulario input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.4em}
 .formulario textarea{min-height:90px;resize:vertical}
 .formulario input:focus,.formulario select:focus,.formulario textarea:focus{outline:2px solid var(--oro);outline-offset:1px;border-color:var(--oro)}
 .formulario select:disabled{background:#f1ece4;color:#8d7d70}

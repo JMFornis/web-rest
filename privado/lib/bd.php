@@ -71,6 +71,12 @@ function migrar(PDO $pdo): void {
         if (!in_array('asistencia', $cols, true)) $pdo->exec("ALTER TABLE reservas ADD COLUMN asistencia TEXT NOT NULL DEFAULT ''");
         $pdo->exec('PRAGMA user_version = 2');
     }
+    if ($v < 3) {
+        // Hora a la que el cliente ha llegado al local (se marca desde el panel durante el servicio)
+        $cols = array_column($pdo->query('PRAGMA table_info(reservas)')->fetchAll(PDO::FETCH_ASSOC), 'name');
+        if (!in_array('llegada', $cols, true)) $pdo->exec("ALTER TABLE reservas ADD COLUMN llegada TEXT NOT NULL DEFAULT ''");
+        $pdo->exec('PRAGMA user_version = 3');
+    }
 }
 
 function ajuste(string $clave, $defecto = null) {

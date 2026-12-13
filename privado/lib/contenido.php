@@ -9,62 +9,106 @@ require_once __DIR__ . '/traducir.php';
 
 const ALERGENOS = ['Gluten', 'Crustáceos', 'Huevo', 'Pescado', 'Cacahuetes', 'Soja', 'Lácteos', 'Frutos secos', 'Apio', 'Mostaza', 'Sésamo', 'Sulfitos', 'Altramuces', 'Moluscos'];
 
+// Moneda de los precios: al escribir solo el número (18 o 18,5) se guarda «18,00 €». Para otro país basta con añadir su forma aquí.
+const MONEDAS = [
+    '€' => ['simbolo' => '€', 'antes' => false, 'decimal' => ',', 'miles' => '.'],
+    '$' => ['simbolo' => '$', 'antes' => true, 'decimal' => '.', 'miles' => ','],
+    '£' => ['simbolo' => '£', 'antes' => true, 'decimal' => '.', 'miles' => ','],
+];
+
+function formato_precio(string $v, string $moneda): string {
+    $n = str_replace(' ', '', $v);
+    if (!preg_match('/^\d{1,6}(?:[.,]\d{1,2})?$/', $n)) return $v;   // «S/M», «Consultar» o ya con moneda: tal cual
+    $m = MONEDAS[$moneda] ?? MONEDAS['€'];
+    $txt = number_format((float) str_replace(',', '.', $n), 2, $m['decimal'], $m['miles']);
+    return $m['antes'] ? $m['simbolo'] . $txt : $txt . ' ' . $m['simbolo'];
+}
+
 function f(string $n, string $l, string $t = 'string', array $extra = []): array { return ['n' => $n, 'l' => $l, 't' => $t] + $extra; }
 function lista(string $n, string $l, array $campos, string $titulo = 'nombre'): array { return ['n' => $n, 'l' => $l, 't' => 'lista', 'campos' => $campos, 'titulo' => $titulo]; }
 
+function campos_vino(): array {
+    return [
+        f('nombre', 'Vino', 'string', ['req' => true]), f('bodega', 'Bodega'), f('zona', 'Denominación / zona'), f('uva', 'Uva'),
+        f('descripcion', 'Nota de cata (opcional)'), f('precio_copa', 'Precio copa (vacío si no se sirve por copa)', 'precio'),
+        f('precio_botella', 'Precio botella (solo el número o «Consultar»)', 'precio'), f('destacado', 'Marcar como recomendado', 'boolean', ['def' => false]),
+        f('disponible', 'Disponible', 'boolean', ['def' => true]),
+    ];
+}
+
+/** Pasa los vinos sueltos de cada sección a subsecciones según su «Denominación / zona». Los que no la tienen se quedan donde están. */
+function agrupar_vinos_por_zona(array $d): array {
+    foreach ($d['secciones'] ?? [] as $i => $s) {
+        $subs = $s['subsecciones'] ?? [];
+        $sueltos = [];
+        foreach ($s['vinos'] ?? [] as $v) {
+            $z = trim((string) ($v['zona'] ?? ''));
+            if ($z === '') { $sueltos[] = $v; continue; }
+            $k = null;
+            foreach ($subs as $j => $sub) if (mb_strtolower(trim((string) ($sub['nombre'] ?? ''))) === mb_strtolower($z)) { $k = $j; break; }
+            if ($k === null) { $subs[] = ['nombre' => $z, 'nota' => '', 'vinos' => []]; $k = array_key_last($subs); }
+            $subs[$k]['vinos'][] = $v;
+        }
+        $d['secciones'][$i]['vinos'] = $sueltos;
+        $d['secciones'][$i]['subsecciones'] = $subs;
+    }
+    return $d;
+}
+
 function esquemas(): array {
     return [
-        'sugerencias' => ['icono' => '⭐', 'titulo' => 'Sugerencias del día', 'desc' => 'Platos fuera de carta. Salen en la portada y arriba de la carta del QR.', 'campos' => [
+        'sugerencias' => ['icono' => 'estrella', 'titulo' => 'Sugerencias del día', 'desc' => 'Platos fuera de carta. Salen en la portada y arriba de la carta del QR.', 'campos' => [
             f('activo', 'Mostrar sugerencias en la web', 'boolean', ['def' => true]),
             f('titulo', 'Título'),
             f('texto', 'Texto bajo el título'),
             lista('platos', 'Platos sugeridos', [
                 f('nombre', 'Plato', 'string', ['req' => true]), f('descripcion', 'Descripción'),
-                f('precio', 'Precio (ej. 14,50 € o S/M)'), f('disponible', 'Disponible', 'boolean', ['def' => true]),
+                f('precio', 'Precio (escribe solo el número, ej. 14,50; la moneda se pone sola. O S/M)', 'precio'), f('disponible', 'Disponible', 'boolean', ['def' => true]),
             ]),
         ]],
-        'promociones' => ['icono' => '🎉', 'titulo' => 'Promociones', 'desc' => 'Ofertas y eventos. Con fecha «Hasta» desaparecen solas al pasar el día.', 'campos' => [
+        'promociones' => ['icono' => 'etiqueta', 'titulo' => 'Promociones', 'desc' => 'Ofertas y eventos. Con fecha «Hasta» desaparecen solas al pasar el día.', 'campos' => [
             lista('promociones', 'Promociones', [
                 f('titulo', 'Título', 'string', ['req' => true]), f('texto', 'Texto', 'text'), f('imagen', 'Imagen (opcional)', 'image'),
                 f('desde', 'Desde (opcional)', 'date'), f('hasta', 'Hasta (opcional, se oculta sola al pasar la fecha)', 'date'),
                 f('activa', 'Activa', 'boolean', ['def' => true]), f('mostrar_en_carta', 'Mostrar también en la carta del QR', 'boolean', ['def' => true]),
             ], 'titulo'),
         ]],
-        'carta' => ['icono' => '🍽️', 'titulo' => 'Carta de comida', 'desc' => 'La carta del QR de comida. Desmarca «Disponible» si un plato se agota.', 'campos' => [
+        'carta' => ['icono' => 'plato', 'titulo' => 'Carta de comida', 'desc' => 'La carta del QR de comida. Desmarca «Disponible» si un plato se agota.', 'campos' => [
             f('titulo', 'Título'),
             f('nota_alergenos', 'Nota al pie (alérgenos, IVA…)', 'text'),
             lista('secciones', 'Secciones', [
                 f('nombre', 'Nombre de la sección', 'string', ['req' => true]), f('nota', 'Nota de la sección (opcional)'),
                 lista('platos', 'Platos', [
                     f('nombre', 'Plato', 'string', ['req' => true]), f('descripcion', 'Descripción (opcional)'),
-                    f('precio', 'Precio (ej. 18,00 € o S/M)'), f('alergenos', 'Alérgenos', 'multi', ['opc' => ALERGENOS]),
+                    f('precio', 'Precio (escribe solo el número, ej. 18; la moneda se pone sola. O S/M)', 'precio'), f('alergenos', 'Alérgenos', 'multi', ['opc' => ALERGENOS]),
                     f('destacado', 'Marcar como recomendado', 'boolean', ['def' => false]),
                     f('disponible', 'Disponible (desmarca si se agota)', 'boolean', ['def' => true]),
                 ]),
             ]),
         ]],
-        'vinos' => ['icono' => '🍷', 'titulo' => 'Carta de vinos', 'desc' => 'La carta del QR de vinos.', 'campos' => [
+        'vinos' => ['icono' => 'copa', 'titulo' => 'Carta de vinos', 'desc' => 'La carta del QR de vinos. Dentro de cada sección puedes crear subsecciones (D.O., IGP…) para agrupar los vinos.', 'campos' => [
             f('titulo', 'Título'),
             f('nota', 'Nota al pie', 'text'),
             lista('secciones', 'Secciones', [
                 f('nombre', 'Sección (Blancos, Tintos…)', 'string', ['req' => true]),
-                lista('vinos', 'Vinos', [
-                    f('nombre', 'Vino', 'string', ['req' => true]), f('bodega', 'Bodega'), f('zona', 'Denominación / zona'), f('uva', 'Uva'),
-                    f('descripcion', 'Nota de cata (opcional)'), f('precio_copa', 'Precio copa (vacío si no se sirve por copa)'),
-                    f('precio_botella', 'Precio botella'), f('destacado', 'Marcar como recomendado', 'boolean', ['def' => false]),
-                    f('disponible', 'Disponible', 'boolean', ['def' => true]),
+                lista('vinos', 'Vinos', campos_vino()),
+                lista('subsecciones', 'Subsecciones: D.O., IGP… (opcional; salen debajo de los vinos sueltos)', [
+                    f('nombre', 'Subsección (ej. D.O. Ribeiro, IGP Castilla)', 'string', ['req' => true]),
+                    f('nota', 'Nota de la subsección (opcional)'),
+                    lista('vinos', 'Vinos', campos_vino()),
                 ]),
             ]),
         ]],
-        'galeria' => ['icono' => '📷', 'titulo' => 'Fotos del local', 'desc' => 'Fotos propias del local y de los platos (JPG o PNG, máx. 8 MB; se reducen solas).', 'campos' => [
+        'galeria' => ['icono' => 'camara', 'titulo' => 'Fotos del local', 'desc' => 'Fotos propias del local y de los platos (JPG o PNG, máx. 8 MB; se reducen solas).', 'campos' => [
             lista('fotos', 'Fotos', [f('imagen', 'Foto', 'image', ['req' => true]), f('texto', 'Pie de foto (opcional)')], 'texto'),
         ]],
-        'local' => ['icono' => 'ℹ️', 'titulo' => 'Datos del local, horario y opiniones', 'desc' => 'Dirección, horario, redes, aviso temporal y datos legales del titular.', 'campos' => [
+        'local' => ['icono' => 'info', 'titulo' => 'Datos del local, horario y opiniones', 'desc' => 'Dirección, horario, redes, aviso temporal y datos legales del titular.', 'campos' => [
             f('nombre', 'Nombre'), f('subtitulo', 'Subtítulo'), f('eslogan', 'Frase de portada', 'text'),
             f('foto_portada', 'Foto de portada (opcional)', 'image'),
             f('aviso', 'Aviso temporal (vacaciones, cierre…). Déjalo vacío para no mostrar nada'),
             f('sobre_nosotros', 'Sobre nosotros', 'text'), f('direccion', 'Dirección'), f('cp_ciudad', 'Código postal y ciudad'),
             f('telefono', 'Teléfono'), f('email', 'Email'), f('instagram', 'Instagram (enlace completo)', 'url'), f('facebook', 'Facebook (enlace completo)', 'url'),
+            f('moneda', 'Moneda de los precios de la carta', 'select', ['opc' => array_keys(MONEDAS), 'def' => '€']),
             f('reservas_url', 'Enlace de reservas externo (déjalo vacío para usar las reservas de esta web)', 'url'),
             f('titular', 'LEGAL · Titular (nombre o razón social)'), f('nif', 'LEGAL · NIF / CIF'), f('domicilio_fiscal', 'LEGAL · Domicilio social'),
             f('email_legal', 'LEGAL · Email para privacidad y contacto'), f('registro_mercantil', 'LEGAL · Datos del Registro Mercantil (solo sociedades)'),
@@ -73,7 +117,7 @@ function esquemas(): array {
             f('valoracion', 'Texto de valoración (ej. 4,4 ★ en Google)'),
             f('mapa_lat', 'Latitud del mapa', 'number'), f('mapa_lng', 'Longitud del mapa', 'number'),
         ]],
-        'diseno' => ['icono' => '🎨', 'titulo' => 'Diseño: logo, letras y colores', 'desc' => 'Cambia el logo, el tipo de letra y los colores de toda la web. Si un color no se leería bien, el panel te avisa y no lo guarda.', 'campos' => campos_diseno()],
+        'diseno' => ['icono' => 'paleta', 'titulo' => 'Diseño: logo, letras y colores', 'desc' => 'Cambia el logo, el tipo de letra y los colores de toda la web. Si un color no se leería bien, el panel te avisa y no lo guarda.', 'campos' => campos_diseno()],
     ];
 }
 
@@ -99,6 +143,7 @@ function limpiar_campos(array $campos, $datos, string $ruta = ''): array {
                 if (!is_numeric($v)) throw new InvalidArgumentException("$donde: debe ser un número.");
                 $res[$c['n']] = $v + 0; break;
             case 'text': $res[$c['n']] = texto($v ?? '', 4000); break;
+            case 'precio': $res[$c['n']] = formato_precio(linea($v ?? '', 60), (string) (leer_contenido('local')['moneda'] ?? '€')); break;
             case 'date':
                 $v = linea($v ?? '', 10);
                 if ($v !== '' && !fecha_valida($v)) throw new InvalidArgumentException("$donde: fecha no válida.");

@@ -426,19 +426,26 @@
   /* ---------- Carta de vinos ---------- */
   function pintarVinos() {
     cargar("vinos").then(function (V) {
-      var secciones = (V.secciones || []).filter(function (s) { return (s.vinos || []).length; });
+      function filaVino(v, grupo) {
+        var sub = [v.bodega, v.zona === grupo ? "" : v.zona, v.uva].filter(Boolean).map(esc).join(" · ");   // la D.O. ya va en el título de la subsección
+        var precios = "";
+        if (v.precio_copa) precios += u("copa") + " <b>" + esc(v.precio_copa) + "</b><br>";
+        if (v.precio_botella) precios += u("botella") + " <b>" + esc(v.precio_botella) + "</b>";
+        return '<div class="plato' + (v.disponible === false ? " agotado" : "") + '">' +
+          '<span class="nombre">' + esc(v.nombre) + '</span><span class="lider" aria-hidden="true"></span><span class="precios-vino">' + precios + "</span>" +
+          (sub ? '<span class="desc">' + sub + "</span>" : "") +
+          (v.descripcion ? '<span class="desc"><em>' + esc(v.descripcion) + "</em></span>" : "") +
+          (v.destacado ? '<span class="meta"><span class="chip dest">' + u("recomendado") + "</span></span>" : "") + "</div>";
+      }
+      var secciones = (V.secciones || []).map(function (s) {
+        return { nombre: s.nombre, vinos: s.vinos || [], subs: (s.subsecciones || []).filter(function (b) { return (b.vinos || []).length; }) };
+      }).filter(function (s) { return s.vinos.length || s.subs.length; });
       $("#carta").innerHTML = secciones.map(function (s) {
         return '<section class="carta-seccion" id="' + slug(s.nombre) + '"><h2>' + esc(s.nombre) + "</h2>" +
-          s.vinos.map(function (v) {
-            var sub = [v.bodega, v.zona, v.uva].filter(Boolean).map(esc).join(" · ");
-            var precios = "";
-            if (v.precio_copa) precios += u("copa") + " <b>" + esc(v.precio_copa) + "</b><br>";
-            if (v.precio_botella) precios += u("botella") + " <b>" + esc(v.precio_botella) + "</b>";
-            return '<div class="plato' + (v.disponible === false ? " agotado" : "") + '">' +
-              '<span class="nombre">' + esc(v.nombre) + '</span><span class="lider" aria-hidden="true"></span><span class="precios-vino">' + precios + "</span>" +
-              (sub ? '<span class="desc">' + sub + "</span>" : "") +
-              (v.descripcion ? '<span class="desc"><em>' + esc(v.descripcion) + "</em></span>" : "") +
-              (v.destacado ? '<span class="meta"><span class="chip dest">' + u("recomendado") + "</span></span>" : "") + "</div>";
+          s.vinos.map(function (v) { return filaVino(v); }).join("") +
+          s.subs.map(function (b) {
+            return '<h3 class="carta-sub">' + esc(b.nombre) + "</h3>" + (b.nota ? '<p class="nota texto-izq">' + esc(b.nota) + "</p>" : "") +
+              b.vinos.map(function (v) { return filaVino(v, b.nombre); }).join("");
           }).join("") + "</section>";
       }).join("");
       var nota = $("#nota-carta"); if (nota && V.nota) nota.textContent = V.nota;
@@ -523,7 +530,8 @@
     var cont = $("#bodega"); if (!cont) return;
     cargar("vinos").then(function (V) {
       cont.innerHTML = (V.secciones || []).map(function (s, i) {
-        var vistos = {}, nombres = (s.vinos || []).filter(function (v) { var k = v.nombre + "|" + (v.zona || ""); if (v.disponible === false || vistos[k]) return false; return (vistos[k] = true); });
+        var todos = (s.vinos || []).concat.apply(s.vinos || [], (s.subsecciones || []).map(function (b) { return b.vinos || []; }));
+        var vistos = {}, nombres = todos.filter(function (v) { var k = v.nombre + "|" + (v.zona || ""); if (v.disponible === false || vistos[k]) return false; return (vistos[k] = true); });
         if (!nombres.length) return "";
         return '<div class="sm-zona"><h3>' + esc(s.nombre) + "</h3><ul>" +
           nombres.map(function (v) { return "<li>" + esc(v.nombre) + (v.zona ? "<small>" + esc(v.zona) + "</small>" : "") + "</li>"; }).join("") + "</ul></div>";
